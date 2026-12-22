@@ -26,15 +26,19 @@ jobs:
           set -e
           rm -rf site
           mkdir -p site
-          if [ -f index.html ] && [ -f styles.css ] && [ -f app.js ] && [ -f sw.js ] && [ -f manifest.webmanifest ]; then
+          if [ -s SOURCE.txt ]; then
+            read -r URL SHA < SOURCE.txt
+            echo "Telechargement de l'application..."
+            curl -fsSL --retry 3 --retry-delay 5 "$URL" -o /tmp/app.b64
+            base64 -d /tmp/app.b64 > /tmp/app.zip
+            echo "$SHA  /tmp/app.zip" | sha256sum -c -
+            unzip -q -o /tmp/app.zip -d site
+          elif [ -f index.html ] && [ -f styles.css ] && [ -f app.js ] && [ -f sw.js ] && [ -f manifest.webmanifest ]; then
             echo "Fichiers deja dans le depot."
             cp -r index.html styles.css app.js sw.js manifest.webmanifest icons site/
           else
-            echo "Telechargement de l'application..."
-            curl -fsSL --retry 3 --retry-delay 5 "https://paste.rs/Pn9Jf" -o /tmp/app.b64
-            base64 -d /tmp/app.b64 > /tmp/app.zip
-            echo "00512a5f4e70e2ecf68a276d7fc9e0f6cd3a43358eed193adc31ae14c1ee46c3  /tmp/app.zip" | sha256sum -c -
-            unzip -q -o /tmp/app.zip -d site
+            echo "Fichiers de l'application introuvables."
+            exit 1
           fi
           ls -la site site/icons
 
@@ -44,6 +48,7 @@ jobs:
           cp -r site/. .
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q --ignore-unmatch -- SOURCE.txt
           if [ -n "$(git ls-files -- site)" ]; then
             git rm -r -q -f --cached -- site
           fi
