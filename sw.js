@@ -3,7 +3,7 @@
    Stratégie : le cache d'abord (démarrage immédiat, même sans réseau),
    puis mise à jour de la copie en arrière-plan quand le réseau répond. */
 
-const CACHE_NAME = "julu-repas-v2";
+const CACHE_NAME = "julu-repas-v3";
 
 const ASSETS = [
   "./",
@@ -69,6 +69,18 @@ self.addEventListener("fetch", function (event) {
         }
         return offlineResponse();
       });
+    })
+  );
+});
+
+self.addEventListener("notificationclick", function (event) {
+  event.notification.close();
+  event.waitUntil(
+    self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(function (list) {
+      for (var i = 0; i < list.length; i++) {
+        if ("focus" in list[i]) return list[i].focus();
+      }
+      return self.clients.openWindow("./");
     })
   );
 });

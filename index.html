@@ -57,11 +57,14 @@
           <h2>Ma semaine</h2>
           <p id="week-summary" class="muted"></p>
         </div>
+        <div id="reminders" class="reminders" hidden></div>
+        <div id="week-plans" class="plan-tabs" role="group" aria-label="Semaines planifiées"></div>
         <div class="week-tools">
           <button type="button" id="btn-propose" class="btn">Proposer une semaine</button>
           <button type="button" id="btn-save-week" class="btn">Enregistrer la semaine</button>
         </div>
         <div id="week-list" class="week"></div>
+        <div id="week-recap" class="card recap" hidden></div>
         <div class="actions">
           <button type="button" id="btn-saved-weeks" class="btn">Reprendre une semaine</button>
           <button type="button" id="btn-clear-week" class="btn btn-danger-ghost">Vider la semaine</button>
@@ -107,6 +110,12 @@
           <p class="muted">Ajoute, modifie ou supprime des plats. Quantités notées pour 5 personnes.</p>
         </div>
         <button type="button" id="btn-add-dish" class="btn btn-primary btn-block">+ Ajouter un plat</button>
+        <div class="dishes-tools">
+          <label class="sr-only" for="dishes-search">Rechercher un plat ou un ingrédient</label>
+          <input id="dishes-search" class="input" type="search" placeholder="Rechercher un plat ou un ingrédient…" autocomplete="off">
+          <div id="dishes-chips" class="chips chips-wrap" role="group" aria-label="Filtrer les plats"></div>
+          <p id="dishes-count" class="muted small"></p>
+        </div>
         <div id="dishes-list" class="dishes"></div>
       </section>
 
@@ -128,13 +137,29 @@
           </section>
 
           <section class="card">
-            <h3>Sauvegarde</h3>
-            <p class="muted">Exporte une copie de ton planning dans un fichier, ou importe-la sur un autre téléphone.</p>
+            <h3>Sauvegarde et partage</h3>
+            <p class="muted">Crée un lien de sauvegarde à ouvrir sur un autre téléphone, ou exporte une copie dans un fichier.</p>
+            <button type="button" id="btn-backup-link" class="btn btn-primary btn-block">Créer un lien de sauvegarde</button>
             <div class="actions-inline">
               <button type="button" id="btn-export" class="btn">Exporter le planning</button>
               <button type="button" id="btn-import" class="btn">Importer un fichier</button>
             </div>
             <input type="file" id="import-file" accept=".json,application/json" hidden>
+          </section>
+
+          <section class="card">
+            <h3>Prix et rayons</h3>
+            <p class="muted">Ajuste les prix selon ton magasin et range les rayons dans l'ordre de tes courses.</p>
+            <div class="actions-inline">
+              <button type="button" id="btn-prices" class="btn">Prix des ingrédients</button>
+              <button type="button" id="btn-rayon-order" class="btn">Ordre des rayons</button>
+            </div>
+          </section>
+
+          <section class="card">
+            <h3>Rappels</h3>
+            <p class="muted" id="reminders-hint">Active les rappels pour recevoir une notification : sortir les surgelés la veille, penser aux courses le vendredi et le samedi.</p>
+            <button type="button" id="btn-reminders" class="btn btn-block" hidden>Activer les notifications</button>
           </section>
 
           <section class="card">

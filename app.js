@@ -96,6 +96,8 @@
     "Basilic frais": "Fruits et légumes",
     "Chou-fleur": "Fruits et légumes",
     "Pommes": "Fruits et légumes",
+    "Gingembre": "Fruits et légumes",
+    "Avocat": "Fruits et légumes",
     // Viande et poisson
     "Viande hachée de bœuf": "Viande et poisson",
     "Poulet fermier": "Viande et poisson",
@@ -108,6 +110,8 @@
     "Bœuf à braiser": "Viande et poisson",
     "Pavés de saumon": "Viande et poisson",
     "Filets de colin": "Viande et poisson",
+    "Filets de poulet": "Viande et poisson",
+    "Bœuf à griller": "Viande et poisson",
     // Crèmerie
     "Lait": "Crèmerie",
     "Beurre": "Crèmerie",
@@ -121,6 +125,10 @@
     "Pâte à pizza": "Crèmerie",
     "Pâte feuilletée": "Crèmerie",
     "Bûche de chèvre": "Crèmerie",
+    "Reblochon": "Crèmerie",
+    "Fromage à raclette": "Crèmerie",
+    "Beaufort": "Crèmerie",
+    "Cheddar râpé": "Crèmerie",
     // Épicerie
     "Pâtes": "Épicerie",
     "Tomates concassées": "Épicerie",
@@ -138,11 +146,19 @@
     "Pois chiches": "Épicerie",
     "Sucre": "Épicerie",
     "Curry": "Épicerie",
+    "Sauce soja": "Épicerie",
+    "Nouilles chinoises": "Épicerie",
+    "Crozets": "Épicerie",
+    "Tortillas": "Épicerie",
+    "Haricots rouges": "Épicerie",
+    "Maïs en conserve": "Épicerie",
+    "Épices mexicaines": "Épicerie",
     // Surgelés
     "Poisson pané": "Surgelés",
     "Petits pois surgelés": "Surgelés",
     "Haricots verts surgelés": "Surgelés",
     "Épinards surgelés": "Surgelés",
+    "Crevettes décortiquées": "Surgelés",
     // Boulangerie
     "Pain de mie": "Boulangerie",
     "Pains burger": "Boulangerie",
@@ -168,6 +184,8 @@
     "Basilic frais": 1.30,
     "Chou-fleur": 2.00,
     "Pommes": 0.45,
+    "Gingembre": 0.80,
+    "Avocat": 1.20,
     "Viande hachée de bœuf": 0.013,
     "Poulet fermier": 7.50,
     "Lardons": 0.011,
@@ -179,6 +197,8 @@
     "Bœuf à braiser": 0.016,
     "Pavés de saumon": 0.020,
     "Filets de colin": 0.014,
+    "Filets de poulet": 0.010,
+    "Bœuf à griller": 0.018,
     "Lait": 0.001,
     "Beurre": 0.009,
     "Crème fraîche": 0.0035,
@@ -191,6 +211,10 @@
     "Pâte à pizza": 1.20,
     "Pâte feuilletée": 1.40,
     "Bûche de chèvre": 2.20,
+    "Reblochon": 3.20,
+    "Fromage à raclette": 0.012,
+    "Beaufort": 0.022,
+    "Cheddar râpé": 0.014,
     "Pâtes": 0.0017,
     "Tomates concassées": 1.00,
     "Huile d'olive": 0.008,
@@ -207,10 +231,18 @@
     "Pois chiches": 0.90,
     "Sucre": 0.0012,
     "Curry": 0.015,
+    "Sauce soja": 0.006,
+    "Nouilles chinoises": 0.003,
+    "Crozets": 0.004,
+    "Tortillas": 0.30,
+    "Haricots rouges": 0.90,
+    "Maïs en conserve": 0.85,
+    "Épices mexicaines": 0.015,
     "Poisson pané": 0.65,
     "Petits pois surgelés": 0.0028,
     "Haricots verts surgelés": 0.003,
     "Épinards surgelés": 0.003,
+    "Crevettes décortiquées": 0.016,
     "Pain de mie": 1.30,
     "Pains burger": 0.45,
     "Baguettes": 1.00
@@ -615,6 +647,141 @@
         "Ajouter les haricots verts surgelés et l'ail émincé, puis cuire encore 10 minutes.",
         "Saler, poivrer et parsemer de persil ciselé.",
         "Servir bien chaud."
+      ] },
+    { id: "d36", name: "Poulet sauté chinois aux légumes", tags: ["rapide"], minutes: 30,
+      ingredients: [
+        ing("Filets de poulet", 600, "g"), ing("Poivrons", 2, "piece"), ing("Carottes", 300, "g"), ing("Oignons", 2, "piece"),
+        ing("Ail", 2, "gousse"), ing("Gingembre", 1, "piece"), ing("Sauce soja", 60, "ml"), ing("Huile d'olive", 30, "ml"), ing("Riz", 300, "g")
+      ],
+      steps: [
+        "Couper les filets de poulet en lamelles et les faire mariner 10 minutes dans la moitié de la sauce soja.",
+        "Émincer les poivrons, les carottes, les oignons, l'ail et le gingembre.",
+        "Faire sauter le poulet 5 minutes dans l'huile d'olive à feu vif, puis ajouter les légumes et cuire 8 minutes.",
+        "Ajouter le reste de sauce soja, mélanger et servir avec le riz cuit."
+      ] },
+    { id: "d37", name: "Nouilles chinoises aux crevettes", tags: ["rapide"], minutes: 25,
+      ingredients: [
+        ing("Nouilles chinoises", 500, "g"), ing("Crevettes décortiquées", 300, "g"), ing("Poivrons", 2, "piece"), ing("Carottes", 200, "g"),
+        ing("Oignons", 1, "piece"), ing("Ail", 1, "gousse"), ing("Gingembre", 1, "piece"), ing("Sauce soja", 50, "ml"), ing("Huile d'olive", 20, "ml")
+      ],
+      steps: [
+        "Faire cuire les nouilles chinoises selon le paquet, puis les égoutter.",
+        "Émincer les légumes, l'ail et le gingembre, et les faire sauter 5 minutes dans l'huile d'olive.",
+        "Ajouter les crevettes et cuire 4 minutes jusqu'à ce qu'elles soient roses.",
+        "Ajouter les nouilles et la sauce soja, mélanger 2 minutes et servir."
+      ] },
+    { id: "d38", name: "Bœuf sauté aux oignons et poivrons", tags: ["rapide"], minutes: 25,
+      ingredients: [
+        ing("Bœuf à griller", 500, "g"), ing("Oignons", 2, "piece"), ing("Poivrons", 3, "piece"), ing("Ail", 1, "gousse"),
+        ing("Gingembre", 1, "piece"), ing("Sauce soja", 50, "ml"), ing("Huile d'olive", 20, "ml"), ing("Riz", 300, "g")
+      ],
+      steps: [
+        "Couper le bœuf en fines lamelles et les légumes en lanières.",
+        "Faire sauter le bœuf 2 minutes à feu vif dans l'huile d'olive, puis le réserver.",
+        "Faire revenir les oignons, les poivrons, l'ail et le gingembre 6 minutes.",
+        "Remettre le bœuf, ajouter la sauce soja, mélanger et servir avec le riz."
+      ] },
+    { id: "d39", name: "Soupe de nouilles chinoises au poulet", tags: ["pas-cher"], minutes: 35,
+      ingredients: [
+        ing("Filets de poulet", 400, "g"), ing("Nouilles chinoises", 250, "g"), ing("Bouillon cube", 2, "piece"), ing("Carottes", 200, "g"),
+        ing("Champignons de Paris", 200, "g"), ing("Oignons", 1, "piece"), ing("Ail", 1, "gousse"), ing("Gingembre", 1, "piece"), ing("Sauce soja", 40, "ml")
+      ],
+      steps: [
+        "Faire chauffer 1,5 litre d'eau avec les bouillons cubes.",
+        "Ajouter les carottes en rondelles, les champignons émincés, l'oignon, l'ail et le gingembre, puis cuire 10 minutes.",
+        "Ajouter le poulet coupé en morceaux et cuire 10 minutes.",
+        "Ajouter les nouilles chinoises, la sauce soja et cuire 3 minutes avant de servir."
+      ] },
+    { id: "d40", name: "Tartiflette", tags: ["avance"], minutes: 60,
+      ingredients: [
+        ing("Reblochon", 1, "piece"), ing("Pommes de terre", 1200, "g"), ing("Lardons", 250, "g"),
+        ing("Oignons", 2, "piece"), ing("Crème fraîche", 100, "ml"), ing("Huile d'olive", 10, "ml")
+      ],
+      steps: [
+        "Éplucher les pommes de terre et les faire cuire 15 minutes à l'eau, puis les couper en rondelles.",
+        "Faire revenir les lardons et les oignons dans l'huile d'olive.",
+        "Dans un plat, étaler les pommes de terre, ajouter les lardons et la crème fraîche.",
+        "Couper le reblochon en deux dans l'épaisseur et le poser sur le dessus, croûte vers le haut.",
+        "Cuire 25 minutes au four à 200 °C jusqu'à ce que le fromage soit fondu."
+      ] },
+    { id: "d41", name: "Raclette et charcuterie", tags: ["rapide"], minutes: 25,
+      ingredients: [
+        ing("Fromage à raclette", 800, "g"), ing("Pommes de terre", 1200, "g"), ing("Jambon", 10, "tranche"), ing("Salade verte", 1, "piece")
+      ],
+      steps: [
+        "Éplucher les pommes de terre et les faire cuire 20 minutes à l'eau salée.",
+        "Couper le fromage à raclette en tranches et le jambon en morceaux.",
+        "Faire fondre le fromage à l'appareil à raclette et servir avec les pommes de terre chaudes.",
+        "Accompagner de la salade assaisonnée."
+      ] },
+    { id: "d42", name: "Crozets au Beaufort", tags: ["rapide"], minutes: 25,
+      ingredients: [
+        ing("Crozets", 500, "g"), ing("Beaufort", 150, "g"), ing("Crème fraîche", 200, "ml"),
+        ing("Lardons", 200, "g"), ing("Oignons", 2, "piece")
+      ],
+      steps: [
+        "Faire cuire les crozets 15 minutes dans l'eau bouillante salée, puis les égoutter.",
+        "Faire revenir les lardons et les oignons à la poêle.",
+        "Râper le Beaufort et l'ajouter avec la crème fraîche dans la poêle.",
+        "Ajouter les crozets, mélanger 2 minutes à feu doux et servir."
+      ] },
+    { id: "d43", name: "Salade de crozets au Beaufort", tags: ["rapide"], minutes: 25,
+      ingredients: [
+        ing("Crozets", 300, "g"), ing("Beaufort", 150, "g"), ing("Jambon", 6, "tranche"), ing("Tomates", 4, "piece"),
+        ing("Salade verte", 1, "piece"), ing("Huile d'olive", 30, "ml"), ing("Vinaigre balsamique", 15, "ml")
+      ],
+      steps: [
+        "Faire cuire les crozets 15 minutes, les égoutter et les refroidir sous l'eau froide.",
+        "Couper le Beaufort, le jambon et les tomates en petits morceaux.",
+        "Mélanger les crozets, la salade, le jambon, le fromage et les tomates.",
+        "Assaisonner avec l'huile d'olive et le vinaigre balsamique."
+      ] },
+    { id: "d44", name: "Tacos mexicains au bœuf", tags: ["rapide"], minutes: 25,
+      ingredients: [
+        ing("Tortillas", 10, "piece"), ing("Viande hachée de bœuf", 500, "g"), ing("Oignons", 1, "piece"), ing("Poivrons", 2, "piece"),
+        ing("Haricots rouges", 1, "boite"), ing("Maïs en conserve", 1, "boite"), ing("Épices mexicaines", 15, "g"),
+        ing("Cheddar râpé", 120, "g"), ing("Salade verte", 1, "piece"), ing("Tomates", 3, "piece")
+      ],
+      steps: [
+        "Faire revenir les oignons et les poivrons émincés, puis ajouter la viande hachée et les épices.",
+        "Ajouter les haricots rouges égouttés et le maïs, puis cuire 8 minutes.",
+        "Réchauffer les tortillas à la poêle sèche.",
+        "Garnir les tortillas de viande, de salade, de tomates et de cheddar râpé, puis refermer."
+      ] },
+    { id: "d45", name: "Chili con carne", tags: ["avance"], minutes: 50,
+      ingredients: [
+        ing("Viande hachée de bœuf", 500, "g"), ing("Haricots rouges", 2, "boite"), ing("Tomates concassées", 2, "boite400"),
+        ing("Oignons", 2, "piece"), ing("Ail", 2, "gousse"), ing("Poivrons", 1, "piece"), ing("Maïs en conserve", 1, "boite"),
+        ing("Épices mexicaines", 20, "g"), ing("Riz", 300, "g"), ing("Huile d'olive", 20, "ml")
+      ],
+      steps: [
+        "Faire revenir les oignons, l'ail et le poivron dans l'huile d'olive.",
+        "Ajouter la viande hachée et les épices mexicaines, puis cuire 5 minutes.",
+        "Ajouter les tomates concassées, les haricots rouges et le maïs, puis mijoter 30 minutes à feu doux.",
+        "Cuire le riz et servir avec le chili."
+      ] },
+    { id: "d46", name: "Fajitas de poulet", tags: ["rapide"], minutes: 30,
+      ingredients: [
+        ing("Filets de poulet", 600, "g"), ing("Poivrons", 3, "piece"), ing("Oignons", 2, "piece"), ing("Tortillas", 10, "piece"),
+        ing("Épices mexicaines", 15, "g"), ing("Huile d'olive", 25, "ml"), ing("Cheddar râpé", 100, "g"),
+        ing("Crème fraîche", 150, "ml"), ing("Salade verte", 1, "piece")
+      ],
+      steps: [
+        "Couper le poulet, les poivrons et les oignons en lanières.",
+        "Faire sauter le poulet avec les épices dans l'huile d'olive 8 minutes, puis ajouter les poivrons et les oignons et cuire 6 minutes.",
+        "Réchauffer les tortillas à la poêle sèche.",
+        "Garnir les tortillas de poulet, de salade, de cheddar et de crème fraîche, puis rouler."
+      ] },
+    { id: "d47", name: "Salade mexicaine au maïs, avocat et haricots rouges", tags: ["rapide", "vegetarien", "pas-cher"], minutes: 20,
+      ingredients: [
+        ing("Salade verte", 1, "piece"), ing("Maïs en conserve", 1, "boite"), ing("Haricots rouges", 1, "boite"), ing("Avocat", 2, "piece"),
+        ing("Tomates", 4, "piece"), ing("Oignons", 1, "piece"), ing("Citron", 1, "piece"), ing("Huile d'olive", 30, "ml"), ing("Tortillas", 6, "piece")
+      ],
+      steps: [
+        "Couper les tortillas en lanières et les griller 5 minutes au four à 200 °C.",
+        "Égoutter le maïs et les haricots rouges, puis couper les tomates, l'avocat et l'oignon.",
+        "Mélanger la salade, les légumes, les haricots et le maïs.",
+        "Assaisonner avec le jus de citron et l'huile d'olive, et servir avec les lanières de tortillas grillées."
       ] }
   ];
 
@@ -640,21 +807,32 @@
     return week;
   }
 
+  const STATE_VERSION = 3;
+
+  function cloneDish(d) {
+    return {
+      id: d.id, name: d.name, tags: d.tags.slice(), minutes: d.minutes,
+      favorite: d.favorite === true,
+      steps: d.steps.slice(),
+      ingredients: d.ingredients.map(function (i) { return { name: i.name, qty: i.qty, unit: i.unit, rayon: i.rayon }; })
+    };
+  }
+
   function defaultState() {
     return {
-      version: 2,
+      version: STATE_VERSION,
       persons: DEFAULT_PERSONS,
-      dishes: DEFAULT_DISHES.map(function (d) {
-        return {
-          id: d.id, name: d.name, tags: d.tags.slice(), minutes: d.minutes,
-          steps: d.steps.slice(),
-          ingredients: d.ingredients.map(function (i) { return { name: i.name, qty: i.qty, unit: i.unit, rayon: i.rayon }; })
-        };
-      }),
+      dishes: DEFAULT_DISHES.map(cloneDish),
       week: defaultWeek(),
       checked: {},
       tab: "semaine",
       savedWeeks: [],
+      plans: [{ id: "plan-main", name: "Ma semaine", week: defaultWeek() }],
+      activePlanId: "plan-main",
+      history: [],
+      prices: {},
+      rayonOrder: RAYONS.slice(),
+      reminders: false,
       pantry: DEFAULT_PANTRY.slice(),
       extras: [],
       theme: "auto",
@@ -738,11 +916,36 @@
           ? raw.steps.filter(function (s) { return typeof s === "string" && s.trim(); }).map(function (s) { return s.trim().slice(0, 300); }).slice(0, 20)
           : [];
 
-        clean.dishes.push({ id: id, name: name.slice(0, 80), tags: tags, minutes: minutes, steps: steps, ingredients: ings });
+        clean.dishes.push({ id: id, name: name.slice(0, 80), tags: tags, minutes: minutes, favorite: raw.favorite === true, steps: steps, ingredients: ings });
       });
     }
 
     clean.week = sanitizeWeek(data.week);
+
+    const rawWeek = sanitizeWeek(data.week);
+    clean.plans = [];
+    if (Array.isArray(data.plans)) {
+      const usedPlanIds = new Set();
+      data.plans.forEach(function (raw, index) {
+        if (!raw || typeof raw !== "object" || clean.plans.length >= 12) return;
+        let id = typeof raw.id === "string" && raw.id ? raw.id : makeId() + "p" + index;
+        while (usedPlanIds.has(id)) id = makeId() + "p" + index;
+        usedPlanIds.add(id);
+        const name = typeof raw.name === "string" && raw.name.trim() ? raw.name.trim().slice(0, 40) : "Semaine " + (clean.plans.length + 1);
+        clean.plans.push({ id: id, name: name, week: sanitizeWeek(raw.week) });
+      });
+    }
+    let activePlan = null;
+    if (clean.plans.length > 0) {
+      const rawActive = typeof data.activePlanId === "string" ? data.activePlanId : "";
+      activePlan = clean.plans.find(function (p) { return p.id === rawActive; }) || clean.plans[0];
+    } else {
+      // Anciennes sauvegardes sans plusieurs semaines : la semaine en cours devient « Ma semaine ».
+      activePlan = { id: "plan-main", name: "Ma semaine", week: rawWeek };
+      clean.plans = [activePlan];
+    }
+    clean.activePlanId = activePlan.id;
+    clean.week = cloneWeek(activePlan.week);
 
     clean.savedWeeks = [];
     if (Array.isArray(data.savedWeeks)) {
@@ -793,9 +996,61 @@
       });
     }
 
+    clean.history = [];
+    if (Array.isArray(data.history)) {
+      data.history.forEach(function (raw) {
+        if (!raw || typeof raw !== "object" || clean.history.length >= 200) return;
+        const dishId = typeof raw.dishId === "string" ? raw.dishId : "";
+        const name = typeof raw.name === "string" ? raw.name.trim().slice(0, 80) : "";
+        const date = typeof raw.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(raw.date) ? raw.date : "";
+        if (!dishId || !date) return;
+        clean.history.push({ dishId: dishId, name: name, date: date });
+      });
+    }
+
+    clean.prices = {};
+    if (data.prices && typeof data.prices === "object") {
+      Object.keys(data.prices).forEach(function (k) {
+        if (typeof data.prices[k] !== "number" && typeof data.prices[k] !== "string") return;
+        const v = Number(data.prices[k]);
+        if (Number.isFinite(v) && v > 0 && v < 1000) clean.prices[String(k).slice(0, 60)] = v;
+      });
+    }
+
+    clean.rayonOrder = RAYONS.slice();
+    if (Array.isArray(data.rayonOrder)) {
+      const ordered = [];
+      data.rayonOrder.forEach(function (r) {
+        if (RAYONS.indexOf(r) !== -1 && ordered.indexOf(r) === -1) ordered.push(r);
+      });
+      RAYONS.forEach(function (r) { if (ordered.indexOf(r) === -1) ordered.push(r); });
+      clean.rayonOrder = ordered;
+    }
+
+    clean.reminders = data.reminders === true;
+
     if (["auto", "light", "dark"].indexOf(data.theme) !== -1) clean.theme = data.theme;
     if (["normal", "large"].indexOf(data.textSize) !== -1) clean.textSize = data.textSize;
     if (["semaine", "courses", "plats", "plus"].indexOf(data.tab) !== -1) clean.tab = data.tab;
+    return clean;
+  }
+
+  function addMissingDefaultDishes(stateObj) {
+    const existingIds = new Set(stateObj.dishes.map(function (d) { return d.id; }));
+    DEFAULT_DISHES.forEach(function (d) {
+      if (!existingIds.has(d.id)) stateObj.dishes.push(cloneDish(d));
+    });
+  }
+
+  // Convertit une sauvegarde de n'importe quelle ancienne version vers la version actuelle.
+  function migrateState(data) {
+    if (!data || typeof data !== "object" || !Number.isInteger(data.version)) return null;
+    if (data.version < 1 || data.version > STATE_VERSION) return null;
+    const clean = sanitizeState(data);
+    if (data.version < STATE_VERSION) {
+      addMissingDefaultDishes(clean);
+      clean.version = STATE_VERSION;
+    }
     return clean;
   }
 
@@ -804,20 +1059,9 @@
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return defaultState();
       const data = JSON.parse(raw);
-      if (!data || typeof data !== "object" || (data.version !== 1 && data.version !== 2)) return defaultState();
-      const clean = sanitizeState(data);
-      if (data.version === 1) {
-        // Mise à jour : ajouter les nouvelles recettes aux plats déjà enregistrés.
-        const existingIds = new Set(clean.dishes.map(function (d) { return d.id; }));
-        DEFAULT_DISHES.forEach(function (d) {
-          if (existingIds.has(d.id)) return;
-          clean.dishes.push({
-            id: d.id, name: d.name, tags: d.tags.slice(), minutes: d.minutes,
-            steps: d.steps.slice(),
-            ingredients: d.ingredients.map(function (i) { return { name: i.name, qty: i.qty, unit: i.unit, rayon: i.rayon }; })
-          });
-        });
-        clean.version = 2;
+      const clean = migrateState(data);
+      if (!clean) return defaultState();
+      if (data.version !== STATE_VERSION) {
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(clean)); } catch (err) { /* ignoré */ }
       }
       return clean;
@@ -827,6 +1071,11 @@
   }
 
   function save() {
+    // La semaine affichée reste toujours celle de la semaine active.
+    if (state.plans && state.activePlanId) {
+      const activePlan = state.plans.find(function (p) { return p.id === state.activePlanId; });
+      if (activePlan) activePlan.week = cloneWeek(state.week);
+    }
     // Une case cochée ne reste en mémoire que si l'article est encore dans la liste.
     const keys = new Set(buildList().items.map(function (i) { return i.key; }));
     Object.keys(state.checked).forEach(function (k) {
@@ -852,6 +1101,11 @@
 
   function getDish(id) {
     return state.dishes.find(function (d) { return d.id === id; }) || null;
+  }
+
+  function getPrice(name) {
+    if (state && state.prices && typeof state.prices[name] === "number" && state.prices[name] > 0) return state.prices[name];
+    return PRICES[name];
   }
 
   function slotInfo(slot) {
@@ -912,7 +1166,8 @@
       if (pantry.has(normalizeText(item.name))) item.rayon = "Placard";
     });
 
-    const groups = GROUP_ORDER.map(function (rayon) {
+    const order = state.rayonOrder.concat(["Placard"]);
+    const groups = order.map(function (rayon) {
       const groupItems = items
         .filter(function (i) { return i.rayon === rayon; })
         .sort(function (a, b) { return a.name.localeCompare(b.name, "fr"); });
@@ -924,7 +1179,7 @@
     let hasBudget = false;
     ordered.forEach(function (item) {
       if (item.isExtra) return;
-      const price = PRICES[item.name];
+      const price = getPrice(item.name);
       if (typeof price !== "number") return;
       hasBudget = true;
       if (item.unit === "g" || item.unit === "ml") budget += roundMeasure(item.qty) * price;
@@ -1101,6 +1356,8 @@
     save();
     renderPersons();
     renderCourses();
+    renderWeekRecap();
+    renderReminders();
   }
 
   /* ------------------------------------------------------------------ *
@@ -1149,6 +1406,9 @@
     refs.weekSummary.textContent = planned === 0 ? "Aucun repas choisi" : planned + " repas sur 14";
     refs.clearWeek.disabled = planned === 0;
     refs.saveWeek.disabled = planned === 0;
+    renderWeekPlans();
+    renderWeekRecap();
+    renderReminders();
   }
 
   /* ------------------------------------------------------------------ *
@@ -1267,43 +1527,6 @@
     return copy;
   }
 
-  function proposeWeek() {
-    if (state.dishes.length === 0) {
-      showToast("Ajoute d'abord des plats dans l'onglet Plats.");
-      return;
-    }
-    const hadMeals = countPlanned() > 0;
-    if (hadMeals && !window.confirm("Proposer une nouvelle semaine ? Les repas déjà choisis seront remplacés (l'ancienne semaine est enregistrée).")) return;
-    if (hadMeals) storeWeekSnapshot();
-
-    const ids = state.dishes.map(function (d) { return d.id; });
-    let bag = [];
-    let last = null;
-    function nextId() {
-      if (bag.length === 0) {
-        bag = shuffle(ids);
-        // évite de retomber sur le plat précédent quand un autre choix est possible
-        if (bag.length > 1 && bag[bag.length - 1] === last) bag.unshift(bag.pop());
-      }
-      last = bag.pop();
-      return last;
-    }
-
-    const week = defaultWeek();
-    DAYS.forEach(function (d) {
-      MEALS.forEach(function (m) {
-        week[d.key][m.key] = { type: "dish", dishId: nextId() };
-      });
-    });
-
-    state.week = week;
-    state.checked = {};
-    save();
-    renderAll();
-    window.scrollTo(0, 0);
-    showToast(hadMeals ? "Nouvelle semaine proposée. L'ancienne est enregistrée." : "Nouvelle semaine proposée.");
-  }
-
   /* ------------------------------------------------------------------ *
    *  Rendu : la liste de courses
    * ------------------------------------------------------------------ */
@@ -1320,6 +1543,7 @@
     }
     refs.progressBar.style.width = Math.round((done / total) * 100) + "%";
     refs.btnUncheck.hidden = done === 0;
+    renderReminders();
   }
 
   function renderCourses() {
@@ -1633,14 +1857,14 @@
 
     // --- Recherche, filtres et liste des plats ---
     const searchInput = el("input", {
-      class: "input", id: "picker-search", type: "search", placeholder: "Rechercher un plat…",
-      "aria-label": "Rechercher un plat", autocomplete: "off"
+      class: "input", id: "picker-search", type: "search", placeholder: "Rechercher un plat ou un ingrédient…",
+      "aria-label": "Rechercher un plat ou un ingrédient", autocomplete: "off"
     });
     const listEl = el("div", { class: "picker-list" });
     const emptyMsg = el("p", { class: "empty-small", hidden: true });
 
     const chips = el("div", { class: "chips", role: "group", "aria-label": "Filtrer par étiquette" });
-    const chipDefs = [{ key: "tous", label: "Tous" }].concat(TAGS);
+    const chipDefs = [{ key: "tous", label: "Tous" }, { key: "favoris", label: "★ Favoris" }].concat(TAGS);
     const chipButtons = chipDefs.map(function (def) {
       const btn = el("button", { type: "button", class: "chip" + (def.key === "tous" ? " active" : ""), "aria-pressed": def.key === "tous" ? "true" : "false" }, def.label);
       btn.addEventListener("click", function () {
@@ -1659,8 +1883,13 @@
       listEl.innerHTML = "";
       let count = 0;
       state.dishes.forEach(function (dish) {
-        if (activeTag !== "tous" && dish.tags.indexOf(activeTag) === -1) return;
-        if (q && normalizeText(dish.name).indexOf(q) === -1) return;
+        if (activeTag === "favoris") {
+          if (!dish.favorite) return;
+        } else if (activeTag !== "tous" && dish.tags.indexOf(activeTag) === -1) return;
+        if (q) {
+          const searchable = normalizeText(dish.name + " " + dish.ingredients.map(function (i) { return i.name; }).join(" "));
+          if (searchable.indexOf(q) === -1) return;
+        }
         count++;
         const isCurrent = !!(slot && slot.type === "dish" && slot.dishId === dish.id);
         const tagLabels = dish.tags.map(function (t) { return TAG_LABELS[t]; }).join(" · ");
@@ -1767,19 +1996,43 @@
     refs.dishesList.innerHTML = "";
     if (state.dishes.length === 0) {
       refs.dishesList.append(el("div", { class: "empty" }, el("p", { text: "Aucun plat pour l'instant. Ajoute ton premier plat avec le bouton ci-dessus." })));
+      if (refs.dishesCount) refs.dishesCount.textContent = "0 plat";
       return;
     }
-    state.dishes.forEach(function (dish) {
+    const q = normalizeText(dishesFilter.q);
+    const sorted = state.dishes.slice().sort(function (a, b) {
+      return (b.favorite ? 1 : 0) - (a.favorite ? 1 : 0);
+    });
+    let shown = 0;
+    sorted.forEach(function (dish) {
+      if (dishesFilter.tag === "favoris") {
+        if (!dish.favorite) return;
+      } else if (dishesFilter.tag !== "tous" && dish.tags.indexOf(dishesFilter.tag) === -1) return;
+      const searchable = normalizeText(dish.name + " " + dish.ingredients.map(function (i) { return i.name; }).join(" "));
+      if (q && searchable.indexOf(q) === -1) return;
+      shown++;
+
       const names = dish.ingredients.map(function (i) { return i.name; }).join(", ");
       const metaParts = [];
       if (dish.minutes) metaParts.push(formatDuration(dish.minutes));
       metaParts.push(dish.ingredients.length + (dish.ingredients.length > 1 ? " ingrédients" : " ingrédient"));
+      const last = lastCookedFor(dish.id);
+      if (last) metaParts.push("Dernière fois : " + formatAgo(last));
       const pills = dish.tags.length
         ? el("div", { class: "pills" }, dish.tags.map(function (t) { return el("span", { class: "pill", text: TAG_LABELS[t] }); }))
         : null;
       refs.dishesList.append(
-        el("article", { class: "dish-card" },
-          el("h3", { text: dish.name }),
+        el("article", { class: "dish-card" + (dish.favorite ? " is-favorite" : "") },
+          el("div", { class: "dish-head" },
+            el("h3", { text: dish.name }),
+            el("button", {
+              type: "button",
+              class: "star-btn" + (dish.favorite ? " active" : ""),
+              "aria-label": (dish.favorite ? "Retirer des favoris : " : "Ajouter aux favoris : ") + dish.name,
+              "aria-pressed": dish.favorite ? "true" : "false",
+              onclick: function () { toggleFavorite(dish.id); }
+            }, dish.favorite ? "★" : "☆")
+          ),
           pills,
           el("p", { class: "dish-meta", text: metaParts.join(" · ") }),
           el("p", { class: "dish-ing", text: names || "Aucun ingrédient" }),
@@ -1791,6 +2044,13 @@
         )
       );
     });
+    if (shown === 0) {
+      refs.dishesList.append(el("div", { class: "empty" },
+        el("p", { text: "Aucun plat ne correspond à cette recherche." }),
+        el("button", { type: "button", class: "btn btn-small", onclick: function () { dishesFilter = { q: "", tag: "tous" }; if (refs.dishesSearch) refs.dishesSearch.value = ""; buildDishesChips(); renderDishes(); } }, "Effacer les filtres")
+      ));
+    }
+    if (refs.dishesCount) refs.dishesCount.textContent = shown + " plat" + (shown > 1 ? "s" : "") + " sur " + state.dishes.length;
   }
 
   function deleteDish(dishId) {
@@ -1821,10 +2081,21 @@
     if (!dish) return;
     const steps = dish.steps || [];
 
+    function timerButtonFor(text) {
+      const dur = parseStepDuration(text);
+      if (!dur) return null;
+      return el("button", {
+        type: "button", class: "timer-btn", "aria-label": "Lancer un minuteur de " + dur.label,
+        onclick: function () { startTimer(dur.seconds, dur.label); }
+      }, "⏱ " + dur.label);
+    }
+
     function showOverview() {
       const metaParts = [];
       if (dish.minutes) metaParts.push("Temps de préparation : " + formatDuration(dish.minutes));
       dish.tags.forEach(function (t) { metaParts.push(TAG_LABELS[t]); });
+      const last = lastCookedFor(dish.id);
+      if (last) metaParts.push("Dernière fois : " + formatAgo(last));
 
       const ingsList = el("ul", { class: "recipe-ings" },
         dish.ingredients.map(function (i) {
@@ -1834,10 +2105,19 @@
 
       let stepsNode;
       if (steps.length) {
-        stepsNode = el("ol", { class: "recipe-steps" }, steps.map(function (s) { return el("li", { text: s }); }));
+        stepsNode = el("ol", { class: "recipe-steps" }, steps.map(function (s) {
+          return el("li", {}, el("span", { text: s }), timerButtonFor(s));
+        }));
       } else {
         stepsNode = el("p", { class: "muted", text: "Pas encore d'étapes pour ce plat. Tu peux les ajouter avec « Modifier »." });
       }
+
+      const cookedToday = state.history.some(function (h) { return h.dishId === dish.id && h.date === todayIso(); });
+      const cookedBtn = el("button", {
+        type: "button", class: "btn btn-small",
+        disabled: cookedToday,
+        onclick: function () { markCooked(dish.id); showOverview(); }
+      }, cookedToday ? "Cuisiné aujourd'hui ✓" : "Marquer comme cuisiné");
 
       const cookBtn = el("button", {
         type: "button", class: "btn btn-primary", disabled: steps.length === 0,
@@ -1849,9 +2129,11 @@
         el("h3", { text: "Ingrédients pour 5 personnes" }),
         dish.ingredients.length ? ingsList : el("p", { class: "muted", text: "Aucun ingrédient enregistré." }),
         el("h3", { text: "Préparation" }),
+        steps.length ? el("p", { class: "muted small", text: "Touche ⏱ à côté d'une étape pour lancer un minuteur." }) : null,
         stepsNode,
         el("div", { class: "form-actions" },
-          el("button", { type: "button", class: "btn", onclick: closeModal }, "Fermer"),
+          el("button", { type: "button", class: "btn btn-small", onclick: closeModal }, "Fermer"),
+          cookedBtn,
           cookBtn
         )
       );
@@ -1859,9 +2141,11 @@
     }
 
     function showCook(index) {
+      const timerBtn = timerButtonFor(steps[index]);
       const content = el("div", { class: "cook" },
         el("p", { class: "cook-count", text: "Étape " + (index + 1) + " sur " + steps.length }),
         el("p", { class: "cook-text", text: steps[index] }),
+        timerBtn ? el("div", { class: "cook-timer" }, timerBtn) : null,
         el("div", { class: "form-actions" },
           el("button", {
             type: "button", class: "btn", disabled: index === 0,
@@ -2087,7 +2371,7 @@
         existing.steps = steps;
         saved = existing;
       } else {
-        saved = { id: makeId(), name: name.slice(0, 70), tags: tags, minutes: minutes, steps: steps, ingredients: ings };
+        saved = { id: makeId(), name: name.slice(0, 70), tags: tags, minutes: minutes, favorite: false, steps: steps, ingredients: ings };
         state.dishes.push(saved);
       }
       save();
@@ -2185,13 +2469,17 @@
     let data;
     try {
       data = JSON.parse(text);
-      if (!data || typeof data !== "object" || data.version !== 1) throw new Error("format");
     } catch (err) {
       showToast("Fichier illisible : ce n'est pas une sauvegarde de l'application.");
       return;
     }
+    const clean = migrateState(data);
+    if (!clean) {
+      showToast("Fichier illisible : ce n'est pas une sauvegarde de l'application.");
+      return;
+    }
     if (!window.confirm("Importer ce planning ? Les données actuelles (plats, semaine, semaines enregistrées) seront remplacées.")) return;
-    state = sanitizeState(data);
+    state = clean;
     save();
     renderAll();
     setTab("semaine", false);
@@ -2209,6 +2497,904 @@
       reader.onerror = function () { showToast("Lecture du fichier impossible."); };
       reader.readAsText(file);
     }
+  }
+
+  /* ------------------------------------------------------------------ *
+   *  Favoris, historique et récap de la semaine
+   * ------------------------------------------------------------------ */
+
+  function todayIso() {
+    const d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+
+  function daysSince(iso) {
+    const parts = iso.split("-");
+    const then = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+    const now = new Date();
+    now.setHours(0, 0, 0, 0);
+    return Math.round((now.getTime() - then.getTime()) / 86400000);
+  }
+
+  function formatAgo(iso) {
+    const n = daysSince(iso);
+    if (n <= 0) return "aujourd'hui";
+    if (n === 1) return "hier";
+    if (n < 30) return "il y a " + n + " jours";
+    if (n < 365) return "il y a " + Math.round(n / 30) + " mois";
+    return "il y a plus d'un an";
+  }
+
+  function lastCookedFor(dishId) {
+    let last = null;
+    state.history.forEach(function (h) {
+      if (h.dishId === dishId && (!last || h.date > last)) last = h.date;
+    });
+    return last;
+  }
+
+  function toggleFavorite(dishId) {
+    const dish = getDish(dishId);
+    if (!dish) return;
+    dish.favorite = !dish.favorite;
+    save();
+    renderDishes();
+    showToast(dish.favorite ? "Ajouté aux favoris." : "Retiré des favoris.");
+  }
+
+  function markCooked(dishId) {
+    const dish = getDish(dishId);
+    if (!dish) return;
+    const today = todayIso();
+    if (state.history.some(function (h) { return h.dishId === dishId && h.date === today; })) return;
+    state.history.push({ dishId: dish.id, name: dish.name, date: today });
+    if (state.history.length > 200) state.history = state.history.slice(-200);
+    save();
+    renderDishes();
+    showToast("Marqué comme cuisiné aujourd'hui.");
+  }
+
+  // Classe un plat : végétarien, poisson ou viande (pour l'équilibre des menus).
+  function dishProtein(dish) {
+    if (!dish) return "other";
+    if (dish.tags.indexOf("vegetarien") !== -1) return "veg";
+    const names = normalizeText(dish.ingredients.map(function (i) { return i.name; }).join(" "));
+    if (/poisson|colin|saumon|thon|crevette|cabillaud|merlu|sardine|maquereau/.test(names)) return "fish";
+    if (/viande|bœuf|boeuf|poulet|dinde|steak|lardon|jambon|merguez|saucisse|veau|agneau|porc|canard/.test(names)) return "meat";
+    return "other";
+  }
+
+  function computeWeekStats(week) {
+    let meals = 0, veg = 0, fish = 0, meat = 0, other = 0, quick = 0, cost = 0, hasCost = false;
+    DAYS.forEach(function (d) {
+      MEALS.forEach(function (m) {
+        const slot = week && week[d.key] ? week[d.key][m.key] : null;
+        if (!slot) return;
+        meals++;
+        if (slot.type !== "dish") return;
+        const dish = getDish(slot.dishId);
+        if (!dish) return;
+        if (dish.tags.indexOf("rapide") !== -1) quick++;
+        const p = dishProtein(dish);
+        if (p === "veg") veg++;
+        else if (p === "fish") fish++;
+        else if (p === "meat") meat++;
+        else other++;
+        if (slot.leftovers === true) return;
+        const factor = (slot.persons || state.persons) / 5;
+        let dishCost = 0, dishHas = false;
+        dish.ingredients.forEach(function (i) {
+          const price = getPrice(i.name);
+          if (typeof price !== "number") return;
+          dishHas = true;
+          dishCost += i.qty * factor * price;
+        });
+        if (dishHas) { cost += dishCost; hasCost = true; }
+      });
+    });
+    return { meals: meals, veg: veg, fish: fish, meat: meat, other: other, quick: quick, cost: cost, hasCost: hasCost };
+  }
+
+  function dishEstimateCost(dish) {
+    const factor = state.persons / 5;
+    let cost = 0, has = false;
+    dish.ingredients.forEach(function (i) {
+      const price = getPrice(i.name);
+      if (typeof price !== "number") return;
+      has = true;
+      cost += i.qty * factor * price;
+    });
+    return has ? cost : 0;
+  }
+
+  function renderWeekRecap() {
+    const box = refs.weekRecap;
+    if (!box) return;
+    const stats = computeWeekStats(state.week);
+    box.innerHTML = "";
+    if (stats.meals === 0) { box.hidden = true; return; }
+    box.hidden = false;
+    const items = [
+      { label: "Repas", value: String(stats.meals) },
+      { label: "Végétariens", value: String(stats.veg) },
+      { label: "Poisson", value: String(stats.fish) },
+      { label: "Rapides", value: String(stats.quick) }
+    ];
+    if (stats.hasCost) items.push({ label: "Budget estimé", value: "~" + Math.max(1, Math.round(stats.cost)) + " €" });
+    box.append(
+      el("h3", { class: "recap-title", text: "Récap de la semaine" }),
+      el("div", { class: "recap-grid" }, items.map(function (it) {
+        return el("div", { class: "recap-item" },
+          el("span", { class: "recap-value", text: it.value }),
+          el("span", { class: "recap-label", text: it.label })
+        );
+      }))
+    );
+  }
+
+  /* ------------------------------------------------------------------ *
+   *  Plusieurs semaines planifiées
+   * ------------------------------------------------------------------ */
+
+  function getPlan(id) {
+    return state.plans.find(function (p) { return p.id === id; }) || null;
+  }
+
+  function syncActivePlan() {
+    const active = getPlan(state.activePlanId);
+    if (active) active.week = cloneWeek(state.week);
+  }
+
+  function switchPlan(planId) {
+    if (planId === state.activePlanId) return;
+    const target = getPlan(planId);
+    if (!target) return;
+    syncActivePlan();
+    state.activePlanId = planId;
+    state.week = cloneWeek(target.week);
+    state.checked = {};
+    save();
+    renderAll();
+    window.scrollTo(0, 0);
+    showToast("Semaine affichée : " + target.name);
+  }
+
+  function planAutoName() {
+    const names = new Set(state.plans.map(function (p) { return p.name; }));
+    let n = state.plans.length + 1;
+    while (names.has("Semaine " + n)) n++;
+    return "Semaine " + n;
+  }
+
+  function addPlan(name) {
+    syncActivePlan();
+    const clean = String(name || "").trim().replace(/\s+/g, " ").slice(0, 40);
+    const plan = { id: makeId(), name: clean || planAutoName(), week: defaultWeek() };
+    state.plans.push(plan);
+    state.activePlanId = plan.id;
+    state.week = defaultWeek();
+    state.checked = {};
+    save();
+    renderAll();
+    window.scrollTo(0, 0);
+    showToast("Nouvelle semaine créée : " + plan.name);
+  }
+
+  function deletePlan(planId) {
+    if (state.plans.length <= 1) return;
+    const plan = getPlan(planId);
+    if (!plan) return;
+    if (!window.confirm("Supprimer la semaine « " + plan.name + " » et ses repas ?")) return;
+    state.plans = state.plans.filter(function (p) { return p.id !== planId; });
+    if (state.activePlanId === planId) {
+      state.activePlanId = state.plans[0].id;
+      state.week = cloneWeek(state.plans[0].week);
+      state.checked = {};
+    }
+    save();
+    renderAll();
+    showToast("Semaine supprimée.");
+  }
+
+  function renamePlan(planId, name) {
+    const plan = getPlan(planId);
+    const clean = String(name || "").trim().replace(/\s+/g, " ").slice(0, 40);
+    if (!plan || !clean) return;
+    plan.name = clean;
+    save();
+    renderWeekPlans();
+    showToast("Semaine renommée.");
+  }
+
+  function openNewPlan() {
+    const input = el("input", { class: "input", id: "plan-name", type: "text", maxlength: "40", placeholder: "Ex. : Vacances, Semaine 2", value: planAutoName(), autocomplete: "off" });
+    const form = el("form", { class: "inline-form" },
+      input,
+      el("button", { type: "submit", class: "btn btn-primary" }, "Créer")
+    );
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = input.value.trim().slice(0, 40) || planAutoName();
+      closeModal();
+      addPlan(name);
+    });
+    openModal("Nouvelle semaine", el("div", { class: "plan-form" },
+      el("p", { class: "muted", text: "Crée une semaine vierge pour préparer un autre planning (vacances, semaine prochaine…). Tu pourras passer de l'une à l'autre à tout moment." }),
+      form
+    ));
+    setTimeout(function () { try { input.focus(); input.select(); } catch (err) { /* rien */ } }, 60);
+  }
+
+  function openManagePlans() {
+    const listEl = el("div", { class: "saved-list" });
+    state.plans.forEach(function (p) {
+      const nameInput = el("input", { class: "input plan-name-input", type: "text", maxlength: "40", value: p.name, "aria-label": "Nom de la semaine" });
+      nameInput.addEventListener("change", function () {
+        renamePlan(p.id, nameInput.value);
+        const current = getPlan(p.id);
+        nameInput.value = current ? current.name : nameInput.value;
+      });
+      const active = p.id === state.activePlanId;
+      listEl.append(el("div", { class: "saved-item" },
+        el("div", { class: "saved-info" },
+          nameInput,
+          el("span", { class: "muted small", text: countWeek(active ? state.week : p.week) + " repas" + (active ? " · affichée" : "") })
+        ),
+        el("div", { class: "saved-actions" },
+          active ? null : el("button", { type: "button", class: "btn btn-small", onclick: function () { closeModal(); switchPlan(p.id); } }, "Afficher"),
+          el("button", { type: "button", class: "icon-btn", disabled: state.plans.length <= 1, "aria-label": "Supprimer " + p.name, onclick: function () { deletePlan(p.id); openManagePlans(); } }, "✕")
+        )
+      ));
+    });
+    openModal("Gérer les semaines", el("div", { class: "picker" },
+      el("p", { class: "muted", text: "Renomme tes semaines ou supprime celles dont tu n'as plus besoin. Une semaine supprimée n'est pas conservée." }),
+      listEl,
+      el("button", { type: "button", class: "btn btn-block", onclick: function () { closeModal(); openNewPlan(); } }, "+ Nouvelle semaine")
+    ));
+  }
+
+  function renderWeekPlans() {
+    const box = refs.weekPlans;
+    if (!box) return;
+    box.innerHTML = "";
+    state.plans.forEach(function (p) {
+      const active = p.id === state.activePlanId;
+      box.append(el("button", {
+        type: "button",
+        class: "plan-chip" + (active ? " active" : ""),
+        "aria-pressed": active ? "true" : "false",
+        onclick: function () { switchPlan(p.id); }
+      }, p.name));
+    });
+    if (state.plans.length < 12) {
+      box.append(el("button", { type: "button", class: "plan-chip plan-add", "aria-label": "Ajouter une semaine", onclick: openNewPlan }, "+ Semaine"));
+    }
+    box.append(el("button", { type: "button", class: "link-btn plan-manage", onclick: openManagePlans }, "Gérer"));
+  }
+
+  /* ------------------------------------------------------------------ *
+   *  Proposition de semaine : équilibrée, économique ou libre
+   * ------------------------------------------------------------------ */
+
+  function runProposeWeek(goal, avoidRecent) {
+    if (state.dishes.length === 0) {
+      showToast("Ajoute d'abord des plats dans l'onglet Plats.");
+      return;
+    }
+    const hadMeals = countPlanned() > 0;
+    if (hadMeals && !window.confirm("Proposer une nouvelle semaine ? Les repas déjà choisis seront remplacés (l'ancienne semaine est enregistrée).")) return;
+    if (hadMeals) storeWeekSnapshot();
+
+    let pool = state.dishes.slice();
+    if (avoidRecent) {
+      const limit = new Date();
+      limit.setDate(limit.getDate() - 14);
+      const limitIso = limit.getFullYear() + "-" + String(limit.getMonth() + 1).padStart(2, "0") + "-" + String(limit.getDate()).padStart(2, "0");
+      const recent = new Set(state.history.filter(function (h) { return h.date >= limitIso; }).map(function (h) { return h.dishId; }));
+      const fresh = pool.filter(function (d) { return !recent.has(d.id); });
+      if (fresh.length >= 14) pool = fresh;
+    }
+
+    let selected = [];
+    if (goal === "economique") {
+      const byCost = pool.map(function (d) { return { dish: d, cost: dishEstimateCost(d) }; })
+        .sort(function (a, b) { return a.cost - b.cost; })
+        .map(function (x) { return x.dish; });
+      selected = byCost.slice(0, 14);
+      while (selected.length < 14 && byCost.length > 0) {
+        selected.push(byCost[Math.floor(Math.random() * Math.min(byCost.length, 7))]);
+      }
+      selected = shuffle(selected);
+    } else if (goal === "equilibree") {
+      const lists = { veg: [], fish: [], meat: [], other: [] };
+      pool.forEach(function (d) { lists[dishProtein(d)].push(d); });
+      const targets = shuffle(["fish", "fish", "veg", "veg", "veg", "veg", "meat", "meat", "meat", "meat", "meat", "meat", "other", "other"]);
+      const used = new Set();
+      targets.forEach(function (cat) {
+        let candidates = lists[cat].filter(function (d) { return !used.has(d.id); });
+        if (candidates.length === 0) candidates = pool.filter(function (d) { return !used.has(d.id); });
+        if (candidates.length === 0) candidates = pool;
+        const pick = candidates[Math.floor(Math.random() * candidates.length)];
+        used.add(pick.id);
+        selected.push(pick);
+      });
+    } else {
+      let ids = shuffle(pool.map(function (x) { return x.id; }));
+      let lastId = null;
+      for (let i = 0; i < 14; i++) {
+        if (ids.length === 0) {
+          ids = shuffle(pool.map(function (x) { return x.id; }));
+          if (ids.length > 1 && ids[ids.length - 1] === lastId) ids.unshift(ids.pop());
+        }
+        lastId = ids.pop();
+        const dish = getDish(lastId);
+        if (dish) selected.push(dish);
+      }
+    }
+
+    const week = defaultWeek();
+    let idx = 0;
+    DAYS.forEach(function (d) {
+      MEALS.forEach(function (m) {
+        const dish = selected[idx++];
+        week[d.key][m.key] = dish ? { type: "dish", dishId: dish.id } : null;
+      });
+    });
+
+    state.week = week;
+    state.checked = {};
+    save();
+    renderAll();
+    window.scrollTo(0, 0);
+    showToast(hadMeals ? "Nouvelle semaine proposée. L'ancienne est enregistrée." : "Nouvelle semaine proposée.");
+  }
+
+  function openProposeWeek() {
+    if (state.dishes.length === 0) {
+      showToast("Ajoute d'abord des plats dans l'onglet Plats.");
+      return;
+    }
+    let goal = "equilibree";
+    const defs = [
+      { key: "equilibree", title: "Équilibrée", desc: "2 poissons, 4 à 5 végétariens, le reste en viande, sans répéter un plat." },
+      { key: "economique", title: "Économique", desc: "Les plats les moins chers en priorité, pour un budget plus léger." },
+      { key: "libre", title: "Sans contrainte", desc: "Un tirage au hasard parmi tous tes plats." }
+    ];
+    const optionButtons = defs.map(function (def) {
+      const btn = el("button", {
+        type: "button", class: "choice-card" + (def.key === goal ? " active" : ""), "aria-pressed": def.key === goal ? "true" : "false",
+        onclick: function () {
+          goal = def.key;
+          optionButtons.forEach(function (b, i) {
+            const on = defs[i].key === goal;
+            b.classList.toggle("active", on);
+            b.setAttribute("aria-pressed", on ? "true" : "false");
+          });
+        }
+      }, el("strong", { text: def.title }), el("span", { class: "muted small", text: def.desc }));
+      return btn;
+    });
+    const avoid = el("input", { type: "checkbox", checked: true });
+    const content = el("div", { class: "propose-form" },
+      el("p", { class: "muted", text: "Choisis le style de semaine. Tu pourras toujours échanger un plat en touchant un repas." }),
+      el("div", { class: "choice-list", role: "group", "aria-label": "Style de semaine" }, optionButtons),
+      el("label", { class: "check-line" }, avoid, el("span", { text: "Éviter les plats cuisinés ces 14 derniers jours" })),
+      el("div", { class: "form-actions" },
+        el("button", { type: "button", class: "btn", onclick: closeModal }, "Annuler"),
+        el("button", { type: "button", class: "btn btn-primary", onclick: function () { closeModal(); runProposeWeek(goal, avoid.checked); } }, "Proposer la semaine")
+      )
+    );
+    openModal("Proposer une semaine", content);
+  }
+
+  /* ------------------------------------------------------------------ *
+   *  Minuteurs du mode cuisine
+   * ------------------------------------------------------------------ */
+
+  let timers = [];
+  let timerSeq = 0;
+  let timerInterval = null;
+
+  function parseStepDuration(text) {
+    const m = String(text || "").match(/(\d+)\s*(?:à\s*(\d+)\s*)?(heures?|h|minutes?|min)\b(?:\s*(\d{1,2})(?!\d)\s*(?:minutes?|min)?)?/i);
+    if (!m) return null;
+    const first = Number(m[1]);
+    const second = m[2] ? Number(m[2]) : null;
+    const unit = m[3].toLowerCase();
+    const extra = m[4] ? Number(m[4]) : 0;
+    let minutes;
+    if (unit.charAt(0) === "h") minutes = (second !== null ? second : first) * 60 + extra;
+    else minutes = second !== null ? second : first;
+    if (!minutes || minutes <= 0 || minutes > 600) return null;
+    return { seconds: minutes * 60, label: minutes >= 60 ? formatDuration(minutes) : minutes + " min" };
+  }
+
+  function timerRemaining(t) {
+    return Math.max(0, t.paused ? t.remainingMs : t.endsAt - Date.now());
+  }
+
+  function timerClockText(t) {
+    const total = Math.ceil(timerRemaining(t) / 1000);
+    return String(Math.floor(total / 60)).padStart(2, "0") + ":" + String(total % 60).padStart(2, "0");
+  }
+
+  function getTimerBar() {
+    let bar = document.getElementById("timer-bar");
+    if (!bar) {
+      bar = el("div", { id: "timer-bar", class: "timer-bar", role: "status", "aria-live": "polite" });
+      document.body.append(bar);
+    }
+    return bar;
+  }
+
+  function renderTimers() {
+    const bar = getTimerBar();
+    bar.innerHTML = "";
+    if (timers.length === 0) { bar.hidden = true; return; }
+    bar.hidden = false;
+    timers.forEach(function (t) {
+      bar.append(el("div", { class: "timer-row" },
+        el("span", { class: "timer-label", text: "Minuteur " + t.label }),
+        el("span", { class: "timer-clock", dataset: { tid: String(t.id) }, text: timerClockText(t) }),
+        el("button", { type: "button", class: "timer-ctrl", "aria-label": t.paused ? "Reprendre le minuteur" : "Mettre en pause", onclick: function () { toggleTimer(t.id); } }, t.paused ? "▶" : "❚❚"),
+        el("button", { type: "button", class: "timer-ctrl", "aria-label": "Arrêter le minuteur", onclick: function () { stopTimer(t.id); } }, "✕")
+      ));
+    });
+  }
+
+  function tickTimers() {
+    const bar = document.getElementById("timer-bar");
+    if (!bar) return;
+    timers.forEach(function (t) {
+      const clock = bar.querySelector('[data-tid="' + t.id + '"]');
+      if (clock) clock.textContent = timerClockText(t);
+    });
+  }
+
+  function ensureTimerLoop() {
+    if (timerInterval) return;
+    timerInterval = setInterval(function () {
+      timers.slice().forEach(function (t) {
+        if (!t.paused && Date.now() >= t.endsAt) finishTimer(t);
+      });
+      if (timers.length === 0) { clearInterval(timerInterval); timerInterval = null; }
+      tickTimers();
+    }, 500);
+  }
+
+  function beep() {
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      const ctx = new Ctx();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.value = 880;
+      gain.gain.value = 0.25;
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.5);
+      setTimeout(function () { try { ctx.close(); } catch (err) { /* rien */ } }, 1200);
+    } catch (err) { /* pas de son possible */ }
+  }
+
+  function finishTimer(t) {
+    timers = timers.filter(function (x) { return x.id !== t.id; });
+    beep();
+    setTimeout(beep, 500);
+    if (navigator.vibrate) { try { navigator.vibrate([300, 150, 300]); } catch (err) { /* rien */ } }
+    showToast("Minuteur terminé : " + t.label);
+    renderTimers();
+  }
+
+  function startTimer(seconds, label) {
+    timers.push({ id: ++timerSeq, label: label, endsAt: Date.now() + seconds * 1000, paused: false, remainingMs: seconds * 1000 });
+    renderTimers();
+    ensureTimerLoop();
+    showToast("Minuteur lancé : " + label);
+  }
+
+  function toggleTimer(id) {
+    const t = timers.find(function (x) { return x.id === id; });
+    if (!t) return;
+    if (t.paused) {
+      t.endsAt = Date.now() + t.remainingMs;
+      t.paused = false;
+    } else {
+      t.remainingMs = Math.max(0, t.endsAt - Date.now());
+      t.paused = true;
+    }
+    renderTimers();
+  }
+
+  function stopTimer(id) {
+    timers = timers.filter(function (x) { return x.id !== id; });
+    renderTimers();
+  }
+
+  /* ------------------------------------------------------------------ *
+   *  Prix des ingrédients et ordre des rayons
+   * ------------------------------------------------------------------ */
+
+  function priceUnitInfo(unit) {
+    if (unit === "g") return { factor: 0.001, suffix: "€/kg" };
+    if (unit === "ml") return { factor: 0.001, suffix: "€/L" };
+    return { factor: 1, suffix: "€/" + UNITS[unit].s };
+  }
+
+  function ingredientUnitFor(name) {
+    const order = ["piece", "tranche", "boite400", "boite", "gousse", "rouleau", "paquet", "bouquet", "pot", "brique", "sachet", "g", "ml"];
+    const found = new Set();
+    state.dishes.forEach(function (d) {
+      d.ingredients.forEach(function (i) { if (i.name === name) found.add(i.unit); });
+    });
+    for (let i = 0; i < order.length; i++) {
+      if (found.has(order[i])) return order[i];
+    }
+    return found.size ? Array.from(found)[0] : "piece";
+  }
+
+  function openPricesEditor() {
+    const names = allIngredientNames();
+    const status = el("p", { class: "muted small price-status", "aria-live": "polite" });
+    const rows = el("div", { class: "price-list" });
+    names.forEach(function (name) {
+      const unit = ingredientUnitFor(name);
+      const info = priceUnitInfo(unit);
+      const base = PRICES[name];
+      const current = getPrice(name);
+      const shown = typeof current === "number" ? Math.round((current / info.factor) * 1000) / 1000 : "";
+      const input = el("input", {
+        class: "price-input", type: "number", inputmode: "decimal", min: "0", step: "any",
+        value: shown === "" ? "" : String(shown),
+        "aria-label": "Prix de " + name + " par " + info.suffix
+      });
+      input.addEventListener("change", function () {
+        const v = Number(String(input.value).replace(",", "."));
+        if (String(input.value).trim() === "" || !Number.isFinite(v) || v <= 0) {
+          delete state.prices[name];
+        } else {
+          state.prices[name] = Math.round(v * info.factor * 1000000) / 1000000;
+        }
+        save();
+        renderCourses();
+        renderWeekRecap();
+        status.textContent = "Prix enregistrés.";
+      });
+      rows.append(el("div", { class: "price-row" },
+        el("label", { class: "price-name" }, el("span", { text: name }), base === undefined ? el("span", { class: "muted small", text: " (prix indicatif absent)" }) : null),
+        el("span", { class: "price-field" }, input, el("span", { class: "muted small", text: info.suffix }))
+      ));
+    });
+
+    function resetPrices() {
+      if (Object.keys(state.prices).length === 0) return;
+      state.prices = {};
+      save();
+      renderCourses();
+      renderWeekRecap();
+      closeModal();
+      openPricesEditor();
+      showToast("Prix remis à ceux d'origine.");
+    }
+
+    openModal("Prix des ingrédients", el("div", { class: "prices" },
+      el("p", { class: "muted", text: "Ajuste les prix selon ton magasin. Ils servent au budget estimé de la liste de courses et du récap de la semaine. Laisse vide pour revenir au prix d'origine." }),
+      rows,
+      status,
+      el("div", { class: "form-actions" },
+        el("button", { type: "button", class: "btn", onclick: resetPrices }, "Prix d'origine"),
+        el("button", { type: "button", class: "btn btn-primary", onclick: closeModal }, "Terminé")
+      )
+    ));
+  }
+
+  function openRayonOrderEditor() {
+    const listEl = el("div", { class: "saved-list" });
+    function draw() {
+      listEl.innerHTML = "";
+      state.rayonOrder.forEach(function (rayon, index) {
+        listEl.append(el("div", { class: "saved-item" },
+          el("div", { class: "saved-info" }, el("strong", { text: rayon })),
+          el("div", { class: "saved-actions" },
+            el("button", { type: "button", class: "icon-btn", "aria-label": "Monter " + rayon, disabled: index === 0, onclick: function () { move(index, -1); } }, "↑"),
+            el("button", { type: "button", class: "icon-btn", "aria-label": "Descendre " + rayon, disabled: index === state.rayonOrder.length - 1, onclick: function () { move(index, 1); } }, "↓")
+          )
+        ));
+      });
+    }
+    function move(index, delta) {
+      const target = index + delta;
+      if (target < 0 || target >= state.rayonOrder.length) return;
+      const tmp = state.rayonOrder[index];
+      state.rayonOrder[index] = state.rayonOrder[target];
+      state.rayonOrder[target] = tmp;
+      save();
+      renderCourses();
+      draw();
+    }
+    draw();
+    openModal("Ordre des rayons", el("div", { class: "picker" },
+      el("p", { class: "muted", text: "Range les rayons dans l'ordre de ton magasin. Le placard reste toujours à la fin de la liste." }),
+      listEl
+    ));
+  }
+
+  /* ------------------------------------------------------------------ *
+   *  Lien de sauvegarde et de partage entre téléphones
+   * ------------------------------------------------------------------ */
+
+  function bytesToBase64Url(bytes) {
+    let bin = "";
+    const chunk = 0x8000;
+    for (let i = 0; i < bytes.length; i += chunk) {
+      bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+    }
+    return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+
+  function base64UrlToBytes(str) {
+    const b64 = str.replace(/-/g, "+").replace(/_/g, "/");
+    const pad = b64.length % 4 ? "=".repeat(4 - (b64.length % 4)) : "";
+    const bin = atob(b64 + pad);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return bytes;
+  }
+
+  async function encodeBackup(obj) {
+    const bytes = new TextEncoder().encode(JSON.stringify(obj));
+    if (typeof CompressionStream === "function") {
+      try {
+        const cs = new CompressionStream("deflate-raw");
+        const responsePromise = new Response(cs.readable).arrayBuffer();
+        const writer = cs.writable.getWriter();
+        await writer.write(bytes);
+        await writer.close();
+        const buf = await responsePromise;
+        return "c." + bytesToBase64Url(new Uint8Array(buf));
+      } catch (err) { /* compression impossible : lien non compressé */ }
+    }
+    return "p." + bytesToBase64Url(bytes);
+  }
+
+  async function decodeBackup(str) {
+    const dot = str.indexOf(".");
+    if (dot === -1) throw new Error("format");
+    const kind = str.slice(0, dot);
+    const bytes = base64UrlToBytes(str.slice(dot + 1));
+    let rawBytes = bytes;
+    if (kind === "c") {
+      if (typeof DecompressionStream !== "function") throw new Error("format");
+      const ds = new DecompressionStream("deflate-raw");
+      const responsePromise = new Response(ds.readable).arrayBuffer();
+      const writer = ds.writable.getWriter();
+      await writer.write(bytes);
+      await writer.close();
+      rawBytes = new Uint8Array(await responsePromise);
+    } else if (kind !== "p") {
+      throw new Error("format");
+    }
+    return JSON.parse(new TextDecoder().decode(rawBytes));
+  }
+
+  function openBackupModal(url) {
+    const textarea = el("textarea", { class: "textarea backup-link", rows: "4", readonly: true, "aria-label": "Lien de sauvegarde" });
+    textarea.value = url;
+    const shareBtn = el("button", {
+      type: "button", class: "btn",
+      onclick: function () {
+        if (navigator.share) {
+          navigator.share({ title: "Planning repas de Julu", text: "Ma sauvegarde Planning repas de Julu", url: url }).catch(function (err) {
+            if (err && err.name === "AbortError") return;
+            copyText(url, "Lien copié.");
+          });
+        } else {
+          copyText(url, "Lien copié.");
+        }
+      }
+    }, "Partager");
+    const content = el("div", { class: "backup-modal" },
+      el("p", { class: "muted", text: "Copie ce lien et ouvre-le sur un autre téléphone (ou garde-le de côté). Il contient tes plats, tes semaines, ta liste et tes réglages. Toute personne qui a le lien voit tes données : ne le diffuse pas." }),
+      textarea,
+      el("p", { class: "muted small", text: "Le lien est long : c'est normal, tout le planning est écrit dedans." }),
+      el("div", { class: "form-actions" },
+        el("button", { type: "button", class: "btn", onclick: closeModal }, "Fermer"),
+        shareBtn,
+        el("button", { type: "button", class: "btn btn-primary", onclick: function () { copyText(url, "Lien copié."); } }, "Copier le lien")
+      )
+    );
+    openModal("Lien de sauvegarde", content);
+    setTimeout(function () { try { textarea.focus(); textarea.select(); } catch (err) { /* rien */ } }, 60);
+  }
+
+  async function createBackupLink() {
+    try {
+      syncActivePlan();
+      const payload = await encodeBackup(state);
+      const url = location.origin + location.pathname + "#sauvegarde=" + payload;
+      openBackupModal(url);
+    } catch (err) {
+      showToast("Création du lien impossible sur ce navigateur. Utilise l'export en fichier.");
+    }
+  }
+
+  async function checkBackupLink() {
+    const hash = location.hash || "";
+    if (hash.indexOf("#sauvegarde=") !== 0) return;
+    const payload = hash.slice("#sauvegarde=".length);
+    try { history.replaceState(null, "", location.pathname + location.search); } catch (err) { /* rien */ }
+    try {
+      const data = await decodeBackup(payload);
+      const clean = migrateState(data);
+      if (!clean) throw new Error("format");
+      if (!window.confirm("Ouvrir cette sauvegarde ? Les données actuelles (plats, semaines, liste) seront remplacées.")) return;
+      state = clean;
+      save();
+      renderAll();
+      setTab("semaine", false);
+      window.scrollTo(0, 0);
+      showToast("Sauvegarde ouverte.");
+    } catch (err) {
+      showToast("Lien de sauvegarde illisible ou incomplet.");
+    }
+  }
+
+  /* ------------------------------------------------------------------ *
+   *  Rappels : surgelés la veille, courses le vendredi et le samedi
+   * ------------------------------------------------------------------ */
+
+  function computeReminders() {
+    const list = [];
+    const todayIdx = (new Date().getDay() + 6) % 7; // 0 = lundi
+    const tomorrow = DAYS[(todayIdx + 1) % 7];
+    const tomorrowSlots = state.week[tomorrow.key] || {};
+    MEALS.forEach(function (m) {
+      const slot = tomorrowSlots[m.key];
+      if (!slot || slot.type !== "dish" || slot.leftovers === true) return;
+      const dish = getDish(slot.dishId);
+      if (!dish) return;
+      const frozen = dish.tags.indexOf("surgele") !== -1 || dish.ingredients.some(function (i) { return i.rayon === "Surgelés"; });
+      if (frozen) list.push("Ce soir : sortir du congélateur pour " + tomorrow.label.toLowerCase() + " " + m.label.toLowerCase() + " (" + dish.name + ").");
+    });
+    const todayKey = DAYS[todayIdx].key;
+    if (todayKey === "vendredi" || todayKey === "samedi") {
+      const listData = buildList();
+      const remaining = listData.items.filter(function (i) { return !state.checked[i.key]; }).length;
+      if (remaining > 0 && listData.mealsPlanned > 0) {
+        list.push("Courses : il reste " + remaining + " article" + (remaining > 1 ? "s" : "") + " à acheter.");
+      }
+    }
+    return list;
+  }
+
+  function renderReminders() {
+    const box = refs.reminders;
+    if (!box) return;
+    const list = computeReminders();
+    box.innerHTML = "";
+    if (list.length === 0) { box.hidden = true; return; }
+    box.hidden = false;
+    box.append(el("h3", { class: "reminders-title", text: "Rappel" + (list.length > 1 ? "s" : "") }));
+    list.forEach(function (msg) { box.append(el("p", { class: "reminder-line", text: msg })); });
+  }
+
+  function showLocalNotification(title, opts) {
+    if (!("Notification" in window)) return;
+    const fallback = function () { try { new Notification(title, opts); } catch (err) { /* rien */ } };
+    if (navigator.serviceWorker && navigator.serviceWorker.getRegistration) {
+      navigator.serviceWorker.getRegistration().then(function (reg) {
+        if (reg && reg.showNotification) reg.showNotification(title, opts).catch(fallback);
+        else fallback();
+      }, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  function notifyReminders() {
+    if (!state.reminders) return;
+    if (!("Notification" in window) || Notification.permission !== "granted") return;
+    const list = computeReminders();
+    if (list.length === 0) return;
+    const stampKey = "planning-repas-julu-reminded";
+    const today = todayIso();
+    let stamp = { date: today, sent: [] };
+    try {
+      const raw = JSON.parse(localStorage.getItem(stampKey) || "null");
+      if (raw && raw.date === today && Array.isArray(raw.sent)) stamp = raw;
+    } catch (err) { stamp = { date: today, sent: [] }; }
+    let changed = false;
+    list.forEach(function (msg, index) {
+      if (stamp.sent.indexOf(msg) !== -1) return;
+      stamp.sent.push(msg);
+      changed = true;
+      showLocalNotification("Planning repas de Julu", { body: msg, icon: "./icons/icon-192.png", tag: "julu-rappel-" + index });
+    });
+    if (changed) {
+      try { localStorage.setItem(stampKey, JSON.stringify(stamp)); } catch (err) { /* rien */ }
+    }
+  }
+
+  function updateRemindersUi() {
+    if (!refs.remindersHint || !refs.btnReminders) return;
+    const supported = "Notification" in window;
+    if (!supported) {
+      refs.remindersHint.textContent = "Ce navigateur ne gère pas les notifications. Les rappels s'affichent quand même dans l'onglet Semaine.";
+      refs.btnReminders.hidden = true;
+      return;
+    }
+    if (Notification.permission === "denied") {
+      refs.remindersHint.textContent = "Les notifications sont bloquées pour ce site. Autorise-les dans les réglages du navigateur, ou consulte les rappels dans l'onglet Semaine.";
+      refs.btnReminders.hidden = true;
+      return;
+    }
+    refs.btnReminders.hidden = false;
+    const on = state.reminders && Notification.permission === "granted";
+    refs.btnReminders.textContent = on ? "Désactiver les notifications" : "Activer les notifications";
+    refs.remindersHint.textContent = on
+      ? "Notifications activées. Un rappel arrive quand l'application est ouverte : surgelés à sortir la veille, courses le vendredi et le samedi. Les rappels sont aussi affichés dans l'onglet Semaine."
+      : "Reçois un rappel quand l'application est ouverte : sortir les surgelés la veille, penser aux courses le vendredi et le samedi. Les rappels sont aussi affichés dans l'onglet Semaine.";
+  }
+
+  function toggleReminders() {
+    if (!("Notification" in window)) {
+      showToast("Notifications non disponibles sur ce navigateur.");
+      return;
+    }
+    if (state.reminders && Notification.permission === "granted") {
+      state.reminders = false;
+      save();
+      updateRemindersUi();
+      showToast("Notifications désactivées.");
+      return;
+    }
+    Notification.requestPermission().then(function (perm) {
+      if (perm === "granted") {
+        state.reminders = true;
+        save();
+        updateRemindersUi();
+        notifyReminders();
+        showToast("Notifications activées.");
+      } else {
+        state.reminders = false;
+        save();
+        updateRemindersUi();
+        showToast("Notifications refusées. Les rappels restent visibles dans l'onglet Semaine.");
+      }
+    }, function () { showToast("Impossible d'activer les notifications."); });
+  }
+
+  /* ------------------------------------------------------------------ *
+   *  Onglet Plats : recherche par ingrédient et filtre favoris
+   * ------------------------------------------------------------------ */
+
+  let dishesFilter = { q: "", tag: "tous" };
+
+  function buildDishesChips() {
+    if (!refs.dishesChips) return;
+    refs.dishesChips.innerHTML = "";
+    const defs = [{ key: "tous", label: "Tous" }, { key: "favoris", label: "★ Favoris" }].concat(TAGS);
+    defs.forEach(function (def) {
+      const btn = el("button", {
+        type: "button",
+        class: "chip" + (def.key === dishesFilter.tag ? " active" : ""),
+        "aria-pressed": def.key === dishesFilter.tag ? "true" : "false",
+        dataset: { tag: def.key }
+      }, def.label);
+      btn.addEventListener("click", function () {
+        dishesFilter.tag = def.key;
+        Array.from(refs.dishesChips.children).forEach(function (b) {
+          const on = b.dataset.tag === dishesFilter.tag;
+          b.classList.toggle("active", on);
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        renderDishes();
+      });
+      refs.dishesChips.append(btn);
+    });
   }
 
   /* ------------------------------------------------------------------ *
@@ -2291,6 +3477,9 @@
     refs.panels = Array.from(document.querySelectorAll(".panel"));
     refs.weekList = document.getElementById("week-list");
     refs.weekSummary = document.getElementById("week-summary");
+    refs.weekPlans = document.getElementById("week-plans");
+    refs.weekRecap = document.getElementById("week-recap");
+    refs.reminders = document.getElementById("reminders");
     refs.propose = document.getElementById("btn-propose");
     refs.saveWeek = document.getElementById("btn-save-week");
     refs.savedWeeks = document.getElementById("btn-saved-weeks");
@@ -2313,6 +3502,14 @@
     refs.btnPrint = document.getElementById("btn-print");
     refs.btnAddDish = document.getElementById("btn-add-dish");
     refs.dishesList = document.getElementById("dishes-list");
+    refs.dishesSearch = document.getElementById("dishes-search");
+    refs.dishesChips = document.getElementById("dishes-chips");
+    refs.dishesCount = document.getElementById("dishes-count");
+    refs.btnBackupLink = document.getElementById("btn-backup-link");
+    refs.btnPrices = document.getElementById("btn-prices");
+    refs.btnRayonOrder = document.getElementById("btn-rayon-order");
+    refs.btnReminders = document.getElementById("btn-reminders");
+    refs.remindersHint = document.getElementById("reminders-hint");
     refs.btnInstall = document.getElementById("btn-install");
     refs.installHint = document.getElementById("install-hint");
     refs.btnPantry = document.getElementById("btn-pantry");
@@ -2348,7 +3545,7 @@
       refs.tabButtons[next].focus();
     });
 
-    refs.propose.addEventListener("click", proposeWeek);
+    refs.propose.addEventListener("click", openProposeWeek);
     refs.saveWeek.addEventListener("click", saveWeek);
     refs.savedWeeks.addEventListener("click", openSavedWeeks);
     refs.clearWeek.addEventListener("click", clearWeek);
@@ -2371,6 +3568,21 @@
     });
 
     refs.btnAddDish.addEventListener("click", function () { openDishEditor(null); });
+    if (refs.dishesSearch) {
+      refs.dishesSearch.addEventListener("input", function () {
+        dishesFilter.q = refs.dishesSearch.value;
+        renderDishes();
+      });
+    }
+    if (refs.btnBackupLink) refs.btnBackupLink.addEventListener("click", createBackupLink);
+    if (refs.btnPrices) refs.btnPrices.addEventListener("click", openPricesEditor);
+    if (refs.btnRayonOrder) refs.btnRayonOrder.addEventListener("click", openRayonOrderEditor);
+    if (refs.btnReminders) refs.btnReminders.addEventListener("click", toggleReminders);
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) return;
+      renderReminders();
+      notifyReminders();
+    });
 
     refs.btnInstall.addEventListener("click", promptInstall);
     try {
@@ -2422,6 +3634,7 @@
     renderCourses();
     renderDishes();
     updateInstallUi();
+    updateRemindersUi();
     applyTab();
   }
 
@@ -2431,9 +3644,13 @@
     EXTRA_RAYONS.forEach(function (r) {
       refs.extraRayon.append(el("option", { value: r, text: r }));
     });
+    buildDishesChips();
     bindEvents();
+    window.addEventListener("hashchange", checkBackupLink);
     renderAll();
     registerServiceWorker();
+    notifyReminders();
+    checkBackupLink();
   }
 
   init();

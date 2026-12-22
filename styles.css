@@ -978,8 +978,265 @@ h1, h2, h3, p { margin: 0; }
   color: var(--muted);
 }
 
+/* Semaines planifiées */
+.plan-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.plan-chip {
+  min-height: 40px;
+  padding: 7px 13px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+}
+.plan-chip.active {
+  color: #fff;
+  background: var(--primary);
+  border-color: var(--primary);
+}
+.plan-chip.plan-add {
+  color: var(--primary-dark);
+  background: transparent;
+  border-style: dashed;
+  border-color: var(--soft-border);
+}
+.plan-manage {
+  margin-left: auto;
+  min-height: 32px;
+  padding: 2px 4px;
+  font-size: 0.8rem;
+}
+
+/* Rappels */
+.reminders {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 12px;
+  padding: 10px 14px;
+  background: var(--primary-soft);
+  border: 1px solid var(--soft-border);
+  border-radius: 12px;
+}
+.reminders-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--primary-dark);
+}
+.reminder-line { font-size: 0.9rem; font-weight: 600; line-height: 1.35; }
+
+/* Récap de la semaine */
+.recap { margin-top: 14px; gap: 8px; }
+.recap-title { font-size: 0.92rem; }
+.recap-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(78px, 1fr));
+  gap: 8px;
+}
+.recap-item {
+  display: grid;
+  gap: 1px;
+  justify-items: center;
+  padding: 8px 4px;
+  text-align: center;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.recap-value { font-size: 1.02rem; font-weight: 800; color: var(--primary-dark); }
+.recap-label { font-size: 0.7rem; font-weight: 600; color: var(--muted); }
+
+/* Plats : recherche, filtres, favoris */
+.dishes-tools {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+.dish-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.dish-head h3 { flex: 1; min-width: 0; }
+.star-btn {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: -8px -8px -8px 0;
+  font-size: 1.25rem;
+  line-height: 1;
+  color: var(--muted);
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+}
+.star-btn.active { color: #c98a12; }
+[data-theme="dark"] .star-btn.active { color: #f2c14e; }
+.dish-card.is-favorite { border-color: var(--soft-border); }
+
+/* Minuteurs */
+.timer-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  margin-left: 6px;
+  padding: 3px 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  vertical-align: middle;
+  color: var(--primary-dark);
+  background: var(--primary-soft);
+  border: 1px solid var(--soft-border);
+  border-radius: 999px;
+}
+.cook-timer { display: flex; }
+.cook-timer .timer-btn { margin-left: 0; padding: 8px 14px; font-size: 0.95rem; }
+.timer-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 150;
+  display: grid;
+  gap: 6px;
+  max-height: 42dvh;
+  overflow-y: auto;
+  padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  box-shadow: 0 -6px 22px rgba(0, 0, 0, 0.16);
+}
+.timer-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto auto;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 612px;
+  margin: 0 auto;
+}
+.timer-label { font-size: 0.86rem; font-weight: 600; overflow-wrap: anywhere; }
+.timer-clock {
+  min-width: 4.6ch;
+  text-align: right;
+  font-size: 1.08rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--primary-dark);
+}
+.timer-ctrl {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  font-size: 0.8rem;
+  background: var(--chip);
+  border: none;
+  border-radius: 50%;
+}
+.recipe .form-actions { grid-template-columns: 1fr; }
+
+/* Proposition de semaine */
+.propose-form { display: grid; gap: 12px; }
+.choice-list { display: grid; gap: 8px; }
+.choice-card {
+  display: grid;
+  gap: 2px;
+  padding: 10px 12px;
+  text-align: left;
+  color: var(--text);
+  background: var(--input-bg);
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+}
+.choice-card.active {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+}
+.choice-card strong { font-size: 0.94rem; }
+
+/* Nouvelle semaine / gestion des semaines */
+.plan-form { display: grid; gap: 10px; }
+.plan-name-input { min-height: 44px; font-size: 16px; }
+.saved-info .plan-name-input { min-width: 0; }
+
+/* Prix des ingrédients */
+.prices { display: grid; gap: 10px; }
+.price-list {
+  display: grid;
+  gap: 2px;
+  max-height: 46dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.price-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--row-line);
+}
+.price-row:last-child { border-bottom: none; }
+.price-name { flex: 1; min-width: 0; font-size: 0.86rem; overflow-wrap: anywhere; }
+.price-field { flex: none; display: flex; align-items: center; gap: 4px; }
+.price-input {
+  width: 6.4rem;
+  min-height: 42px;
+  padding: 6px 8px;
+  font-size: 16px;
+  text-align: right;
+  background: var(--input-bg);
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+}
+.price-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(44, 122, 87, 0.16);
+}
+.price-status { min-height: 1.1em; }
+
+/* Lien de sauvegarde */
+.backup-modal { display: grid; gap: 10px; }
+.backup-link {
+  min-height: 90px;
+  font-size: 0.82rem;
+  word-break: break-all;
+  resize: none;
+}
+.backup-modal .form-actions { grid-template-columns: 1fr; }
+
+.plan-chip:focus-visible,
+.star-btn:focus-visible,
+.timer-btn:focus-visible,
+.timer-ctrl:focus-visible,
+.choice-card:focus-visible {
+  outline: 3px solid rgba(44, 122, 87, 0.35);
+  outline-offset: 2px;
+}
+
 /* Impression : seule la liste de courses est imprimée */
 .print-only { display: none; }
+@media print {
+  .timer-bar { display: none !important; }
+}
 
 @media print {
   @page { margin: 14mm; }
