@@ -1556,28 +1556,54 @@
       MEALS.forEach(function (meal) {
         const slot = state.week[day.key][meal.key];
         const info = slotInfo(slot);
+        const canView = !!(slot && slot.type === "dish" && info.exists);
         let label = day.label + " " + meal.label.toLowerCase() + " : " + (slot ? info.name : "aucun plat");
         if (slot && slot.leftovers) label += ", restes de la veille";
         if (slot && slot.type === "dish" && slot.persons) label += ", " + slot.persons + " portions";
-        label += ". Toucher pour choisir.";
+        label += canView ? ". Toucher pour voir la recette." : ". Toucher pour choisir.";
+
+        if (!slot) {
+          slots.append(el("button", {
+            type: "button",
+            class: "slot slot-empty",
+            "aria-label": label,
+            dataset: { day: day.key, meal: meal.key },
+            onclick: function () { openPicker(day, meal); }
+          },
+            el("span", { class: "meal", text: meal.label }),
+            el("span", { class: "dish", text: "+ Choisir un plat" })
+          ));
+          return;
+        }
 
         const children = [
           el("span", { class: "meal", text: meal.label }),
-          el("span", { class: "dish", text: slot ? info.name : "+ Choisir un plat" })
+          el("span", { class: "dish", text: info.name })
         ];
-        if (slot) {
-          const badges = el("span", { class: "slot-badges" });
-          if (slot.leftovers) badges.append(el("span", { class: "mini-badge", text: "Restes" }));
-          if (slot.type === "dish" && slot.persons) badges.append(el("span", { class: "mini-badge", text: slot.persons + " pers." }));
-          if (badges.children.length) children.push(badges);
-        }
-        slots.append(el("button", {
-          type: "button",
-          class: "slot " + (slot ? "filled" : "slot-empty"),
-          "aria-label": label,
-          dataset: { day: day.key, meal: meal.key },
-          onclick: function () { openPicker(day, meal); }
-        }, children));
+        const badges = el("span", { class: "slot-badges" });
+        if (slot.leftovers) badges.append(el("span", { class: "mini-badge", text: "Restes" }));
+        if (slot.type === "dish" && slot.persons) badges.append(el("span", { class: "mini-badge", text: slot.persons + " pers." }));
+        if (badges.children.length) children.push(badges);
+
+        // Repas prévu : toucher le repas ouvre la recette ; « Changer » ouvre le choix du plat.
+        slots.append(el("div", { class: "slot filled slot-filled" },
+          el("button", {
+            type: "button",
+            class: "slot-main",
+            "aria-label": label,
+            dataset: { day: day.key, meal: meal.key },
+            onclick: function () {
+              if (canView) openRecipe(slot.dishId);
+              else openPicker(day, meal);
+            }
+          }, children),
+          el("button", {
+            type: "button",
+            class: "slot-change",
+            "aria-label": "Changer le repas : " + day.label + " " + meal.label.toLowerCase(),
+            onclick: function () { openPicker(day, meal); }
+          }, "Changer")
+        ));
       });
       refs.weekList.append(
         el("section", { class: "day", "aria-label": day.label },
