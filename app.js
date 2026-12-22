@@ -796,6 +796,7 @@
   let toastTimer = null;
   let storageWarned = false;
   let deferredInstallPrompt = null;
+  let pendingHistoryToast = 0;
 
   function clamp(n, min, max) { return Math.min(max, Math.max(min, n)); }
 
@@ -807,7 +808,7 @@
     return week;
   }
 
-  const STATE_VERSION = 3;
+  const STATE_VERSION = 4;
 
   function cloneDish(d) {
     return {
@@ -835,6 +836,7 @@
       reminders: false,
       pantry: DEFAULT_PANTRY.slice(),
       extras: [],
+      lastSeenWeek: isoWeekKey(new Date()),
       theme: "auto",
       textSize: "normal"
     };
@@ -1029,6 +1031,8 @@
 
     clean.reminders = data.reminders === true;
 
+    if (typeof data.lastSeenWeek === "string" && /^\d{4}-S\d{2}$/.test(data.lastSeenWeek)) clean.lastSeenWeek = data.lastSeenWeek;
+
     if (["auto", "light", "dark"].indexOf(data.theme) !== -1) clean.theme = data.theme;
     if (["normal", "large"].indexOf(data.textSize) !== -1) clean.textSize = data.textSize;
     if (["semaine", "courses", "plats", "plus"].indexOf(data.tab) !== -1) clean.tab = data.tab;
@@ -1061,7 +1065,9 @@
       const data = JSON.parse(raw);
       const clean = migrateState(data);
       if (!clean) return defaultState();
-      if (data.version !== STATE_VERSION) {
+      const added = checkWeekRollover(clean);
+      if (added > 0) pendingHistoryToast = added;
+      if (data.version !== STATE_VERSION || added > 0) {
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(clean)); } catch (err) { /* ignoré */ }
       }
       return clean;
@@ -1076,11 +1082,8 @@
       const activePlan = state.plans.find(function (p) { return p.id === state.activePlanId; });
       if (activePlan) activePlan.week = cloneWeek(state.week);
     }
-    // Une case cochée ne reste en mémoire que si l'article est encore dans la liste.
-    const keys = new Set(buildList().items.map(function (i) { return i.key; }));
-    Object.keys(state.checked).forEach(function (k) {
-      if (!keys.has(k)) delete state.checked[k];
-    });
+    // Si la semaine a changé depuis la dernière ouverture, les plats de la semaine passée vont dans l'historique.
+    checkWeekRollover(state);
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch (err) {
@@ -1446,7 +1449,6 @@
     if (!window.confirm("Vider toute la semaine ? Elle sera enregistrée dans « Reprendre une semaine ».")) return;
     storeWeekSnapshot();
     state.week = defaultWeek();
-    state.checked = {};
     save();
     renderAll();
     showToast("Semaine vidée et enregistrée.");
@@ -1465,7 +1467,6 @@
       });
     });
     state.week = week;
-    state.checked = {};
     save();
     closeModal();
     renderAll();
@@ -1542,7 +1543,7 @@
       refs.progressText.textContent = "Articles achetés : " + done + " sur " + total;
     }
     refs.progressBar.style.width = Math.round((done / total) * 100) + "%";
-    refs.btnUncheck.hidden = done === 0;
+    refs.btnUncheck.hidden = false;
     renderReminders();
   }
 
@@ -1551,7 +1552,7 @@
     currentList = list;
     const items = list.items;
 
-    refs.coursesSub.textContent = "Quantités calculées pour " + personLabel(state.persons) + ".";
+    refs.coursesSub.textContent = "Quantités calculées pour " + personLabel(state.persons) + ". Les articles cochés restent cochés la semaine suivante.";
     refs.printMeta.textContent = personLabel(state.persons) + " · " + items.length + " article" + (items.length > 1 ? "s" : "") + " · le " + formatDate(new Date());
 
     refs.tabCoursesCount.hidden = items.length === 0;
@@ -2503,6 +2504,59 @@
    *  Favoris, historique et récap de la semaine
    * ------------------------------------------------------------------ */
 
+  function isoWeekKey(date) {
+    const d = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+    const dayNum = d.getUTCDay() || 7;
+    d.setUTCDate(d.getUTCDate() + 4 - dayNum);
+    const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+    const weekNo = Math.ceil((((d.getTime() - yearStart.getTime()) / 86400000) + 1) / 7);
+    return d.getUTCFullYear() + "-S" + String(weekNo).padStart(2, "0");
+  }
+
+  function isoDate(date) {
+    return date.getFullYear() + "-" + String(date.getMonth() + 1).padStart(2, "0") + "-" + String(date.getDate()).padStart(2, "0");
+  }
+
+  function previousWeekMonday() {
+    const now = new Date();
+    const idx = (now.getDay() + 6) % 7; // 0 = lundi
+    return new Date(now.getFullYear(), now.getMonth(), now.getDate() - idx - 7);
+  }
+
+  // Ajoute à l'historique les plats de la semaine qui vient de passer, avec la date réelle de chaque repas.
+  function archiveWeekToHistory(stateObj, week) {
+    if (!week) return 0;
+    const monday = previousWeekMonday();
+    let added = 0;
+    DAYS.forEach(function (d, dayIndex) {
+      const daySlots = week[d.key];
+      if (!daySlots) return;
+      const date = isoDate(new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + dayIndex));
+      MEALS.forEach(function (m) {
+        const slot = daySlots[m.key];
+        if (!slot || slot.type !== "dish" || slot.leftovers === true) return;
+        const dish = stateObj.dishes.find(function (x) { return x.id === slot.dishId; });
+        if (!dish) return;
+        const exists = stateObj.history.some(function (h) { return h.dishId === dish.id && h.date === date; });
+        if (exists) return;
+        stateObj.history.push({ dishId: dish.id, name: dish.name, date: date });
+        added++;
+      });
+    });
+    if (stateObj.history.length > 200) stateObj.history = stateObj.history.slice(-200);
+    return added;
+  }
+
+  // Renvoie le nombre de plats ajoutés à l'historique si la semaine a changé depuis la dernière fois.
+  function checkWeekRollover(stateObj) {
+    const key = isoWeekKey(new Date());
+    if (!stateObj.lastSeenWeek) { stateObj.lastSeenWeek = key; return 0; }
+    if (stateObj.lastSeenWeek === key) return 0;
+    const added = archiveWeekToHistory(stateObj, stateObj.week);
+    stateObj.lastSeenWeek = key;
+    return added;
+  }
+
   function todayIso() {
     const d = new Date();
     return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
@@ -2652,7 +2706,6 @@
     syncActivePlan();
     state.activePlanId = planId;
     state.week = cloneWeek(target.week);
-    state.checked = {};
     save();
     renderAll();
     window.scrollTo(0, 0);
@@ -2673,7 +2726,6 @@
     state.plans.push(plan);
     state.activePlanId = plan.id;
     state.week = defaultWeek();
-    state.checked = {};
     save();
     renderAll();
     window.scrollTo(0, 0);
@@ -2689,7 +2741,6 @@
     if (state.activePlanId === planId) {
       state.activePlanId = state.plans[0].id;
       state.week = cloneWeek(state.plans[0].week);
-      state.checked = {};
     }
     save();
     renderAll();
@@ -2842,7 +2893,6 @@
     });
 
     state.week = week;
-    state.checked = {};
     save();
     renderAll();
     window.scrollTo(0, 0);
@@ -3651,6 +3701,11 @@
     registerServiceWorker();
     notifyReminders();
     checkBackupLink();
+    if (pendingHistoryToast > 0) {
+      const n = pendingHistoryToast;
+      pendingHistoryToast = 0;
+      showToast(n + " plat" + (n > 1 ? "s" : "") + " de la semaine passée ajouté" + (n > 1 ? "s" : "") + " à l'historique.");
+    }
   }
 
   init();
