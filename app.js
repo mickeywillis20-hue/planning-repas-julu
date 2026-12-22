@@ -98,6 +98,11 @@
     "Pommes": "Fruits et légumes",
     "Gingembre": "Fruits et légumes",
     "Avocat": "Fruits et légumes",
+    "Patates douces": "Fruits et légumes",
+    "Épinards frais": "Fruits et légumes",
+    "Brocoli": "Fruits et légumes",
+    "Concombre": "Fruits et légumes",
+    "Coriandre fraîche": "Fruits et légumes",
     // Viande et poisson
     "Viande hachée de bœuf": "Viande et poisson",
     "Poulet fermier": "Viande et poisson",
@@ -129,6 +134,10 @@
     "Fromage à raclette": "Crèmerie",
     "Beaufort": "Crèmerie",
     "Cheddar râpé": "Crèmerie",
+    "Feta": "Crèmerie",
+    "Yaourt nature": "Crèmerie",
+    "Pâtes fraîches": "Crèmerie",
+    "Saumon fumé": "Crèmerie",
     // Épicerie
     "Pâtes": "Épicerie",
     "Tomates concassées": "Épicerie",
@@ -153,6 +162,14 @@
     "Haricots rouges": "Épicerie",
     "Maïs en conserve": "Épicerie",
     "Épices mexicaines": "Épicerie",
+    "Moutarde": "Épicerie",
+    "Miel": "Épicerie",
+    "Pesto": "Épicerie",
+    "Quinoa": "Épicerie",
+    "Boulgour": "Épicerie",
+    "Paprika": "Épicerie",
+    "Chapelure": "Épicerie",
+    "Lait de coco": "Épicerie",
     // Surgelés
     "Poisson pané": "Surgelés",
     "Petits pois surgelés": "Surgelés",
@@ -186,6 +203,11 @@
     "Pommes": 0.45,
     "Gingembre": 0.80,
     "Avocat": 1.20,
+    "Patates douces": 0.0025,
+    "Épinards frais": 0.006,
+    "Brocoli": 1.50,
+    "Concombre": 1.00,
+    "Coriandre fraîche": 1.20,
     "Viande hachée de bœuf": 0.013,
     "Poulet fermier": 7.50,
     "Lardons": 0.011,
@@ -215,6 +237,10 @@
     "Fromage à raclette": 0.012,
     "Beaufort": 0.022,
     "Cheddar râpé": 0.014,
+    "Feta": 0.018,
+    "Yaourt nature": 0.003,
+    "Pâtes fraîches": 0.004,
+    "Saumon fumé": 0.035,
     "Pâtes": 0.0017,
     "Tomates concassées": 1.00,
     "Huile d'olive": 0.008,
@@ -238,6 +264,14 @@
     "Haricots rouges": 0.90,
     "Maïs en conserve": 0.85,
     "Épices mexicaines": 0.015,
+    "Moutarde": 0.004,
+    "Miel": 0.012,
+    "Pesto": 0.014,
+    "Quinoa": 0.006,
+    "Boulgour": 0.003,
+    "Paprika": 0.015,
+    "Chapelure": 0.004,
+    "Lait de coco": 0.004,
     "Poisson pané": 0.65,
     "Petits pois surgelés": 0.0028,
     "Haricots verts surgelés": 0.003,
@@ -782,6 +816,154 @@
         "Égoutter le maïs et les haricots rouges, puis couper les tomates, l'avocat et l'oignon.",
         "Mélanger la salade, les légumes, les haricots et le maïs.",
         "Assaisonner avec le jus de citron et l'huile d'olive, et servir avec les lanières de tortillas grillées."
+      ] },
+    { id: "d48", name: "Poulet crémeux aux champignons et pommes de terre rissolées", tags: ["rapide"], minutes: 35,
+      ingredients: [
+        ing("Filets de poulet", 600, "g"), ing("Champignons de Paris", 300, "g"), ing("Pommes de terre", 800, "g"),
+        ing("Crème fraîche", 200, "ml"), ing("Moutarde", 20, "g"), ing("Ail", 2, "gousse"),
+        ing("Oignons", 1, "piece"), ing("Huile d'olive", 30, "ml"), ing("Persil frais", 1, "bouquet")
+      ],
+      steps: [
+        "Laver les pommes de terre, les couper en quartiers et les faire rissoler 20 minutes à la poêle dans la moitié de l'huile d'olive avec l'ail et le persil.",
+        "Couper les filets de poulet en lanières et les saisir 6 minutes dans le reste de l'huile d'olive.",
+        "Ajouter les champignons émincés et l'oignon, puis cuire 5 minutes.",
+        "Incorporer la crème fraîche et la moutarde, laisser épaissir 3 minutes à feu doux et servir avec les pommes de terre."
+      ] },
+    { id: "d49", name: "Saumon rôti, quinoa citronné et courgettes grillées", tags: ["rapide"], minutes: 35,
+      ingredients: [
+        ing("Pavés de saumon", 600, "g"), ing("Quinoa", 300, "g"), ing("Courgettes", 3, "piece"),
+        ing("Citron", 1, "piece"), ing("Ail", 1, "gousse"), ing("Huile d'olive", 30, "ml"), ing("Persil frais", 1, "bouquet")
+      ],
+      steps: [
+        "Préchauffer le four à 200 °C et cuire les pavés de saumon 15 minutes avec un filet d'huile d'olive, du sel et du poivre.",
+        "Rincer le quinoa et le faire cuire 12 minutes dans deux fois son volume d'eau salée.",
+        "Couper les courgettes en rondelles et les griller 5 minutes de chaque côté à la poêle avec l'ail.",
+        "Mélanger le quinoa avec le jus de citron et le persil ciselé, puis servir avec le saumon et les courgettes."
+      ] },
+    { id: "d50", name: "Curry de pois chiches au lait de coco et riz basmati", tags: ["vegetarien", "rapide"], minutes: 30,
+      ingredients: [
+        ing("Pois chiches", 2, "boite"), ing("Lait de coco", 400, "ml"), ing("Riz", 300, "g"),
+        ing("Épinards frais", 200, "g"), ing("Oignons", 2, "piece"), ing("Ail", 2, "gousse"),
+        ing("Gingembre", 1, "piece"), ing("Curry", 20, "g"), ing("Huile d'olive", 20, "ml"), ing("Coriandre fraîche", 1, "bouquet")
+      ],
+      steps: [
+        "Cuire le riz selon le paquet.",
+        "Faire revenir les oignons émincés, l'ail et le gingembre dans l'huile d'olive, puis ajouter le curry et cuire 1 minute.",
+        "Ajouter les pois chiches égouttés et le lait de coco, puis laisser mijoter 10 minutes à feu doux.",
+        "Ajouter les épinards et cuire 2 minutes jusqu'à ce qu'ils soient fondants.",
+        "Servir le curry avec le riz et parsemer de coriandre ciselée."
+      ] },
+    { id: "d51", name: "Wraps de poulet au paprika et sauce yaourt-citron", tags: ["rapide"], minutes: 25,
+      ingredients: [
+        ing("Filets de poulet", 500, "g"), ing("Tortillas", 10, "piece"), ing("Salade verte", 1, "piece"),
+        ing("Tomates", 3, "piece"), ing("Concombre", 1, "piece"), ing("Yaourt nature", 200, "g"),
+        ing("Citron", 1, "piece"), ing("Paprika", 10, "g"), ing("Ail", 1, "gousse"), ing("Huile d'olive", 25, "ml")
+      ],
+      steps: [
+        "Mélanger le yaourt avec le jus de citron, l'ail écrasé, du sel et du poivre pour faire la sauce.",
+        "Couper les filets de poulet en lanières, les enrober de paprika et les faire dorer 8 minutes dans l'huile d'olive.",
+        "Couper la salade, les tomates et le concombre en petits morceaux.",
+        "Réchauffer les tortillas à la poêle sèche, puis les garnir de poulet, de légumes et de sauce, et les rouler."
+      ] },
+    { id: "d52", name: "Gratin de pâtes fraîches au pesto, tomates et mozzarella", tags: ["vegetarien", "rapide"], minutes: 35,
+      ingredients: [
+        ing("Pâtes fraîches", 600, "g"), ing("Pesto", 120, "g"), ing("Tomates", 5, "piece"),
+        ing("Mozzarella", 2, "piece"), ing("Crème fraîche", 150, "ml"), ing("Parmesan râpé", 60, "g"),
+        ing("Basilic frais", 1, "bouquet"), ing("Ail", 1, "gousse"), ing("Huile d'olive", 20, "ml")
+      ],
+      steps: [
+        "Préchauffer le four à 200 °C et cuire les pâtes fraîches 3 minutes dans l'eau bouillante salée.",
+        "Mélanger les pâtes égouttées avec le pesto, la crème fraîche et l'ail écrasé.",
+        "Couper les tomates en rondelles et la mozzarella en dés.",
+        "Verser les pâtes dans un plat huilé, ajouter les tomates, la mozzarella et le parmesan, puis gratiner 20 minutes.",
+        "Parsemer de basilic frais avant de servir."
+      ] },
+    { id: "d53", name: "Escalopes de dinde à la moutarde et purée maison", tags: [], minutes: 40,
+      ingredients: [
+        ing("Escalopes de dinde", 600, "g"), ing("Pommes de terre", 1000, "g"), ing("Lait", 200, "ml"),
+        ing("Beurre", 40, "g"), ing("Crème fraîche", 150, "ml"), ing("Moutarde", 30, "g"),
+        ing("Oignons", 1, "piece"), ing("Huile d'olive", 20, "ml")
+      ],
+      steps: [
+        "Éplucher les pommes de terre et les faire cuire 20 minutes dans l'eau salée, puis les écraser avec le lait et le beurre.",
+        "Faire dorer les escalopes de dinde 4 minutes de chaque côté dans l'huile d'olive, puis les réserver.",
+        "Dans la même poêle, faire revenir l'oignon émincé, ajouter la crème fraîche et la moutarde, et mélanger.",
+        "Remettre la dinde dans la sauce 2 minutes et servir avec la purée."
+      ] },
+    { id: "d54", name: "Buddha bowl de patates douces rôties, pois chiches et avocat", tags: ["vegetarien"], minutes: 40,
+      ingredients: [
+        ing("Patates douces", 800, "g"), ing("Pois chiches", 1, "boite"), ing("Avocat", 2, "piece"),
+        ing("Épinards frais", 150, "g"), ing("Concombre", 1, "piece"), ing("Yaourt nature", 150, "g"),
+        ing("Citron", 1, "piece"), ing("Paprika", 10, "g"), ing("Feta", 100, "g"), ing("Huile d'olive", 30, "ml")
+      ],
+      steps: [
+        "Préchauffer le four à 200 °C, couper les patates douces en dés et les rôtir 25 minutes avec l'huile d'olive et le paprika.",
+        "Égoutter les pois chiches et les faire dorer 6 minutes à la poêle avec un peu de paprika.",
+        "Mélanger le yaourt avec le jus de citron, du sel et du poivre pour faire la sauce.",
+        "Partager les épinards dans les bols, ajouter les patates douces, les pois chiches, le concombre, l'avocat et la feta.",
+        "Napper de sauce au yaourt et servir."
+      ] },
+    { id: "d55", name: "Burgers au bœuf, oignons caramélisés et frites de patates douces", tags: [], minutes: 40,
+      ingredients: [
+        ing("Steak haché", 5, "piece"), ing("Pains burger", 5, "piece"), ing("Oignons", 2, "piece"),
+        ing("Cheddar râpé", 100, "g"), ing("Salade verte", 1, "piece"), ing("Tomates", 2, "piece"),
+        ing("Moutarde", 20, "g"), ing("Patates douces", 700, "g"), ing("Huile d'olive", 25, "ml"), ing("Beurre", 20, "g")
+      ],
+      steps: [
+        "Préchauffer le four à 200 °C, couper les patates douces en frites et les cuire 25 minutes avec l'huile d'olive, du sel et du poivre.",
+        "Émincer les oignons et les faire caraméliser 12 minutes à la poêle avec le beurre.",
+        "Cuire les steaks hachés 3 minutes de chaque côté et poser le cheddar dessus pour qu'il fonde.",
+        "Toaster les pains burger, puis les garnir de salade, de tomate, de steak, d'oignons et d'un peu de moutarde.",
+        "Servir les burgers avec les frites de patates douces."
+      ] },
+    { id: "d56", name: "Poulet pané au parmesan, boulgour et salade de brocoli", tags: ["rapide"], minutes: 35,
+      ingredients: [
+        ing("Filets de poulet", 600, "g"), ing("Parmesan râpé", 80, "g"), ing("Chapelure", 80, "g"),
+        ing("Farine", 50, "g"), ing("Œufs", 2, "piece"), ing("Boulgour", 250, "g"),
+        ing("Brocoli", 1, "piece"), ing("Citron", 1, "piece"), ing("Huile d'olive", 40, "ml")
+      ],
+      steps: [
+        "Cuire le boulgour 12 minutes dans deux fois son volume d'eau salée, puis l'égoutter.",
+        "Couper le brocoli en petits bouquets et le cuire 5 minutes à la vapeur.",
+        "Mélanger la chapelure avec le parmesan. Passer les filets de poulet dans la farine, puis dans les œufs battus, puis dans la chapelure.",
+        "Faire dorer le poulet 6 minutes de chaque côté dans l'huile d'olive à feu moyen.",
+        "Mélanger le boulgour et le brocoli avec le jus de citron, puis servir avec le poulet."
+      ] },
+    { id: "d57", name: "Soupe thaïe de crevettes au lait de coco et nouilles", tags: ["rapide"], minutes: 30,
+      ingredients: [
+        ing("Crevettes décortiquées", 300, "g"), ing("Lait de coco", 400, "ml"), ing("Nouilles chinoises", 250, "g"),
+        ing("Champignons de Paris", 200, "g"), ing("Poivrons", 1, "piece"), ing("Carottes", 200, "g"),
+        ing("Gingembre", 1, "piece"), ing("Ail", 1, "gousse"), ing("Bouillon cube", 1, "piece"), ing("Coriandre fraîche", 1, "bouquet")
+      ],
+      steps: [
+        "Faire chauffer 1 litre d'eau avec le bouillon cube, le lait de coco, l'ail et le gingembre émincés.",
+        "Ajouter les carottes en rondelles, le poivron en lanières et les champignons émincés, puis cuire 8 minutes.",
+        "Ajouter les nouilles chinoises et les crevettes, puis cuire 4 minutes.",
+        "Servir la soupe bien chaude avec de la coriandre ciselée."
+      ] },
+    { id: "d58", name: "Tartines de chèvre au miel et tomates rôties", tags: ["vegetarien", "rapide"], minutes: 25,
+      ingredients: [
+        ing("Baguettes", 2, "piece"), ing("Bûche de chèvre", 1, "piece"), ing("Miel", 30, "g"),
+        ing("Tomates", 4, "piece"), ing("Salade verte", 1, "piece"), ing("Huile d'olive", 20, "ml"), ing("Herbes de Provence", 5, "g")
+      ],
+      steps: [
+        "Préchauffer le four à 200 °C et couper les tomates en deux.",
+        "Poser les tomates sur une plaque, les arroser d'huile d'olive et les rôtir 12 minutes.",
+        "Couper les baguettes en deux dans la longueur et les toaster 3 minutes au four.",
+        "Garnir les tartines de tomates rôties et de rondelles de chèvre, arroser de miel et parsemer d'herbes de Provence.",
+        "Repasser 5 minutes au four et servir avec la salade."
+      ] },
+    { id: "d59", name: "Pâtes fraîches crémeuses aux épinards et au saumon fumé", tags: ["rapide"], minutes: 25,
+      ingredients: [
+        ing("Pâtes fraîches", 600, "g"), ing("Épinards frais", 200, "g"), ing("Saumon fumé", 200, "g"),
+        ing("Crème fraîche", 200, "ml"), ing("Ail", 1, "gousse"), ing("Parmesan râpé", 60, "g"),
+        ing("Citron", 1, "piece"), ing("Huile d'olive", 15, "ml")
+      ],
+      steps: [
+        "Cuire les pâtes fraîches 3 minutes dans l'eau bouillante salée, puis les égoutter en gardant un peu d'eau de cuisson.",
+        "Faire revenir l'ail dans l'huile d'olive, ajouter les épinards et cuire 3 minutes jusqu'à ce qu'ils soient fondants.",
+        "Ajouter la crème fraîche, le parmesan et le jus de citron, puis mélanger.",
+        "Incorporer les pâtes et le saumon fumé coupé en lanières, poivrer et servir aussitôt."
       ] }
   ];
 
@@ -808,7 +990,7 @@
     return week;
   }
 
-  const STATE_VERSION = 4;
+  const STATE_VERSION = 5;
 
   function cloneDish(d) {
     return {
