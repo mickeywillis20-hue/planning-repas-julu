@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f2f4f1">
+  <title>Planning repas de Julu</title>
+  <meta name="description" content="Choisis les plats de la semaine et obtiens la liste de courses pour toute la famille.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Planning repas">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    // Applique le thème et la taille du texte avant l'affichage, pour éviter un flash blanc.
+    (function () {
+      try {
+        var s = JSON.parse(localStorage.getItem("planning-repas-julu-v1") || "null");
+        if (!s) return;
+        var dark = s.theme === "dark" || (s.theme !== "light" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+        if (s.textSize === "large") document.documentElement.setAttribute("data-text", "large");
+      } catch (e) { /* rien */ }
+    })();
+  </script>
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <div class="title-block">
+        <h1>Planning repas de Julu</h1>
+        <p class="subtitle">Les plats de la semaine et la liste de courses</p>
+      </div>
+      <div class="persons" role="group" aria-label="Nombre de personnes">
+        <span class="persons-label">Personnes</span>
+        <div class="stepper">
+          <button type="button" id="btn-persons-minus" class="step-btn" aria-label="Une personne de moins">−</button>
+          <output id="persons-count" class="persons-count" aria-live="polite">5</output>
+          <button type="button" id="btn-persons-plus" class="step-btn" aria-label="Une personne de plus">+</button>
+        </div>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="Sections">
+      <button type="button" class="tab" id="tab-semaine" role="tab" aria-controls="panel-semaine" aria-selected="true" data-tab="semaine">Semaine</button>
+      <button type="button" class="tab" id="tab-courses" role="tab" aria-controls="panel-courses" aria-selected="false" tabindex="-1" data-tab="courses">Courses <span class="tab-count" id="tab-courses-count" hidden></span></button>
+      <button type="button" class="tab" id="tab-plats" role="tab" aria-controls="panel-plats" aria-selected="false" tabindex="-1" data-tab="plats">Plats</button>
+      <button type="button" class="tab" id="tab-plus" role="tab" aria-controls="panel-plus" aria-selected="false" tabindex="-1" data-tab="plus">Plus</button>
+    </nav>
+
+    <main>
+      <section id="panel-semaine" class="panel" role="tabpanel" aria-labelledby="tab-semaine">
+        <div class="panel-head">
+          <h2>Ma semaine</h2>
+          <p id="week-summary" class="muted"></p>
+        </div>
+        <div class="week-tools">
+          <button type="button" id="btn-propose" class="btn">Proposer une semaine</button>
+          <button type="button" id="btn-save-week" class="btn">Enregistrer la semaine</button>
+        </div>
+        <div id="week-list" class="week"></div>
+        <div class="actions">
+          <button type="button" id="btn-saved-weeks" class="btn">Reprendre une semaine</button>
+          <button type="button" id="btn-clear-week" class="btn btn-danger-ghost">Vider la semaine</button>
+        </div>
+      </section>
+
+      <section id="panel-courses" class="panel" role="tabpanel" aria-labelledby="tab-courses" hidden>
+        <div class="print-only print-head">
+          <h1>Liste de courses</h1>
+          <p id="print-meta"></p>
+        </div>
+        <div class="panel-head no-print">
+          <h2>Liste de courses</h2>
+          <p id="courses-sub" class="muted"></p>
+        </div>
+        <div id="courses-progress" class="progress-card no-print" hidden>
+          <div class="progress-top">
+            <span id="progress-text"></span>
+            <button type="button" id="btn-uncheck" class="link-btn" hidden>Tout décocher</button>
+          </div>
+          <div class="bar" aria-hidden="true"><div id="progress-bar"></div></div>
+          <p id="budget-line" class="budget" hidden></p>
+        </div>
+        <div id="courses-empty" class="empty" hidden></div>
+        <div id="courses-list"></div>
+        <form id="extra-form" class="extra-form no-print" novalidate>
+          <label class="sr-only" for="extra-name">Article à ajouter</label>
+          <input id="extra-name" class="input extra-name" type="text" placeholder="Ajouter un article (ex. : pain, lessive)" maxlength="50" autocomplete="off">
+          <label class="sr-only" for="extra-rayon">Rayon de l'article</label>
+          <select id="extra-rayon" class="extra-rayon"></select>
+          <button type="submit" class="btn btn-primary">Ajouter</button>
+        </form>
+        <div class="actions actions-3 no-print" id="courses-actions">
+          <button type="button" id="btn-copy" class="btn btn-primary">Copier</button>
+          <button type="button" id="btn-share" class="btn">Partager</button>
+          <button type="button" id="btn-print" class="btn">Imprimer</button>
+        </div>
+      </section>
+
+      <section id="panel-plats" class="panel" role="tabpanel" aria-labelledby="tab-plats" hidden>
+        <div class="panel-head">
+          <h2>Mes plats</h2>
+          <p class="muted">Ajoute, modifie ou supprime des plats. Quantités notées pour 5 personnes.</p>
+        </div>
+        <button type="button" id="btn-add-dish" class="btn btn-primary btn-block">+ Ajouter un plat</button>
+        <div id="dishes-list" class="dishes"></div>
+      </section>
+
+      <section id="panel-plus" class="panel" role="tabpanel" aria-labelledby="tab-plus" hidden>
+        <div class="panel-head">
+          <h2>Plus</h2>
+        </div>
+        <div class="plus-grid">
+          <section class="card">
+            <h3>Installer l'application</h3>
+            <p class="muted" id="install-hint">Vérification de l'installation…</p>
+            <button type="button" id="btn-install" class="btn btn-primary btn-block" hidden>Installer l'application</button>
+          </section>
+
+          <section class="card">
+            <h3>Mon placard</h3>
+            <p class="muted">Les produits de base que tu as toujours à la maison. Ils sont regroupés dans « Placard — à vérifier » au lieu d'encombrer les rayons.</p>
+            <button type="button" id="btn-pantry" class="btn btn-block">Gérer mon placard</button>
+          </section>
+
+          <section class="card">
+            <h3>Sauvegarde</h3>
+            <p class="muted">Exporte une copie de ton planning dans un fichier, ou importe-la sur un autre téléphone.</p>
+            <div class="actions-inline">
+              <button type="button" id="btn-export" class="btn">Exporter le planning</button>
+              <button type="button" id="btn-import" class="btn">Importer un fichier</button>
+            </div>
+            <input type="file" id="import-file" accept=".json,application/json" hidden>
+          </section>
+
+          <section class="card">
+            <h3>Apparence</h3>
+            <p class="field-label" id="label-theme">Thème</p>
+            <div class="seg" role="group" aria-labelledby="label-theme">
+              <button type="button" class="seg-btn" data-theme-choice="auto">Auto</button>
+              <button type="button" class="seg-btn" data-theme-choice="light">Clair</button>
+              <button type="button" class="seg-btn" data-theme-choice="dark">Sombre</button>
+            </div>
+            <p class="muted small">Auto suit le réglage du téléphone.</p>
+            <p class="field-label" id="label-text">Taille du texte</p>
+            <div class="seg seg-2" role="group" aria-labelledby="label-text">
+              <button type="button" class="seg-btn" data-text-choice="normal">Normale</button>
+              <button type="button" class="seg-btn" data-text-choice="large">Grande</button>
+            </div>
+          </section>
+
+          <p class="muted about">Tes données restent sur cet appareil. Aucun compte, aucun serveur.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>Données enregistrées sur cet appareil.</p>
+    </footer>
+  </div>
+
+  <div id="modal" class="modal" hidden></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
