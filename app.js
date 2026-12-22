@@ -94,6 +94,8 @@
     "Potiron": "Fruits et légumes",
     "Aubergines": "Fruits et légumes",
     "Basilic frais": "Fruits et légumes",
+    "Chou-fleur": "Fruits et légumes",
+    "Pommes": "Fruits et légumes",
     // Viande et poisson
     "Viande hachée de bœuf": "Viande et poisson",
     "Poulet fermier": "Viande et poisson",
@@ -105,6 +107,7 @@
     "Merguez": "Viande et poisson",
     "Bœuf à braiser": "Viande et poisson",
     "Pavés de saumon": "Viande et poisson",
+    "Filets de colin": "Viande et poisson",
     // Crèmerie
     "Lait": "Crèmerie",
     "Beurre": "Crèmerie",
@@ -116,6 +119,8 @@
     "Mozzarella": "Crèmerie",
     "Pâte brisée": "Crèmerie",
     "Pâte à pizza": "Crèmerie",
+    "Pâte feuilletée": "Crèmerie",
+    "Bûche de chèvre": "Crèmerie",
     // Épicerie
     "Pâtes": "Épicerie",
     "Tomates concassées": "Épicerie",
@@ -131,11 +136,17 @@
     "Coulis de tomate": "Épicerie",
     "Olives noires dénoyautées": "Épicerie",
     "Pois chiches": "Épicerie",
+    "Sucre": "Épicerie",
+    "Curry": "Épicerie",
     // Surgelés
     "Poisson pané": "Surgelés",
     "Petits pois surgelés": "Surgelés",
+    "Haricots verts surgelés": "Surgelés",
+    "Épinards surgelés": "Surgelés",
     // Boulangerie
-    "Pain de mie": "Boulangerie"
+    "Pain de mie": "Boulangerie",
+    "Pains burger": "Boulangerie",
+    "Baguettes": "Boulangerie"
   };
 
   // Prix indicatifs (marques distributeur) pour l'unité utilisée dans les plats.
@@ -155,6 +166,8 @@
     "Potiron": 0.002,
     "Aubergines": 1.00,
     "Basilic frais": 1.30,
+    "Chou-fleur": 2.00,
+    "Pommes": 0.45,
     "Viande hachée de bœuf": 0.013,
     "Poulet fermier": 7.50,
     "Lardons": 0.011,
@@ -165,6 +178,7 @@
     "Merguez": 0.70,
     "Bœuf à braiser": 0.016,
     "Pavés de saumon": 0.020,
+    "Filets de colin": 0.014,
     "Lait": 0.001,
     "Beurre": 0.009,
     "Crème fraîche": 0.0035,
@@ -175,6 +189,8 @@
     "Mozzarella": 0.90,
     "Pâte brisée": 1.30,
     "Pâte à pizza": 1.20,
+    "Pâte feuilletée": 1.40,
+    "Bûche de chèvre": 2.20,
     "Pâtes": 0.0017,
     "Tomates concassées": 1.00,
     "Huile d'olive": 0.008,
@@ -189,9 +205,15 @@
     "Coulis de tomate": 0.002,
     "Olives noires dénoyautées": 1.00,
     "Pois chiches": 0.90,
+    "Sucre": 0.0012,
+    "Curry": 0.015,
     "Poisson pané": 0.65,
     "Petits pois surgelés": 0.0028,
-    "Pain de mie": 1.30
+    "Haricots verts surgelés": 0.003,
+    "Épinards surgelés": 0.003,
+    "Pain de mie": 1.30,
+    "Pains burger": 0.45,
+    "Baguettes": 1.00
   };
 
   // Produits de base présents dans le placard au départ.
@@ -458,6 +480,141 @@
         "Napper de coulis de tomate.",
         "Répartir la mozzarella, le jambon, les champignons et les olives.",
         "Cuire 15 minutes au four à 220 °C."
+      ] },
+    { id: "d24", name: "Gratin de chou-fleur", tags: ["vegetarien", "pas-cher"], minutes: 45,
+      ingredients: [
+        ing("Chou-fleur", 1, "piece"), ing("Pommes de terre", 400, "g"), ing("Crème fraîche", 300, "ml"),
+        ing("Fromage râpé", 120, "g"), ing("Œufs", 2, "piece"), ing("Ail", 1, "gousse")
+      ],
+      steps: [
+        "Couper le chou-fleur en fleurettes et éplucher les pommes de terre en dés.",
+        "Faire cuire le chou-fleur et les pommes de terre 15 minutes dans l'eau salée, puis égoutter.",
+        "Mélanger la crème fraîche, les œufs et le fromage râpé avec l'ail émincé.",
+        "Verser la préparation dans un plat et cuire 25 minutes au four à 200 °C."
+      ] },
+    { id: "d25", name: "Colin rôti, riz et courgettes", tags: ["rapide"], minutes: 30,
+      ingredients: [
+        ing("Filets de colin", 700, "g"), ing("Courgettes", 600, "g"), ing("Riz", 300, "g"),
+        ing("Citron", 1, "piece"), ing("Ail", 1, "gousse"), ing("Huile d'olive", 30, "ml"), ing("Herbes de Provence", 8, "g")
+      ],
+      steps: [
+        "Préchauffer le four à 200 °C.",
+        "Couper les courgettes en rondelles et les déposer dans un plat avec l'ail et l'huile d'olive.",
+        "Ajouter les filets de colin, le citron en rondelles et les herbes, puis cuire 20 minutes.",
+        "Faire cuire le riz pendant ce temps et servir."
+      ] },
+    { id: "d26", name: "Gratin d'épinards aux œufs", tags: ["vegetarien", "pas-cher"], minutes: 40,
+      ingredients: [
+        ing("Épinards surgelés", 800, "g"), ing("Crème fraîche", 200, "ml"), ing("Œufs", 6, "piece"),
+        ing("Fromage râpé", 100, "g"), ing("Lait", 100, "ml"), ing("Ail", 1, "gousse")
+      ],
+      steps: [
+        "Préchauffer le four à 200 °C.",
+        "Faire décongeler les épinards à la casserole avec l'ail, puis bien les égoutter.",
+        "Battre les œufs avec la crème, le lait et le fromage râpé, puis ajouter les épinards.",
+        "Verser dans un plat et cuire 25 minutes au four."
+      ] },
+    { id: "d27", name: "Hamburgers maison et salade", tags: ["rapide"], minutes: 25,
+      ingredients: [
+        ing("Pains burger", 6, "piece"), ing("Steak haché", 6, "piece"), ing("Emmental en tranches", 6, "tranche"),
+        ing("Salade verte", 1, "piece"), ing("Tomates", 3, "piece"), ing("Oignons", 1, "piece"), ing("Beurre", 20, "g")
+      ],
+      steps: [
+        "Couper les pains burger en deux et les toaster légèrement avec le beurre.",
+        "Cuire les steaks hachés 2 à 3 minutes de chaque côté à la poêle.",
+        "Garnir chaque pain de salade, de tomates, d'oignons, de steak et d'emmental.",
+        "Refermer les burgers et servir avec le reste de salade."
+      ] },
+    { id: "d28", name: "Tarte aux pommes", tags: ["vegetarien", "pas-cher"], minutes: 45,
+      ingredients: [
+        ing("Pâte feuilletée", 1, "rouleau"), ing("Pommes", 5, "piece"), ing("Sucre", 60, "g"), ing("Beurre", 30, "g"), ing("Œufs", 1, "piece")
+      ],
+      steps: [
+        "Préchauffer le four à 200 °C.",
+        "Étaler la pâte feuilletée dans un moule et piquer le fond avec une fourchette.",
+        "Éplucher les pommes, les couper en tranches fines et les disposer sur la pâte.",
+        "Parsemer de sucre et de noisettes de beurre, puis badigeonner le bord avec l'œuf battu.",
+        "Cuire 30 minutes au four à 200 °C."
+      ] },
+    { id: "d29", name: "Poulet au curry et riz", tags: ["pas-cher"], minutes: 45,
+      ingredients: [
+        ing("Cuisses de poulet", 6, "piece"), ing("Oignons", 2, "piece"), ing("Ail", 1, "gousse"),
+        ing("Curry", 15, "g"), ing("Tomates concassées", 1, "boite400"), ing("Crème fraîche", 200, "ml"),
+        ing("Riz", 300, "g"), ing("Huile d'olive", 20, "ml")
+      ],
+      steps: [
+        "Faire dorer les cuisses de poulet dans l'huile d'olive, puis les réserver.",
+        "Faire revenir les oignons et l'ail, ajouter le curry et mélanger 1 minute.",
+        "Ajouter les tomates concassées, la crème fraîche et le poulet, puis mijoter 25 minutes.",
+        "Cuire le riz pendant ce temps et servir avec la sauce au curry."
+      ] },
+    { id: "d30", name: "Quiche lorraine et salade", tags: ["pas-cher"], minutes: 50,
+      ingredients: [
+        ing("Pâte brisée", 1, "rouleau"), ing("Lardons", 250, "g"), ing("Œufs", 4, "piece"),
+        ing("Crème fraîche", 250, "ml"), ing("Lait", 100, "ml"), ing("Salade verte", 1, "piece")
+      ],
+      steps: [
+        "Préchauffer le four à 200 °C.",
+        "Étaler la pâte brisée dans un moule et faire revenir les lardons 5 minutes à la poêle.",
+        "Battre les œufs avec la crème et le lait, puis ajouter les lardons.",
+        "Verser sur la pâte et cuire 35 minutes au four.",
+        "Servir tiède avec la salade assaisonnée."
+      ] },
+    { id: "d31", name: "Pâtes aux courgettes et au thon", tags: ["rapide", "pas-cher"], minutes: 25,
+      ingredients: [
+        ing("Pâtes", 500, "g"), ing("Courgettes", 600, "g"), ing("Thon en conserve", 2, "boite"),
+        ing("Crème fraîche", 150, "ml"), ing("Ail", 1, "gousse"), ing("Huile d'olive", 20, "ml")
+      ],
+      steps: [
+        "Couper les courgettes en dés et les faire revenir 10 minutes avec l'ail et l'huile d'olive.",
+        "Cuire les pâtes selon le paquet.",
+        "Ajouter le thon égoutté et la crème fraîche dans la poêle, puis mélanger 2 minutes.",
+        "Égoutter les pâtes et les mélanger à la préparation."
+      ] },
+    { id: "d32", name: "Baguettes garnies et salade", tags: ["rapide"], minutes: 15,
+      ingredients: [
+        ing("Baguettes", 3, "piece"), ing("Jambon", 10, "tranche"), ing("Emmental en tranches", 10, "tranche"),
+        ing("Tomates", 4, "piece"), ing("Salade verte", 1, "piece"), ing("Beurre", 30, "g")
+      ],
+      steps: [
+        "Couper les baguettes en deux dans la longueur et les beurrer.",
+        "Garnir de jambon, d'emmental et de tomates coupées en rondelles.",
+        "Refermer les baguettes et les couper en portions.",
+        "Servir avec la salade assaisonnée."
+      ] },
+    { id: "d33", name: "Riz sauté aux petits pois et au jambon", tags: ["rapide", "pas-cher"], minutes: 30,
+      ingredients: [
+        ing("Riz", 350, "g"), ing("Jambon", 6, "tranche"), ing("Œufs", 4, "piece"),
+        ing("Petits pois surgelés", 300, "g"), ing("Oignons", 2, "piece"), ing("Huile d'olive", 20, "ml")
+      ],
+      steps: [
+        "Faire cuire le riz et les petits pois dans l'eau bouillante salée, puis égoutter.",
+        "Faire revenir les oignons et le jambon coupé en dés dans l'huile d'olive.",
+        "Ajouter les œufs battus et mélanger jusqu'à ce qu'ils soient cuits.",
+        "Ajouter le riz et les petits pois, mélanger et servir bien chaud."
+      ] },
+    { id: "d34", name: "Tarte poireaux et chèvre", tags: ["vegetarien"], minutes: 45,
+      ingredients: [
+        ing("Pâte feuilletée", 1, "rouleau"), ing("Poireaux", 4, "piece"), ing("Bûche de chèvre", 1, "piece"),
+        ing("Crème fraîche", 150, "ml"), ing("Œufs", 2, "piece"), ing("Huile d'olive", 10, "ml")
+      ],
+      steps: [
+        "Préchauffer le four à 200 °C.",
+        "Émincer les poireaux et les faire fondre 10 minutes à la poêle avec l'huile d'olive.",
+        "Étaler la pâte feuilletée dans un moule et répartir les poireaux.",
+        "Battre les œufs avec la crème, ajouter le chèvre en rondelles et verser sur la tarte.",
+        "Cuire 30 minutes au four à 200 °C."
+      ] },
+    { id: "d35", name: "Poêlée de haricots verts et pommes de terre", tags: ["vegetarien", "pas-cher", "rapide"], minutes: 30,
+      ingredients: [
+        ing("Haricots verts surgelés", 600, "g"), ing("Pommes de terre", 700, "g"), ing("Ail", 2, "gousse"),
+        ing("Persil frais", 1, "bouquet"), ing("Huile d'olive", 30, "ml"), ing("Beurre", 20, "g")
+      ],
+      steps: [
+        "Éplucher les pommes de terre, les couper en dés et les faire cuire 15 minutes à la poêle avec le beurre.",
+        "Ajouter les haricots verts surgelés et l'ail émincé, puis cuire encore 10 minutes.",
+        "Saler, poivrer et parsemer de persil ciselé.",
+        "Servir bien chaud."
       ] }
   ];
 
@@ -485,7 +642,7 @@
 
   function defaultState() {
     return {
-      version: 1,
+      version: 2,
       persons: DEFAULT_PERSONS,
       dishes: DEFAULT_DISHES.map(function (d) {
         return {
@@ -647,8 +804,23 @@
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return defaultState();
       const data = JSON.parse(raw);
-      if (!data || typeof data !== "object" || data.version !== 1) return defaultState();
-      return sanitizeState(data);
+      if (!data || typeof data !== "object" || (data.version !== 1 && data.version !== 2)) return defaultState();
+      const clean = sanitizeState(data);
+      if (data.version === 1) {
+        // Mise à jour : ajouter les nouvelles recettes aux plats déjà enregistrés.
+        const existingIds = new Set(clean.dishes.map(function (d) { return d.id; }));
+        DEFAULT_DISHES.forEach(function (d) {
+          if (existingIds.has(d.id)) return;
+          clean.dishes.push({
+            id: d.id, name: d.name, tags: d.tags.slice(), minutes: d.minutes,
+            steps: d.steps.slice(),
+            ingredients: d.ingredients.map(function (i) { return { name: i.name, qty: i.qty, unit: i.unit, rayon: i.rayon }; })
+          });
+        });
+        clean.version = 2;
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(clean)); } catch (err) { /* ignoré */ }
+      }
+      return clean;
     } catch (err) {
       return defaultState();
     }
