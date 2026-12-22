@@ -3,7 +3,7 @@
    Stratégie : le cache d'abord (démarrage immédiat, même sans réseau),
    puis mise à jour de la copie en arrière-plan quand le réseau répond. */
 
-const CACHE_NAME = "julu-repas-v3";
+const CACHE_NAME = "julu-repas-v4";
 
 const ASSETS = [
   "./",
@@ -20,7 +20,15 @@ const ASSETS = [
 self.addEventListener("install", function (event) {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then(function (cache) { return cache.addAll(ASSETS); })
+      .then(function (cache) {
+        // cache: "reload" force le téléchargement des fichiers frais, sans copie HTTP en cache.
+        return Promise.all(ASSETS.map(function (url) {
+          return fetch(new Request(url, { cache: "reload" })).then(function (response) {
+            if (!response || !response.ok) throw new Error("Fichier indisponible : " + url);
+            return cache.put(url, response);
+          });
+        }));
+      })
       .then(function () { return self.skipWaiting(); })
   );
 });
@@ -43,7 +51,7 @@ self.addEventListener("fetch", function (event) {
   if (url.origin !== self.location.origin) return;
 
   // Téléchargement réseau (sert à mettre la copie à jour) ; ne rejette jamais.
-  const fromNetwork = fetch(request).then(function (response) {
+  const fromNetwork = fetch(request, { cache: "no-cache" }).then(function (response) {
     if (response && response.ok && response.type === "basic") {
       const copy = response.clone();
       caches.open(CACHE_NAME).then(function (cache) { cache.put(request, copy); });
