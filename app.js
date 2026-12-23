@@ -2052,13 +2052,16 @@
             onclick: function () { openPicker(day, meal); }
           },
             el("span", { class: "meal", text: meal.label }),
+            el("img", { class: "slot-img", src: PLACEHOLDER_IMAGE, alt: "", width: "150", height: "150", loading: "lazy" }),
             el("span", { class: "dish", text: "+ Choisir un plat" })
           ));
           return;
         }
 
+        const image = slot.type === "dish" ? dishImage(getDish(slot.dishId)) : PLACEHOLDER_IMAGE;
         const children = [
           el("span", { class: "meal", text: meal.label }),
+          el("img", { class: "slot-img", src: image, alt: "", width: "150", height: "150", loading: "lazy" }),
           el("span", { class: "dish", text: info.name })
         ];
         const badges = el("span", { class: "slot-badges" });
@@ -2087,7 +2090,7 @@
         ));
       });
       refs.weekList.append(
-        el("section", { class: "day" + (isToday ? " day-today" : ""), "aria-label": day.label + (isToday ? " (aujourd'hui)" : "") },
+        el("section", { class: "day" + (isToday ? " day-today" : ""), "data-day": String(dayIndex + 1), "aria-label": day.label + (isToday ? " (aujourd'hui)" : "") },
           el("h3", { class: "day-name" },
             day.label,
             isToday ? el("span", { class: "today-badge", text: "Aujourd'hui" }) : null
