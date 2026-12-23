@@ -52,7 +52,7 @@
 
   // Illustrations (même style) pour les plats fournis et pour les rayons.
   const DISH_IMAGE_IDS = {};
-  for (let n = 1; n <= 83; n++) DISH_IMAGE_IDS["d" + String(n).padStart(2, "0")] = true;
+  for (let n = 1; n <= 92; n++) DISH_IMAGE_IDS["d" + String(n).padStart(2, "0")] = true;
   const PLACEHOLDER_IMAGE = "images/dishes/placeholder.webp";
   // Image de chaque ingrédient fourni (même ordre que /tmp/julu-img/ingredients.txt).
   const INGREDIENT_IMAGE_IDS = {
@@ -160,7 +160,11 @@
     "confiture de fraises": "i102",
     "sucre vanille": "i103",
     "lentilles corail": "i104",
-    "huile de tournesol": "i105"
+    "huile de tournesol": "i105",
+    "filet de bœuf": "i106",
+    "gigot d'agneau": "i107",
+    "fraises": "i108",
+    "poudre d'amandes": "i109"
   };
   const INGREDIENT_FALLBACK_IMAGE = "images/ingredients/i00.webp";
 
@@ -184,6 +188,11 @@
     { key: "tartine", label: "Tartine" },
     { key: "dessert", label: "Dessert" },
     { key: "gouter", label: "Goûter" },
+    { key: "noel", label: "Noël" },
+    { key: "paques", label: "Pâques" },
+    { key: "anniversaire", label: "Anniversaire" },
+    { key: "galette-des-rois", label: "Galette des rois" },
+    { key: "halloween", label: "Halloween" },
     { key: "rapide", label: "Rapide" },
     { key: "pas-cher", label: "Pas cher" },
     { key: "vegetarien", label: "Végétarien" },
@@ -239,6 +248,7 @@
     "Bananes": "Fruits et légumes",
     "Oranges": "Fruits et légumes",
     "Menthe fraîche": "Fruits et légumes",
+    "Fraises": "Fruits et légumes",
     // Viande et poisson
     "Viande hachée de bœuf": "Viande et poisson",
     "Poulet fermier": "Viande et poisson",
@@ -253,6 +263,8 @@
     "Filets de colin": "Viande et poisson",
     "Filets de poulet": "Viande et poisson",
     "Bœuf à griller": "Viande et poisson",
+    "Filet de bœuf": "Viande et poisson",
+    "Gigot d'agneau": "Viande et poisson",
     // Crèmerie
     "Lait": "Crèmerie",
     "Beurre": "Crèmerie",
@@ -312,6 +324,7 @@
     "Sucre vanillé": "Épicerie",
     "Lentilles corail": "Épicerie",
     "Huile de tournesol": "Épicerie",
+    "Poudre d'amandes": "Épicerie",
     // Surgelés
     "Poisson pané": "Surgelés",
     "Petits pois surgelés": "Surgelés",
@@ -353,6 +366,7 @@
     "Bananes": 0.30,
     "Oranges": 0.60,
     "Menthe fraîche": 1.20,
+    "Fraises": 0.008,
     "Viande hachée de bœuf": 0.013,
     "Poulet fermier": 7.50,
     "Lardons": 0.011,
@@ -366,6 +380,8 @@
     "Filets de colin": 0.014,
     "Filets de poulet": 0.010,
     "Bœuf à griller": 0.018,
+    "Filet de bœuf": 0.032,
+    "Gigot d'agneau": 0.016,
     "Lait": 0.001,
     "Beurre": 0.009,
     "Crème fraîche": 0.0035,
@@ -423,6 +439,7 @@
     "Sucre vanillé": 0.20,
     "Lentilles corail": 0.003,
     "Huile de tournesol": 0.003,
+    "Poudre d'amandes": 0.012,
     "Poisson pané": 0.65,
     "Petits pois surgelés": 0.0028,
     "Haricots verts surgelés": 0.003,
@@ -1382,6 +1399,107 @@
         "Couper le saumon fumé en lanières, l'avocat en tranches, le concombre en dés et les carottes en fins bâtonnets.",
         "Mélanger le jus de citron, l'huile d'olive et la sauce soja pour faire la sauce.",
         "Répartir le riz dans les bols, disposer le saumon, l'avocat, le concombre et les carottes, puis napper de sauce et parsemer de persil."
+      ] },
+    { id: "d84", name: "Filet de bœuf en croûte", tags: ["noel"], minutes: 70,
+      ingredients: [
+        ing("Filet de bœuf", 800, "g"), ing("Pâte feuilletée", 2, "rouleau"), ing("Champignons de Paris", 400, "g"), ing("Jambon", 6, "tranche"),
+        ing("Œufs", 2, "piece"), ing("Beurre", 30, "g"), ing("Ail", 1, "gousse"), ing("Persil frais", 1, "bouquet"), ing("Huile d'olive", 20, "ml")
+      ],
+      steps: [
+        "Préchauffer le four à 200 °C et faire dorer le filet de bœuf 3 minutes de chaque côté dans l'huile d'olive, puis le laisser refroidir.",
+        "Émincer les champignons, l'ail et le persil, puis les faire revenir 10 minutes dans le beurre jusqu'à ce que l'eau s'évapore.",
+        "Étaler la pâte feuilletée, poser le jambon puis le filet de bœuf et la préparation aux champignons.",
+        "Refermer la pâte, badigeonner avec l'œuf battu et cuire 35 minutes au four à 200 °C."
+      ] },
+    { id: "d85", name: "Bûche de Noël au chocolat", tags: ["noel", "dessert"], minutes: 45,
+      ingredients: [
+        ing("Œufs", 5, "piece"), ing("Sucre", 150, "g"), ing("Farine", 100, "g"), ing("Chocolat pâtissier", 250, "g"),
+        ing("Crème fraîche", 300, "ml"), ing("Beurre", 50, "g"), ing("Sucre vanillé", 2, "sachet")
+      ],
+      steps: [
+        "Préchauffer le four à 180 °C et poser une feuille de papier cuisson sur une plaque.",
+        "Battre les œufs avec le sucre, ajouter la farine et le sucre vanillé, puis étaler la pâte sur la plaque.",
+        "Cuire 12 minutes, rouler le biscuit encore chaud dans un torchon et le laisser refroidir.",
+        "Faire fondre 150 g de chocolat avec le beurre, ajouter la moitié de la crème et laisser épaissir au frais 30 minutes.",
+        "Dérouler le biscuit, étaler la crème au chocolat, rouler la bûche et la recouvrir du reste de chocolat fondu."
+      ] },
+    { id: "d86", name: "Gigot d'agneau aux herbes", tags: ["paques"], minutes: 90,
+      ingredients: [
+        ing("Gigot d'agneau", 1, "piece"), ing("Pommes de terre", 1000, "g"), ing("Ail", 4, "gousse"), ing("Huile d'olive", 40, "ml"),
+        ing("Herbes de Provence", 15, "g"), ing("Beurre", 30, "g"), ing("Oignons", 2, "piece")
+      ],
+      steps: [
+        "Préchauffer le four à 210 °C.",
+        "Piquer le gigot avec l'ail, le badigeonner d'huile d'olive et parsemer d'herbes de Provence.",
+        "Déposer le gigot dans un plat avec les oignons et les pommes de terre coupées en morceaux, puis ajouter le beurre.",
+        "Enfourner 1 heure 15 en arrosant toutes les 20 minutes."
+      ] },
+    { id: "d87", name: "Tarte aux fraises", tags: ["paques", "dessert"], minutes: 50,
+      ingredients: [
+        ing("Pâte brisée", 1, "rouleau"), ing("Fraises", 500, "g"), ing("Lait", 500, "ml"), ing("Œufs", 3, "piece"),
+        ing("Sucre", 120, "g"), ing("Farine", 50, "g"), ing("Sucre vanillé", 1, "sachet")
+      ],
+      steps: [
+        "Préchauffer le four à 180 °C, garnir un moule avec la pâte brisée et piquer le fond.",
+        "Battre les œufs avec le sucre et la farine, ajouter le lait et le sucre vanillé, puis verser sur la pâte.",
+        "Cuire 30 minutes au four à 180 °C et laisser refroidir.",
+        "Laver et équeuter les fraises, puis les disposer sur la tarte refroidie."
+      ] },
+    { id: "d88", name: "Spaghetti et boulettes de bœuf", tags: ["anniversaire", "pas-cher"], minutes: 35,
+      ingredients: [
+        ing("Pâtes", 500, "g"), ing("Viande hachée de bœuf", 500, "g"), ing("Chapelure", 60, "g"), ing("Œufs", 1, "piece"),
+        ing("Tomates concassées", 2, "boite400"), ing("Oignons", 2, "piece"), ing("Ail", 1, "gousse"), ing("Huile d'olive", 20, "ml"),
+        ing("Persil frais", 1, "bouquet"), ing("Parmesan râpé", 60, "g")
+      ],
+      steps: [
+        "Mélanger la viande hachée avec la chapelure, l'œuf, l'ail écrasé et le persil ciselé, puis former des boulettes.",
+        "Faire dorer les boulettes dans l'huile d'olive, puis les réserver.",
+        "Faire revenir les oignons, ajouter les tomates concassées et les boulettes, puis mijoter 20 minutes.",
+        "Cuire les pâtes, les égoutter et les servir avec les boulettes et le parmesan râpé."
+      ] },
+    { id: "d89", name: "Gâteau d'anniversaire au chocolat", tags: ["anniversaire", "dessert", "gouter"], minutes: 60,
+      ingredients: [
+        ing("Chocolat pâtissier", 300, "g"), ing("Beurre", 180, "g"), ing("Œufs", 5, "piece"), ing("Sucre", 200, "g"),
+        ing("Farine", 150, "g"), ing("Levure chimique", 1, "sachet"), ing("Crème fraîche", 200, "ml")
+      ],
+      steps: [
+        "Préchauffer le four à 170 °C et beurrer un moule rond.",
+        "Faire fondre 200 g de chocolat avec le beurre, puis mélanger avec les œufs, le sucre, la farine et la levure.",
+        "Verser dans le moule et cuire 35 minutes au four à 170 °C, puis laisser refroidir.",
+        "Faire fondre le reste de chocolat avec la crème fraîche pour faire le glaçage et napper le gâteau refroidi."
+      ] },
+    { id: "d90", name: "Galette des rois à la frangipane", tags: ["galette-des-rois", "dessert", "gouter"], minutes: 55,
+      ingredients: [
+        ing("Pâte feuilletée", 2, "rouleau"), ing("Poudre d'amandes", 200, "g"), ing("Beurre", 120, "g"), ing("Sucre", 150, "g"),
+        ing("Œufs", 3, "piece"), ing("Sucre vanillé", 1, "sachet")
+      ],
+      steps: [
+        "Préchauffer le four à 200 °C et poser un rouleau de pâte feuilletée sur une plaque avec son papier cuisson.",
+        "Mélanger la poudre d'amandes, le beurre mou, le sucre, le sucre vanillé et 2 œufs pour faire la frangipane.",
+        "Étaler la frangipane sur la pâte en gardant le bord libre, poser la fève si tu en as une et recouvrir du second rouleau.",
+        "Souder les bords, badigeonner avec l'œuf battu et dessiner des traits au couteau.",
+        "Cuire 30 minutes au four à 200 °C et servir tiède."
+      ] },
+    { id: "d91", name: "Pizzas momies d'Halloween", tags: ["halloween", "rapide"], minutes: 25,
+      ingredients: [
+        ing("Pâte à pizza", 2, "rouleau"), ing("Coulis de tomate", 300, "ml"), ing("Mozzarella", 3, "piece"), ing("Jambon", 6, "tranche"),
+        ing("Olives noires dénoyautées", 1, "boite"), ing("Huile d'olive", 10, "ml")
+      ],
+      steps: [
+        "Préchauffer le four à 220 °C et étaler les pâtes sur des plaques huilées.",
+        "Napper de coulis de tomate et répartir la mozzarella coupée en dés.",
+        "Couper le jambon en bandes et les poser en zigzag sur les pizzas pour faire les bandelettes des momies.",
+        "Ajouter deux olives pour les yeux de chaque momie et cuire 15 minutes au four."
+      ] },
+    { id: "d92", name: "Pommes d'amour", tags: ["halloween", "dessert", "pas-cher"], minutes: 25,
+      ingredients: [
+        ing("Pommes", 6, "piece"), ing("Sucre", 400, "g"), ing("Citron", 1, "piece")
+      ],
+      steps: [
+        "Laver et sécher les pommes, puis planter un bâtonnet dans chacune.",
+        "Faire fondre le sucre avec 10 cl d'eau et le jus de citron dans une casserole jusqu'à obtenir un caramel rouge.",
+        "Tremper chaque pomme dans le caramel, puis les poser sur une feuille de papier cuisson.",
+        "Laisser durcir 30 minutes avant de servir."
       ] }
   ];
 
@@ -1408,7 +1526,7 @@
     return week;
   }
 
-  const STATE_VERSION = 7;
+  const STATE_VERSION = 8;
 
   function cloneDish(d) {
     return {
