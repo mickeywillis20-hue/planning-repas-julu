@@ -1528,6 +1528,7 @@
     const resolved = resolveTheme();
     document.documentElement.setAttribute("data-theme", resolved);
     document.documentElement.setAttribute("data-text", state.textSize);
+    if (typeof layoutPoster === "function") layoutPoster();
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute("content", resolved === "dark" ? "#101613" : "#f2f4f1");
 
@@ -1573,12 +1574,82 @@
    * ------------------------------------------------------------------ */
 
   // Planning en tableau : « Menu de la semaine » illustré, une colonne par jour.
+  // Le tableau est mis à l'échelle pour tenir dans la largeur de l'écran ; des boutons + et − permettent de zoomer.
+  const POSTER_ZOOM_STEPS = [1, 1.5, 2, 2.75];
+  let posterZoomIndex = 0;
+  let posterRefs = null;
+  let posterObserver = null;
+
+  function clearPoster() {
+    if (posterObserver) {
+      posterObserver.disconnect();
+      posterObserver = null;
+    }
+    posterRefs = null;
+  }
+
+  function layoutPoster() {
+    const p = posterRefs;
+    if (!p || !p.canvas.isConnected) return;
+    const containerW = p.view.clientWidth;
+    if (!containerW) return;
+    const baseW = p.canvas.offsetWidth;
+    const baseH = p.canvas.offsetHeight;
+    if (!baseW) return;
+    const zoom = POSTER_ZOOM_STEPS[posterZoomIndex];
+    const scale = (containerW / baseW) * zoom;
+    const scaledW = baseW * scale;
+    p.canvas.style.transform = "scale(" + scale + ")";
+    p.sizer.style.width = Math.round(scaledW) + "px";
+    p.sizer.style.height = Math.round(baseH * scale) + "px";
+    p.scaledW = scaledW;
+    p.zoomOut.disabled = posterZoomIndex <= 0;
+    p.zoomIn.disabled = posterZoomIndex >= POSTER_ZOOM_STEPS.length - 1;
+    p.zoomValue.textContent = Math.round(zoom * 100) + " %";
+    p.hint.textContent = scaledW > containerW + 1
+      ? "Glisse pour voir le reste du tableau"
+      : "Tableau entier. Zoome avec + et −";
+  }
+
+  function setPosterZoom(nextIndex) {
+    nextIndex = Math.max(0, Math.min(POSTER_ZOOM_STEPS.length - 1, nextIndex));
+    if (nextIndex === posterZoomIndex) return;
+    const p = posterRefs;
+    const view = p && p.view.isConnected ? p.view : null;
+    const oldW = p && p.scaledW ? p.scaledW : 0;
+    let ratio = 0.5;
+    if (view && oldW > view.clientWidth) {
+      ratio = (view.scrollLeft + view.clientWidth / 2) / oldW;
+    }
+    posterZoomIndex = nextIndex;
+    layoutPoster();
+    if (view) {
+      if (posterRefs && posterRefs.scaledW > view.clientWidth) {
+        view.scrollLeft = Math.max(0, ratio * posterRefs.scaledW - view.clientWidth / 2);
+      } else {
+        view.scrollLeft = 0;
+      }
+    }
+  }
+
   function buildWeekTable() {
     const wrap = el("div", { class: "menu-poster" });
-    wrap.append(
-      el("p", { class: "mp-title", text: "Menu de la semaine" }),
-      el("p", { class: "mp-hint", text: "Glisse pour voir tous les jours" })
-    );
+    const hint = el("p", { class: "mp-hint", text: "Tableau entier. Zoome avec + et −" });
+    const zoomOut = el("button", {
+      type: "button",
+      class: "mp-zoom-btn",
+      "aria-label": "Dézoomer le tableau",
+      onclick: function () { setPosterZoom(posterZoomIndex - 1); }
+    }, "−");
+    const zoomIn = el("button", {
+      type: "button",
+      class: "mp-zoom-btn",
+      "aria-label": "Zoomer le tableau",
+      onclick: function () { setPosterZoom(posterZoomIndex + 1); }
+    }, "+");
+    const zoomValue = el("span", { class: "mp-zoom-val", "aria-live": "polite" });
+    const zoomBar = el("div", { class: "mp-zoom", role: "group", "aria-label": "Zoom du tableau" },
+      zoomOut, zoomValue, zoomIn);
     const strip = el("div", { class: "mp-strip" });
     DAYS.forEach(function (day, dayIndex) {
       const col = el("section", { class: "mp-day", "data-day": String(dayIndex + 1), "aria-label": day.label });
@@ -1636,14 +1707,34 @@
       });
       strip.append(col);
     });
-    wrap.append(strip);
+    const canvas = el("div", { class: "mp-canvas" }, strip);
+    const sizer = el("div", { class: "mp-sizer" }, canvas);
+    const view = el("div", { class: "mp-view" }, sizer);
+    wrap.append(
+      el("p", { class: "mp-title", text: "Menu de la semaine" }),
+      hint,
+      zoomBar,
+      view
+    );
+
+    clearPoster();
+    posterRefs = { view: view, sizer: sizer, canvas: canvas, hint: hint, zoomOut: zoomOut, zoomIn: zoomIn, zoomValue: zoomValue, scaledW: 0 };
+    if (window.ResizeObserver) {
+      posterObserver = new ResizeObserver(function () { layoutPoster(); });
+      posterObserver.observe(view);
+    }
     return wrap;
   }
 
   function renderWeek() {
     refs.weekList.innerHTML = "";
-    if (state.weekView === "table") refs.weekList.append(buildWeekTable());
-    else DAYS.forEach(function (day) {
+    if (state.weekView === "table") {
+      refs.weekList.append(buildWeekTable());
+      requestAnimationFrame(layoutPoster);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutPoster);
+    } else {
+      clearPoster();
+      DAYS.forEach(function (day) {
       const slots = el("div", { class: "day-slots" });
       MEALS.forEach(function (meal) {
         const slot = state.week[day.key][meal.key];
@@ -1703,7 +1794,8 @@
           slots
         )
       );
-    });
+      });
+    }
 
     const planned = countPlanned();
     refs.weekSummary.textContent = planned === 0 ? "Aucun repas choisi" : planned + " repas sur 14";
@@ -3909,6 +4001,7 @@
       save();
       renderWeek();
     });
+    window.addEventListener("resize", layoutPoster);
     refs.propose.addEventListener("click", openProposeWeek);
     refs.saveWeek.addEventListener("click", saveWeek);
     refs.savedWeeks.addEventListener("click", openSavedWeeks);

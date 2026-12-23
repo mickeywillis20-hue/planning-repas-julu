@@ -387,21 +387,60 @@ h1, h2, h3, p { margin: 0; }
   font-size: 0.78rem;
   color: var(--muted);
 }
+/* Le tableau est mis à l'échelle par app.js pour tenir dans la largeur de l'écran. */
+.mp-zoom {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.mp-zoom-btn {
+  width: 40px;
+  height: 40px;
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--primary-dark);
+  background: var(--surface);
+  border: 1px solid var(--soft-border);
+  border-radius: 999px;
+}
+.mp-zoom-btn:active:not(:disabled) { transform: scale(0.95); }
+.mp-zoom-btn:disabled { opacity: 0.4; cursor: default; }
+.mp-zoom-val {
+  min-width: 54px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-align: center;
+  color: var(--muted);
+}
+.mp-view {
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+.mp-sizer {
+  position: relative;
+  margin: 0 auto;
+}
+.mp-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: max-content;
+  transform-origin: 0 0;
+}
 .mp-strip {
   display: flex;
   gap: 8px;
-  overflow-x: auto;
   padding: 2px 2px 6px;
-  scroll-snap-type: x mandatory;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: thin;
 }
 .mp-day {
   --dc: #f0c04a;
   flex: 0 0 130px;
   display: flex;
   flex-direction: column;
-  scroll-snap-align: start;
   overflow: hidden;
   background: var(--surface);
   border: 2px solid var(--dc);
@@ -496,6 +535,7 @@ h1, h2, h3, p { margin: 0; }
 .mp-main:focus-visible,
 .mp-empty:focus-visible,
 .mp-change:focus-visible,
+.mp-zoom-btn:focus-visible,
 .view-btn:focus-visible {
   outline: 3px solid rgba(44, 122, 87, 0.35);
   outline-offset: 2px;
