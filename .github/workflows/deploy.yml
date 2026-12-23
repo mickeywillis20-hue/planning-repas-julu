@@ -40,6 +40,9 @@ jobs:
             echo "Fichiers de l'application introuvables."
             exit 1
           fi
+          for d in images fonts; do
+            if [ -d "$d" ]; then cp -r "$d" site/; fi
+          done
           ls -la site site/icons
 
       - name: Enregistrer les fichiers dans le depot
@@ -53,6 +56,9 @@ jobs:
             git rm -r -q -f --cached -- site
           fi
           git add index.html styles.css app.js sw.js manifest.webmanifest icons
+          for d in images fonts; do
+            if [ -d "$d" ]; then git add "$d"; fi
+          done
           if ! git diff --cached --quiet; then
             git commit -m "Publier l'application"
             git push
