@@ -3,7 +3,7 @@
    Stratégie : le cache d'abord (démarrage immédiat, même sans réseau),
    puis mise à jour de la copie en arrière-plan quand le réseau répond. */
 
-const CACHE_NAME = "julu-repas-v13";
+const CACHE_NAME = "julu-repas-v14";
 
 const ASSETS = [
   "./",
@@ -76,6 +76,26 @@ const ASSETS = [
   "./images/dishes/d57.webp",
   "./images/dishes/d58.webp",
   "./images/dishes/d59.webp",
+  "./images/dishes/d60.webp",
+  "./images/dishes/d61.webp",
+  "./images/dishes/d62.webp",
+  "./images/dishes/d63.webp",
+  "./images/dishes/d64.webp",
+  "./images/dishes/d65.webp",
+  "./images/dishes/d66.webp",
+  "./images/dishes/d67.webp",
+  "./images/dishes/d68.webp",
+  "./images/dishes/d69.webp",
+  "./images/dishes/d70.webp",
+  "./images/dishes/d71.webp",
+  "./images/dishes/d72.webp",
+  "./images/dishes/d73.webp",
+  "./images/dishes/d74.webp",
+  "./images/dishes/d75.webp",
+  "./images/dishes/d76.webp",
+  "./images/dishes/d77.webp",
+  "./images/dishes/d78.webp",
+  "./images/dishes/d79.webp",
   "./images/dishes/placeholder.webp",
   "./images/rayons/autres.webp",
   "./images/rayons/boulangerie.webp",
@@ -96,6 +116,12 @@ const ASSETS = [
   "./images/ingredients/i08.webp",
   "./images/ingredients/i09.webp",
   "./images/ingredients/i10.webp",
+  "./images/ingredients/i100.webp",
+  "./images/ingredients/i101.webp",
+  "./images/ingredients/i102.webp",
+  "./images/ingredients/i103.webp",
+  "./images/ingredients/i104.webp",
+  "./images/ingredients/i105.webp",
   "./images/ingredients/i11.webp",
   "./images/ingredients/i12.webp",
   "./images/ingredients/i13.webp",
@@ -181,7 +207,10 @@ const ASSETS = [
   "./images/ingredients/i93.webp",
   "./images/ingredients/i94.webp",
   "./images/ingredients/i95.webp",
-  "./images/ingredients/i96.webp"
+  "./images/ingredients/i96.webp",
+  "./images/ingredients/i97.webp",
+  "./images/ingredients/i98.webp",
+  "./images/ingredients/i99.webp"
 ];
 
 self.addEventListener("install", function (event) {

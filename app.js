@@ -52,7 +52,7 @@
 
   // Illustrations (même style) pour les plats fournis et pour les rayons.
   const DISH_IMAGE_IDS = {};
-  for (let n = 1; n <= 59; n++) DISH_IMAGE_IDS["d" + String(n).padStart(2, "0")] = true;
+  for (let n = 1; n <= 79; n++) DISH_IMAGE_IDS["d" + String(n).padStart(2, "0")] = true;
   const PLACEHOLDER_IMAGE = "images/dishes/placeholder.webp";
   // Image de chaque ingrédient fourni (même ordre que /tmp/julu-img/ingredients.txt).
   const INGREDIENT_IMAGE_IDS = {
@@ -151,7 +151,16 @@
     "tortillas": "i93",
     "viande hachee de bœuf": "i94",
     "vinaigre balsamique": "i95",
-    "yaourt nature": "i96"
+    "yaourt nature": "i96",
+    "bananes": "i97",
+    "oranges": "i98",
+    "menthe fraiche": "i99",
+    "levure chimique": "i100",
+    "chocolat patissier": "i101",
+    "confiture de fraises": "i102",
+    "sucre vanille": "i103",
+    "lentilles corail": "i104",
+    "huile de tournesol": "i105"
   };
   const INGREDIENT_FALLBACK_IMAGE = "images/ingredients/i00.webp";
 
@@ -174,7 +183,9 @@
     { key: "pas-cher", label: "Pas cher" },
     { key: "vegetarien", label: "Végétarien" },
     { key: "avance", label: "À préparer à l'avance" },
-    { key: "surgele", label: "Surgelés" }
+    { key: "surgele", label: "Surgelés" },
+    { key: "dessert", label: "Dessert" },
+    { key: "gouter", label: "Goûter" }
   ];
 
   const TAG_LABELS = {};
@@ -222,6 +233,9 @@
     "Brocoli": "Fruits et légumes",
     "Concombre": "Fruits et légumes",
     "Coriandre fraîche": "Fruits et légumes",
+    "Bananes": "Fruits et légumes",
+    "Oranges": "Fruits et légumes",
+    "Menthe fraîche": "Fruits et légumes",
     // Viande et poisson
     "Viande hachée de bœuf": "Viande et poisson",
     "Poulet fermier": "Viande et poisson",
@@ -289,6 +303,12 @@
     "Paprika": "Épicerie",
     "Chapelure": "Épicerie",
     "Lait de coco": "Épicerie",
+    "Levure chimique": "Épicerie",
+    "Chocolat pâtissier": "Épicerie",
+    "Confiture de fraises": "Épicerie",
+    "Sucre vanillé": "Épicerie",
+    "Lentilles corail": "Épicerie",
+    "Huile de tournesol": "Épicerie",
     // Surgelés
     "Poisson pané": "Surgelés",
     "Petits pois surgelés": "Surgelés",
@@ -327,6 +347,9 @@
     "Brocoli": 1.50,
     "Concombre": 1.00,
     "Coriandre fraîche": 1.20,
+    "Bananes": 0.30,
+    "Oranges": 0.60,
+    "Menthe fraîche": 1.20,
     "Viande hachée de bœuf": 0.013,
     "Poulet fermier": 7.50,
     "Lardons": 0.011,
@@ -391,6 +414,12 @@
     "Paprika": 0.015,
     "Chapelure": 0.004,
     "Lait de coco": 0.004,
+    "Levure chimique": 0.25,
+    "Chocolat pâtissier": 0.009,
+    "Confiture de fraises": 0.004,
+    "Sucre vanillé": 0.20,
+    "Lentilles corail": 0.003,
+    "Huile de tournesol": 0.003,
     "Poisson pané": 0.65,
     "Petits pois surgelés": 0.0028,
     "Haricots verts surgelés": 0.003,
@@ -1083,6 +1112,225 @@
         "Faire revenir l'ail dans l'huile d'olive, ajouter les épinards et cuire 3 minutes jusqu'à ce qu'ils soient fondants.",
         "Ajouter la crème fraîche, le parmesan et le jus de citron, puis mélanger.",
         "Incorporer les pâtes et le saumon fumé coupé en lanières, poivrer et servir aussitôt."
+      ] },
+    { id: "d60", name: "Bowl de riz, poulet teriyaki et avocat", tags: ["rapide"], minutes: 30,
+      ingredients: [
+        ing("Filets de poulet", 500, "g"), ing("Riz", 300, "g"), ing("Avocat", 2, "piece"), ing("Concombre", 1, "piece"),
+        ing("Carottes", 200, "g"), ing("Sauce soja", 60, "ml"), ing("Miel", 20, "g"), ing("Ail", 1, "gousse"), ing("Huile d'olive", 20, "ml")
+      ],
+      steps: [
+        "Cuire le riz selon le paquet et le répartir dans les bols.",
+        "Couper les filets de poulet en lanières et les faire dorer 8 minutes dans l'huile d'olive avec l'ail émincé.",
+        "Mélanger la sauce soja et le miel, verser sur le poulet et laisser réduire 2 minutes.",
+        "Couper l'avocat, le concombre et les carottes, puis les disposer dans les bols avec le poulet."
+      ] },
+    { id: "d61", name: "Bowl méditerranéen de semoule, pois chiches rôtis et feta", tags: ["vegetarien", "rapide"], minutes: 25,
+      ingredients: [
+        ing("Semoule à couscous", 300, "g"), ing("Pois chiches", 2, "boite"), ing("Feta", 150, "g"), ing("Tomates", 4, "piece"),
+        ing("Concombre", 1, "piece"), ing("Oignons", 1, "piece"), ing("Citron", 1, "piece"), ing("Huile d'olive", 40, "ml"),
+        ing("Persil frais", 1, "bouquet"), ing("Paprika", 10, "g")
+      ],
+      steps: [
+        "Préchauffer le four à 200 °C, égoutter les pois chiches et les rôtir 15 minutes avec le paprika et la moitié de l'huile d'olive.",
+        "Préparer la semoule selon le paquet et la laisser gonfler.",
+        "Couper les tomates, le concombre, l'oignon et la feta en dés.",
+        "Mélanger le jus de citron et le reste d'huile d'olive, puis répartir la semoule, les légumes, les pois chiches et la feta dans les bols."
+      ] },
+    { id: "d62", name: "Bowl de nouilles sautées au bœuf et légumes croquants", tags: ["rapide"], minutes: 25,
+      ingredients: [
+        ing("Nouilles chinoises", 400, "g"), ing("Bœuf à griller", 500, "g"), ing("Poivrons", 2, "piece"), ing("Carottes", 200, "g"),
+        ing("Concombre", 1, "piece"), ing("Ail", 1, "gousse"), ing("Gingembre", 1, "piece"), ing("Sauce soja", 60, "ml"), ing("Huile d'olive", 25, "ml")
+      ],
+      steps: [
+        "Faire cuire les nouilles chinoises selon le paquet, puis les égoutter.",
+        "Couper le bœuf en fines lamelles et les faire sauter 3 minutes à feu vif dans l'huile d'olive, puis les réserver.",
+        "Faire revenir les poivrons, les carottes, l'ail et le gingembre 5 minutes, puis ajouter la sauce soja.",
+        "Répartir les nouilles dans les bols, ajouter le bœuf et les légumes, puis le concombre coupé en fins bâtonnets."
+      ] },
+    { id: "d63", name: "Bowl de riz au thon, maïs et avocat", tags: ["rapide", "pas-cher"], minutes: 15,
+      ingredients: [
+        ing("Riz", 300, "g"), ing("Thon en conserve", 3, "boite"), ing("Maïs en conserve", 1, "boite"), ing("Avocat", 2, "piece"),
+        ing("Concombre", 1, "piece"), ing("Tomates", 3, "piece"), ing("Citron", 1, "piece"), ing("Huile d'olive", 30, "ml"), ing("Sauce soja", 20, "ml")
+      ],
+      steps: [
+        "Cuire le riz selon le paquet, l'égoutter et le laisser tiédir.",
+        "Égoutter le thon et le maïs, puis couper l'avocat, le concombre et les tomates en morceaux.",
+        "Mélanger le jus de citron, l'huile d'olive et la sauce soja pour faire la sauce.",
+        "Répartir le riz dans les bols, ajouter le thon, le maïs et les légumes, puis napper de sauce."
+      ] },
+    { id: "d64", name: "Tartines gratinées au thon et à la mozzarella", tags: ["rapide"], minutes: 20,
+      ingredients: [
+        ing("Baguettes", 2, "piece"), ing("Thon en conserve", 3, "boite"), ing("Mozzarella", 2, "piece"), ing("Tomates", 4, "piece"),
+        ing("Crème fraîche", 100, "ml"), ing("Huile d'olive", 20, "ml"), ing("Herbes de Provence", 5, "g"), ing("Salade verte", 1, "piece")
+      ],
+      steps: [
+        "Préchauffer le four à 200 °C et couper les baguettes en deux dans la longueur.",
+        "Mélanger le thon égoutté avec la crème fraîche, les herbes de Provence et un filet d'huile d'olive.",
+        "Étaler la préparation sur les tartines, ajouter les tomates en rondelles et la mozzarella en dés.",
+        "Enfourner 12 minutes jusqu'à ce que le fromage soit gratiné, puis servir avec la salade."
+      ] },
+    { id: "d65", name: "Tartines au four au jambon et au fromage", tags: ["rapide", "pas-cher"], minutes: 20,
+      ingredients: [
+        ing("Baguettes", 2, "piece"), ing("Jambon", 8, "tranche"), ing("Fromage râpé", 150, "g"), ing("Crème fraîche", 150, "ml"),
+        ing("Moutarde", 20, "g"), ing("Tomates", 2, "piece"), ing("Salade verte", 1, "piece")
+      ],
+      steps: [
+        "Préchauffer le four à 200 °C et couper les baguettes en deux dans la longueur.",
+        "Mélanger la crème fraîche avec la moutarde et en napper les tartines.",
+        "Ajouter le jambon coupé en morceaux, les tomates en rondelles et le fromage râpé.",
+        "Cuire 12 minutes au four et servir chaud avec la salade."
+      ] },
+    { id: "d66", name: "Tartines gratinées aux champignons et au chèvre", tags: ["vegetarien", "rapide"], minutes: 25,
+      ingredients: [
+        ing("Baguettes", 2, "piece"), ing("Champignons de Paris", 400, "g"), ing("Bûche de chèvre", 1, "piece"), ing("Crème fraîche", 100, "ml"),
+        ing("Ail", 1, "gousse"), ing("Persil frais", 1, "bouquet"), ing("Huile d'olive", 20, "ml"), ing("Salade verte", 1, "piece")
+      ],
+      steps: [
+        "Préchauffer le four à 200 °C et émincer les champignons.",
+        "Les faire revenir 8 minutes dans l'huile d'olive avec l'ail, saler et poivrer.",
+        "Couper les baguettes en deux dans la longueur, puis les garnir de champignons, de crème fraîche et de rondelles de chèvre.",
+        "Cuire 10 minutes au four et parsemer de persil ciselé avant de servir avec la salade."
+      ] },
+    { id: "d67", name: "Tartines au four au poulet et aux poivrons", tags: ["rapide"], minutes: 25,
+      ingredients: [
+        ing("Baguettes", 2, "piece"), ing("Filets de poulet", 500, "g"), ing("Poivrons", 3, "piece"), ing("Crème fraîche", 150, "ml"),
+        ing("Fromage râpé", 120, "g"), ing("Oignons", 1, "piece"), ing("Paprika", 8, "g"), ing("Huile d'olive", 25, "ml"), ing("Salade verte", 1, "piece")
+      ],
+      steps: [
+        "Préchauffer le four à 200 °C et couper les poivrons et les oignons en lanières.",
+        "Couper le poulet en lanières et le faire dorer 8 minutes dans l'huile d'olive avec le paprika, les poivrons et l'oignon.",
+        "Ajouter la crème fraîche et mélanger 2 minutes.",
+        "Garnir les baguettes coupées en deux de cette préparation, couvrir de fromage râpé et gratiner 10 minutes."
+      ] },
+    { id: "d68", name: "Soupe à l'oignon gratinée", tags: ["pas-cher"], minutes: 50,
+      ingredients: [
+        ing("Oignons", 6, "piece"), ing("Beurre", 50, "g"), ing("Farine", 30, "g"), ing("Bouillon cube", 2, "piece"),
+        ing("Baguettes", 1, "piece"), ing("Fromage râpé", 150, "g"), ing("Herbes de Provence", 5, "g")
+      ],
+      steps: [
+        "Émincer les oignons et les faire fondre doucement 20 minutes dans le beurre jusqu'à ce qu'ils soient dorés.",
+        "Ajouter la farine, mélanger 1 minute, puis verser 1,5 litre d'eau avec les bouillons cubes et les herbes.",
+        "Laisser mijoter 15 minutes à petits bouillons.",
+        "Répartir la soupe dans des bols, ajouter des tranches de baguette et le fromage râpé, puis gratiner 8 minutes au four à 200 °C."
+      ] },
+    { id: "d69", name: "Soupe de carottes, lentilles corail et lait de coco", tags: ["vegetarien", "pas-cher"], minutes: 35,
+      ingredients: [
+        ing("Carottes", 600, "g"), ing("Lentilles corail", 200, "g"), ing("Lait de coco", 400, "ml"), ing("Oignons", 2, "piece"),
+        ing("Ail", 1, "gousse"), ing("Bouillon cube", 2, "piece"), ing("Curry", 10, "g"), ing("Huile d'olive", 20, "ml"), ing("Coriandre fraîche", 1, "bouquet")
+      ],
+      steps: [
+        "Éplucher et couper les carottes en rondelles, puis émincer les oignons et l'ail.",
+        "Faire revenir les oignons dans l'huile d'olive avec le curry, puis ajouter les carottes et les lentilles.",
+        "Couvrir d'eau avec les bouillons cubes et cuire 20 minutes à petits bouillons.",
+        "Ajouter le lait de coco, mixer la soupe et servir avec la coriandre ciselée."
+      ] },
+    { id: "d70", name: "Soupe de poireaux et pommes de terre", tags: ["vegetarien", "pas-cher"], minutes: 35,
+      ingredients: [
+        ing("Poireaux", 4, "piece"), ing("Pommes de terre", 600, "g"), ing("Oignons", 1, "piece"), ing("Bouillon cube", 2, "piece"),
+        ing("Crème fraîche", 150, "ml"), ing("Beurre", 20, "g"), ing("Persil frais", 1, "bouquet")
+      ],
+      steps: [
+        "Laver et émincer les poireaux, éplucher les pommes de terre et les couper en dés, émincer l'oignon.",
+        "Faire fondre les légumes 5 minutes dans le beurre.",
+        "Ajouter 1,2 litre d'eau et les bouillons cubes, puis cuire 20 minutes.",
+        "Ajouter la crème fraîche, mixer la soupe et parsemer de persil ciselé."
+      ] },
+    { id: "d71", name: "Soupe de tomates et poivrons rôtis", tags: ["vegetarien", "pas-cher"], minutes: 45,
+      ingredients: [
+        ing("Tomates", 8, "piece"), ing("Poivrons", 3, "piece"), ing("Oignons", 2, "piece"), ing("Ail", 2, "gousse"),
+        ing("Bouillon cube", 1, "piece"), ing("Huile d'olive", 30, "ml"), ing("Basilic frais", 1, "bouquet"), ing("Crème fraîche", 100, "ml")
+      ],
+      steps: [
+        "Préchauffer le four à 200 °C, couper les tomates et les poivrons en deux et les poser sur une plaque.",
+        "Ajouter les oignons et l'ail, arroser d'huile d'olive et rôtir 25 minutes.",
+        "Transférer les légumes dans une casserole, ajouter le bouillon cube et 50 cl d'eau, puis cuire 5 minutes.",
+        "Ajouter la crème fraîche, mixer et servir avec le basilic ciselé."
+      ] },
+    { id: "d72", name: "Gâteau au yaourt", tags: ["rapide", "pas-cher", "gouter"], minutes: 45,
+      ingredients: [
+        ing("Yaourt nature", 2, "piece"), ing("Œufs", 3, "piece"), ing("Sucre", 200, "g"), ing("Farine", 300, "g"),
+        ing("Huile de tournesol", 100, "ml"), ing("Levure chimique", 1, "sachet")
+      ],
+      steps: [
+        "Préchauffer le four à 180 °C et beurrer un moule à gâteau.",
+        "Mélanger les yaourts, les œufs, le sucre, la farine, l'huile et la levure dans un grand saladier.",
+        "Verser la pâte dans le moule et cuire 35 minutes au four.",
+        "Vérifier la cuisson avec la pointe d'un couteau, puis laisser refroidir avant de démouler."
+      ] },
+    { id: "d73", name: "Gâteau au chocolat", tags: ["gouter"], minutes: 50,
+      ingredients: [
+        ing("Chocolat pâtissier", 200, "g"), ing("Beurre", 150, "g"), ing("Œufs", 4, "piece"), ing("Sucre", 150, "g"),
+        ing("Farine", 100, "g"), ing("Levure chimique", 1, "sachet")
+      ],
+      steps: [
+        "Préchauffer le four à 180 °C et beurrer un moule.",
+        "Faire fondre le chocolat avec le beurre à feu doux, puis mélanger.",
+        "Battre les œufs avec le sucre, ajouter la farine et la levure, puis le chocolat fondu.",
+        "Verser dans le moule et cuire 30 minutes au four à 180 °C."
+      ] },
+    { id: "d74", name: "Gâteau roulé à la confiture", tags: ["gouter"], minutes: 35,
+      ingredients: [
+        ing("Œufs", 4, "piece"), ing("Sucre", 120, "g"), ing("Farine", 100, "g"), ing("Levure chimique", 1, "sachet"),
+        ing("Confiture de fraises", 250, "g"), ing("Sucre vanillé", 2, "sachet"), ing("Beurre", 20, "g")
+      ],
+      steps: [
+        "Préchauffer le four à 180 °C et poser une feuille de papier cuisson beurrée sur une plaque.",
+        "Battre les œufs avec le sucre, ajouter la farine et la levure, puis étaler la pâte sur la plaque.",
+        "Cuire 12 minutes, puis rouler le gâteau encore chaud avec le papier cuisson et le laisser refroidir.",
+        "Dérouler le gâteau, étaler la confiture et le sucre vanillé, puis le rouler à nouveau."
+      ] },
+    { id: "d75", name: "Marbré au chocolat", tags: ["gouter"], minutes: 60,
+      ingredients: [
+        ing("Chocolat pâtissier", 150, "g"), ing("Beurre", 180, "g"), ing("Œufs", 4, "piece"), ing("Sucre", 180, "g"),
+        ing("Farine", 250, "g"), ing("Levure chimique", 1, "sachet"), ing("Lait", 80, "ml"), ing("Sucre vanillé", 1, "sachet")
+      ],
+      steps: [
+        "Préchauffer le four à 170 °C et beurrer un moule à cake.",
+        "Battre le beurre mou avec le sucre et le sucre vanillé, puis ajouter les œufs un par un, la farine et la levure.",
+        "Séparer la pâte en deux. Ajouter le lait et le chocolat fondu dans la moitié.",
+        "Verser les deux pâtes dans le moule en alternant les couches, puis cuire 45 minutes au four."
+      ] },
+    { id: "d76", name: "Mousse au chocolat", tags: ["dessert", "rapide", "pas-cher"], minutes: 20,
+      ingredients: [
+        ing("Chocolat pâtissier", 200, "g"), ing("Œufs", 6, "piece"), ing("Sucre", 50, "g")
+      ],
+      steps: [
+        "Faire fondre le chocolat au bain-marie, puis le laisser tiédir.",
+        "Séparer les blancs des jaunes. Ajouter les jaunes au chocolat et mélanger.",
+        "Monter les blancs en neige avec le sucre, puis les incorporer délicatement au chocolat.",
+        "Verser dans des ramequins et mettre au frais 2 heures avant de servir."
+      ] },
+    { id: "d77", name: "Riz au lait à la vanille", tags: ["dessert", "pas-cher"], minutes: 40,
+      ingredients: [
+        ing("Riz", 200, "g"), ing("Lait", 1500, "ml"), ing("Sucre", 120, "g"), ing("Sucre vanillé", 2, "sachet")
+      ],
+      steps: [
+        "Verser le lait dans une grande casserole avec le riz, le sucre et le sucre vanillé.",
+        "Porter à petits bouillons doucement en remuant régulièrement.",
+        "Faire cuire 30 minutes à feu doux jusqu'à ce que le riz soit tendre et le lait épaissi.",
+        "Verser dans des ramequins et laisser refroidir avant de mettre au frais."
+      ] },
+    { id: "d78", name: "Salade de fruits frais", tags: ["dessert", "rapide", "pas-cher"], minutes: 15,
+      ingredients: [
+        ing("Pommes", 3, "piece"), ing("Bananes", 3, "piece"), ing("Oranges", 3, "piece"), ing("Citron", 1, "piece"),
+        ing("Sucre", 40, "g"), ing("Menthe fraîche", 1, "bouquet")
+      ],
+      steps: [
+        "Éplucher les pommes, les bananes et les oranges, puis les couper en morceaux.",
+        "Mettre les fruits dans un grand saladier et ajouter le jus de citron.",
+        "Saupoudrer de sucre, mélanger et mettre au frais 30 minutes.",
+        "Servir frais avec quelques feuilles de menthe."
+      ] },
+    { id: "d79", name: "Flan pâtissier", tags: ["dessert", "avance"], minutes: 60,
+      ingredients: [
+        ing("Pâte brisée", 1, "rouleau"), ing("Lait", 1000, "ml"), ing("Œufs", 5, "piece"), ing("Sucre", 180, "g"),
+        ing("Farine", 100, "g"), ing("Sucre vanillé", 2, "sachet")
+      ],
+      steps: [
+        "Préchauffer le four à 180 °C et garnir un moule avec la pâte brisée.",
+        "Battre les œufs avec le sucre, la farine et le sucre vanillé, puis ajouter le lait petit à petit.",
+        "Verser la préparation sur la pâte et cuire 45 minutes au four jusqu'à ce que le flan soit doré.",
+        "Laisser refroidir complètement et mettre au frais avant de servir."
       ] }
   ];
 
@@ -1109,7 +1357,7 @@
     return week;
   }
 
-  const STATE_VERSION = 5;
+  const STATE_VERSION = 6;
 
   function cloneDish(d) {
     return {
@@ -3611,7 +3859,7 @@
     if (hadMeals && !window.confirm("Proposer une nouvelle semaine ? Les repas déjà choisis seront remplacés (l'ancienne semaine est enregistrée).")) return;
     if (hadMeals) storeWeekSnapshot();
 
-    let pool = state.dishes.slice();
+    let pool = state.dishes.filter(function (d) { return d.tags.indexOf("dessert") === -1 && d.tags.indexOf("gouter") === -1; });
     if (avoidRecent) {
       const limit = new Date();
       limit.setDate(limit.getDate() - 14);
