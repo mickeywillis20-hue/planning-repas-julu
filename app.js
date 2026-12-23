@@ -1503,6 +1503,29 @@
       ] }
   ];
 
+  // Menus de fêtes : les recettes de chaque fête, avec leur place dans le menu.
+  const FESTES = [
+    { key: "noel", label: "Noël", desc: "Le menu du réveillon.", menu: [
+      { role: "Plat", dishId: "d84" },
+      { role: "Dessert", dishId: "d85" }
+    ] },
+    { key: "paques", label: "Pâques", desc: "Le déjeuner de Pâques.", menu: [
+      { role: "Plat", dishId: "d86" },
+      { role: "Dessert", dishId: "d87" }
+    ] },
+    { key: "anniversaire", label: "Anniversaire", desc: "Le menu des anniversaires.", menu: [
+      { role: "Plat", dishId: "d88" },
+      { role: "Dessert", dishId: "d89" }
+    ] },
+    { key: "galette-des-rois", label: "Galette des rois", desc: "La galette à partager.", menu: [
+      { role: "Dessert", dishId: "d90" }
+    ] },
+    { key: "halloween", label: "Halloween", desc: "Le menu monstrueux.", menu: [
+      { role: "Plat", dishId: "d91" },
+      { role: "Dessert", dishId: "d92" }
+    ] }
+  ];
+
   /* ------------------------------------------------------------------ *
    *  État et sauvegarde
    * ------------------------------------------------------------------ */
@@ -1759,7 +1782,7 @@
     if (typeof data.posterZoom === "number" && isFinite(data.posterZoom)) {
       clean.posterZoom = Math.round(Math.max(POSTER_ZOOM_STEPS[0], Math.min(POSTER_ZOOM_MAX, data.posterZoom)) * 100) / 100;
     }
-    if (["semaine", "courses", "plats", "plus"].indexOf(data.tab) !== -1) clean.tab = data.tab;
+    if (["semaine", "courses", "plats", "fetes", "plus"].indexOf(data.tab) !== -1) clean.tab = data.tab;
     return clean;
   }
 
@@ -4760,6 +4783,7 @@
     refs.dishesSearch = document.getElementById("dishes-search");
     refs.dishesChips = document.getElementById("dishes-chips");
     refs.dishesCount = document.getElementById("dishes-count");
+    refs.fetesList = document.getElementById("fetes-list");
     refs.btnBackupLink = document.getElementById("btn-backup-link");
     refs.btnPrices = document.getElementById("btn-prices");
     refs.btnRayonOrder = document.getElementById("btn-rayon-order");
@@ -4890,12 +4914,63 @@
     } catch (err) { /* pas de préférence de thème */ }
   }
 
+  // Onglet Fêtes : un menu par fête, avec toutes ses recettes rangées par rôle puis par ordre alphabétique.
+  function renderFestes() {
+    if (!refs.fetesList) return;
+    refs.fetesList.innerHTML = "";
+    FESTES.forEach(function (fete) {
+      const tagged = state.dishes.filter(function (d) { return d.tags.indexOf(fete.key) !== -1; });
+      if (tagged.length === 0) return;
+      const ordered = [];
+      fete.menu.forEach(function (entry) {
+        const dish = getDish(entry.dishId);
+        if (dish) ordered.push({ dish: dish, role: entry.role });
+      });
+      tagged.slice().sort(function (a, b) { return a.name.localeCompare(b.name, "fr"); }).forEach(function (dish) {
+        if (ordered.some(function (o) { return o.dish.id === dish.id; })) return;
+        const known = fete.menu.find(function (m) { return m.dishId === dish.id; });
+        ordered.push({ dish: dish, role: known ? known.role : "Recette" });
+      });
+      const hero = ordered[0].dish;
+      refs.fetesList.append(
+        el("article", { class: "fete-card", dataset: { fete: fete.key } },
+          el("div", { class: "fete-head" },
+            el("img", { class: "fete-hero", src: dishImage(hero), alt: "", width: "64", height: "64", loading: "lazy" }),
+            el("div", null,
+              el("h3", { text: fete.label }),
+              el("p", { class: "muted small", text: fete.desc })
+            )
+          ),
+          el("div", { class: "fete-menu" }, ordered.map(function (item) {
+            return el("button", {
+              type: "button", class: "fete-dish",
+              "aria-label": "Voir la recette : " + item.dish.name,
+              onclick: function () { openRecipe(item.dish.id); }
+            },
+              el("img", { class: "fete-dish-img", src: dishImage(item.dish), alt: "", width: "52", height: "52", loading: "lazy" }),
+              el("span", { class: "fete-dish-text" },
+                el("span", { class: "fete-role", text: item.role }),
+                el("span", { class: "fete-dish-name", text: item.dish.name })
+              ),
+              el("span", { class: "fete-go", text: "Recette" })
+            );
+          })),
+          el("p", { class: "muted small fete-count", text: ordered.length + (ordered.length > 1 ? " recettes" : " recette") + " pour cette fête." })
+        )
+      );
+    });
+    if (refs.fetesList.children.length === 0) {
+      refs.fetesList.append(el("div", { class: "empty" }, el("p", { text: "Aucune recette de fête pour l'instant." })));
+    }
+  }
+
   function renderAll() {
     applyAppearance();
     renderPersons();
     renderWeek();
     renderCourses();
     renderDishes();
+    renderFestes();
     updateInstallUi();
     updateRemindersUi();
     applyTab();

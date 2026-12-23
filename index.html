@@ -48,6 +48,7 @@
       <button type="button" class="tab" id="tab-semaine" role="tab" aria-controls="panel-semaine" aria-selected="true" data-tab="semaine">Semaine</button>
       <button type="button" class="tab" id="tab-courses" role="tab" aria-controls="panel-courses" aria-selected="false" tabindex="-1" data-tab="courses">Courses <span class="tab-count" id="tab-courses-count" hidden></span></button>
       <button type="button" class="tab" id="tab-plats" role="tab" aria-controls="panel-plats" aria-selected="false" tabindex="-1" data-tab="plats">Plats</button>
+      <button type="button" class="tab" id="tab-fetes" role="tab" aria-controls="panel-fetes" aria-selected="false" tabindex="-1" data-tab="fetes">Fêtes</button>
       <button type="button" class="tab" id="tab-plus" role="tab" aria-controls="panel-plus" aria-selected="false" tabindex="-1" data-tab="plus">Plus</button>
     </nav>
 
@@ -123,6 +124,14 @@
           <p id="dishes-count" class="muted small"></p>
         </div>
         <div id="dishes-list" class="dishes"></div>
+      </section>
+
+      <section id="panel-fetes" class="panel" role="tabpanel" aria-labelledby="tab-fetes" hidden>
+        <div class="panel-head">
+          <h2>Menus de fêtes</h2>
+          <p class="muted">Les recettes de chaque fête, rangées par menu. Touche un plat pour voir sa recette.</p>
+        </div>
+        <div id="fetes-list"></div>
       </section>
 
       <section id="panel-plus" class="panel" role="tabpanel" aria-labelledby="tab-plus" hidden>
