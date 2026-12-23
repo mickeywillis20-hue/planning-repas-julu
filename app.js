@@ -52,7 +52,7 @@
 
   // Illustrations (même style) pour les plats fournis et pour les rayons.
   const DISH_IMAGE_IDS = {};
-  for (let n = 1; n <= 195; n++) DISH_IMAGE_IDS["d" + String(n).padStart(2, "0")] = true;
+  for (let n = 1; n <= 210; n++) DISH_IMAGE_IDS["d" + String(n).padStart(2, "0")] = true;
   const PLACEHOLDER_IMAGE = "images/dishes/placeholder.webp";
   // Image de chaque ingrédient fourni (même ordre que /tmp/julu-img/ingredients.txt).
   const INGREDIENT_IMAGE_IDS = {
@@ -190,7 +190,8 @@
     "pain d'epices": "i132",
     "roquefort": "i133",
     "cornichons": "i134",
-    "echalote": "i135"
+    "echalote": "i135",
+    "comte": "i136"
   };
   const INGREDIENT_FALLBACK_IMAGE = "images/ingredients/i00.webp";
 
@@ -222,6 +223,7 @@
     { key: "cookeo", label: "Cookeo" },
     { key: "zelda", label: "Zelda" },
     { key: "sauce", label: "Sauce" },
+    { key: "fromage", label: "Fromage" },
     { key: "rapide", label: "Rapide" },
     { key: "pas-cher", label: "Pas cher" },
     { key: "vegetarien", label: "Végétarien" },
@@ -323,6 +325,7 @@
     "Cheddar râpé": "Crèmerie",
     "Feta": "Crèmerie",
     "Roquefort": "Crèmerie",
+    "Comté": "Crèmerie",
     "Yaourt nature": "Crèmerie",
     "Pâtes fraîches": "Crèmerie",
     "Saumon fumé": "Crèmerie",
@@ -465,6 +468,7 @@
     "Cheddar râpé": 0.014,
     "Feta": 0.018,
     "Roquefort": 0.025,
+    "Comté": 0.022,
     "Yaourt nature": 0.003,
     "Pâtes fraîches": 0.004,
     "Saumon fumé": 0.035,
@@ -2699,6 +2703,162 @@
         "Ajouter la bière, la cassonade, le bouillon, le vinaigre et 100 ml d'eau.",
         "Tartiner les tranches de pain d'épices de moutarde et les poser sur la viande, côté moutarde vers le bas.",
         "Cuisson sous pression 40 minutes, puis mélanger et servir avec des frites ou des pommes de terre vapeur."
+      ] },
+    { id: "d196", name: "Vinaigrette à l'échalote", tags: ["sauce", "rapide", "vegetarien", "pas-cher"], minutes: 5,
+      ingredients: [
+        ing("Huile d'olive", 100, "ml"), ing("Vinaigre balsamique", 40, "ml"), ing("Échalote", 2, "piece"), ing("Moutarde", 10, "g"), ing("Persil frais", 1, "bouquet")
+      ],
+      steps: [
+        "Émincer finement les échalotes.",
+        "Mélanger la moutarde et le vinaigre balsamique dans un bol, puis fouetter.",
+        "Ajouter les échalotes et le persil haché.",
+        "Saler, poivrer et verser sur une salade juste avant de servir."
+      ] },
+    { id: "d197", name: "Vinaigrette au citron", tags: ["sauce", "rapide", "vegetarien", "pas-cher"], minutes: 5,
+      ingredients: [
+        ing("Huile d'olive", 100, "ml"), ing("Citron", 1, "piece"), ing("Moutarde", 10, "g"), ing("Miel", 10, "g"), ing("Herbes de Provence", 5, "g")
+      ],
+      steps: [
+        "Presser le citron et mélanger le jus avec la moutarde et le miel.",
+        "Verser l'huile d'olive en filet en fouettant.",
+        "Ajouter les herbes de Provence, saler et poivrer.",
+        "Servir sur une salade ou des légumes grillés."
+      ] },
+    { id: "d198", name: "Vinaigrette au yaourt", tags: ["sauce", "rapide", "vegetarien", "pas-cher"], minutes: 5,
+      ingredients: [
+        ing("Yaourt nature", 150, "g"), ing("Citron", 1, "piece"), ing("Huile d'olive", 30, "ml"), ing("Moutarde", 10, "g"), ing("Ail", 1, "gousse"), ing("Persil frais", 1, "bouquet")
+      ],
+      steps: [
+        "Mélanger le yaourt, la moutarde et le jus de citron.",
+        "Ajouter l'huile d'olive, l'ail haché et le persil ciselé.",
+        "Saler, poivrer et bien mélanger.",
+        "Verser sur une salade ou des crudités."
+      ] },
+    { id: "d199", name: "Vinaigrette à l'ail et aux herbes", tags: ["sauce", "rapide", "vegetarien", "pas-cher"], minutes: 5,
+      ingredients: [
+        ing("Huile d'olive", 120, "ml"), ing("Vinaigre balsamique", 40, "ml"), ing("Ail", 2, "gousse"), ing("Herbes de Provence", 10, "g"), ing("Moutarde", 10, "g")
+      ],
+      steps: [
+        "Mélanger la moutarde, le vinaigre balsamique et les herbes de Provence.",
+        "Ajouter l'ail haché et verser l'huile d'olive en filet en fouettant.",
+        "Saler, poivrer et servir sur une salade."
+      ] },
+    { id: "d200", name: "Vinaigrette au pesto", tags: ["sauce", "rapide", "vegetarien"], minutes: 5,
+      ingredients: [
+        ing("Huile d'olive", 80, "ml"), ing("Vinaigre balsamique", 30, "ml"), ing("Pesto", 40, "g"), ing("Citron", 1, "piece"), ing("Ail", 1, "gousse")
+      ],
+      steps: [
+        "Mélanger le pesto, le vinaigre balsamique et le jus de citron.",
+        "Ajouter l'ail haché et verser l'huile d'olive en filet en fouettant.",
+        "Saler, poivrer et servir sur des pâtes, une salade ou des tomates."
+      ] },
+    { id: "d201", name: "Croque-monsieur", tags: ["fromage", "rapide", "pas-cher"], minutes: 20,
+      ingredients: [
+        ing("Pain de mie", 1, "paquet"), ing("Jambon", 6, "tranche"), ing("Emmental en tranches", 6, "tranche"),
+        ing("Beurre", 30, "g"), ing("Lait", 100, "ml"), ing("Farine", 20, "g"), ing("Moutarde", 15, "g")
+      ],
+      steps: [
+        "Préchauffer le four à 200 °C.",
+        "Faire fondre le beurre, ajouter la farine puis le lait pour obtenir une béchamel épaisse.",
+        "Tartiner les tranches de pain de moutarde et de béchamel, puis garnir de jambon et d'emmental.",
+        "Fermer les sandwichs, ajouter un peu d'emmental dessus et cuire 10 minutes au four à 200 °C."
+      ] },
+    { id: "d202", name: "Fondue savoyarde", tags: ["fromage", "vegetarien"], minutes: 25,
+      ingredients: [
+        ing("Comté", 400, "g"), ing("Beaufort", 400, "g"), ing("Vin blanc", 300, "ml"), ing("Ail", 2, "gousse"), ing("Baguettes", 2, "piece")
+      ],
+      steps: [
+        "Frotter l'intérieur d'une casserole avec une gousse d'ail, puis la laisser chauffer.",
+        "Râper le Comté et le Beaufort.",
+        "Verser le vin blanc et laisser frémir, puis ajouter les fromages petit à petit en remuant.",
+        "Couper les baguettes en cubes et servir la fondue bien chaude."
+      ] },
+    { id: "d203", name: "Tartiflette", tags: ["fromage", "avance"], minutes: 60,
+      ingredients: [
+        ing("Pommes de terre", 1000, "g"), ing("Reblochon", 1, "piece"), ing("Lardons", 200, "g"),
+        ing("Oignons", 2, "piece"), ing("Crème fraîche", 150, "ml"), ing("Vin blanc", 50, "ml")
+      ],
+      steps: [
+        "Préchauffer le four à 200 °C et couper les pommes de terre en rondelles.",
+        "Les faire cuire 20 minutes à l'eau salée ou à la vapeur.",
+        "Faire revenir les lardons et les oignons, puis ajouter le vin blanc et la crème fraîche.",
+        "Dans un plat, alterner pommes de terre et mélange lardons-oignons, poser le reblochon coupé en deux dessus.",
+        "Cuire 20 minutes au four à 200 °C."
+      ] },
+    { id: "d204", name: "Gratin de pâtes au fromage", tags: ["fromage", "rapide", "pas-cher", "vegetarien"], minutes: 35,
+      ingredients: [
+        ing("Pâtes", 500, "g"), ing("Fromage râpé", 200, "g"), ing("Crème fraîche", 200, "ml"),
+        ing("Lait", 300, "ml"), ing("Beurre", 30, "g"), ing("Farine", 30, "g"), ing("Moutarde", 10, "g")
+      ],
+      steps: [
+        "Préchauffer le four à 200 °C et cuire les pâtes selon le paquet.",
+        "Faire fondre le beurre, ajouter la farine, le lait et la crème pour faire une béchamel.",
+        "Ajouter la moutarde et la moitié du fromage râpé.",
+        "Mélanger avec les pâtes, verser dans un plat, couvrir du reste de fromage et cuire 15 minutes au four."
+      ] },
+    { id: "d205", name: "Quiche lorraine", tags: ["fromage"], minutes: 50,
+      ingredients: [
+        ing("Pâte brisée", 1, "rouleau"), ing("Lardons", 200, "g"), ing("Œufs", 4, "piece"),
+        ing("Crème fraîche", 200, "ml"), ing("Lait", 100, "ml"), ing("Fromage râpé", 100, "g")
+      ],
+      steps: [
+        "Préchauffer le four à 200 °C et foncer un moule avec la pâte brisée.",
+        "Faire revenir les lardons à la poêle sans matière grasse.",
+        "Battre les œufs avec la crème fraîche, le lait et le fromage râpé.",
+        "Répartir les lardons sur la pâte, verser le mélange et cuire 30 minutes au four à 200 °C."
+      ] },
+    { id: "d206", name: "Gougères au comté", tags: ["fromage", "gouter"], minutes: 40,
+      ingredients: [
+        ing("Farine", 150, "g"), ing("Beurre", 80, "g"), ing("Œufs", 4, "piece"), ing("Comté", 150, "g"), ing("Lait", 150, "ml")
+      ],
+      steps: [
+        "Préchauffer le four à 200 °C et râper le Comté.",
+        "Faire chauffer le lait et le beurre dans une casserole, ajouter la farine et remuer 2 minutes.",
+        "Hors du feu, incorporer les œufs un à un, puis le Comté râpé.",
+        "Former de petits tas sur une plaque et cuire 20 minutes au four à 200 °C."
+      ] },
+    { id: "d207", name: "Soufflé au fromage", tags: ["fromage", "vegetarien"], minutes: 45,
+      ingredients: [
+        ing("Œufs", 5, "piece"), ing("Fromage râpé", 150, "g"), ing("Beurre", 40, "g"), ing("Farine", 40, "g"), ing("Lait", 400, "ml"), ing("Moutarde", 10, "g")
+      ],
+      steps: [
+        "Préchauffer le four à 190 °C et beurrer un moule à soufflé.",
+        "Faire une béchamel avec le beurre, la farine et le lait, puis ajouter la moutarde et le fromage râpé.",
+        "Séparer les blancs des jaunes, incorporer les jaunes à la béchamel.",
+        "Monter les blancs en neige ferme, les incorporer délicatement et cuire 30 minutes au four sans ouvrir la porte."
+      ] },
+    { id: "d208", name: "Gratin de courgettes au chèvre", tags: ["fromage", "vegetarien"], minutes: 45,
+      ingredients: [
+        ing("Courgettes", 1000, "g"), ing("Bûche de chèvre", 200, "g"), ing("Crème fraîche", 150, "ml"),
+        ing("Œufs", 3, "piece"), ing("Ail", 2, "gousse"), ing("Huile d'olive", 20, "ml")
+      ],
+      steps: [
+        "Préchauffer le four à 200 °C et couper les courgettes en rondelles.",
+        "Les faire revenir 10 minutes à la poêle avec l'ail et l'huile d'olive.",
+        "Battre les œufs avec la crème fraîche, saler et poivrer.",
+        "Dans un plat, étaler les courgettes, verser le mélange et poser des rondelles de chèvre, puis cuire 25 minutes au four."
+      ] },
+    { id: "d209", name: "Salade César", tags: ["fromage", "rapide"], minutes: 25,
+      ingredients: [
+        ing("Salade verte", 1, "piece"), ing("Filets de poulet", 400, "g"), ing("Parmesan râpé", 80, "g"), ing("Pain de mie", 1, "paquet"),
+        ing("Œufs", 2, "piece"), ing("Moutarde", 15, "g"), ing("Huile d'olive", 80, "ml"), ing("Citron", 1, "piece"), ing("Ail", 1, "gousse")
+      ],
+      steps: [
+        "Couper le pain de mie en cubes et les faire griller au four 8 minutes à 180 °C.",
+        "Faire cuire les filets de poulet à la poêle 10 minutes, puis les couper en lamelles.",
+        "Préparer la sauce : mélanger le jaune d'œuf, la moutarde, l'ail, le jus de citron et l'huile d'olive en fouettant.",
+        "Mélanger la salade, le poulet, les croûtons et la sauce, puis parsemer de parmesan."
+      ] },
+    { id: "d210", name: "Gratin de chou-fleur", tags: ["fromage", "vegetarien", "pas-cher"], minutes: 45,
+      ingredients: [
+        ing("Chou-fleur", 1, "piece"), ing("Crème fraîche", 200, "ml"), ing("Fromage râpé", 150, "g"),
+        ing("Lait", 200, "ml"), ing("Beurre", 30, "g"), ing("Farine", 30, "g")
+      ],
+      steps: [
+        "Préchauffer le four à 200 °C et séparer le chou-fleur en bouquets.",
+        "Le faire cuire 10 minutes à l'eau salée ou à la vapeur, puis l'égoutter.",
+        "Faire une béchamel avec le beurre, la farine, le lait et la crème fraîche.",
+        "Mettre le chou-fleur dans un plat, napper de béchamel, couvrir de fromage râpé et cuire 20 minutes au four."
       ] }
   ];
 
@@ -2752,7 +2912,7 @@
     return week;
   }
 
-  const STATE_VERSION = 15;
+  const STATE_VERSION = 16;
 
   function cloneDish(d) {
     return {
