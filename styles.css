@@ -64,6 +64,12 @@
   border-radius: 999px;
 }
 .fete-count { margin: 0; }
+.fete-plan { width: 100%; }
+.fete-plan-form .chips { margin: 6px 0 12px; }
+.fete-plan-list { list-style: none; margin: 8px 0 4px; padding: 0; display: grid; gap: 6px; }
+.fete-plan-list li { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
+.fete-plan-note { margin: 4px 0 12px; }
+.fete-plan-ok { width: 100%; }
 
 /* Police manuscrite, comme sur un menu illustré (tableau et titres de rayons). */
 @font-face {

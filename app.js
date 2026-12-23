@@ -52,7 +52,7 @@
 
   // Illustrations (même style) pour les plats fournis et pour les rayons.
   const DISH_IMAGE_IDS = {};
-  for (let n = 1; n <= 163; n++) DISH_IMAGE_IDS["d" + String(n).padStart(2, "0")] = true;
+  for (let n = 1; n <= 173; n++) DISH_IMAGE_IDS["d" + String(n).padStart(2, "0")] = true;
   const PLACEHOLDER_IMAGE = "images/dishes/placeholder.webp";
   // Image de chaque ingrédient fourni (même ordre que /tmp/julu-img/ingredients.txt).
   const INGREDIENT_IMAGE_IDS = {
@@ -172,7 +172,14 @@
     "amandes effilees": "i114",
     "asperges": "i115",
     "levure boulangere": "i116",
-    "roti de porc": "i117"
+    "roti de porc": "i117",
+    "sucre glace": "i118",
+    "pepites de chocolat": "i119",
+    "poires": "i120",
+    "perles de sucre": "i121",
+    "saucisses de strasbourg": "i122",
+    "navets": "i123",
+    "epaule de veau": "i124"
   };
   const INGREDIENT_FALLBACK_IMAGE = "images/ingredients/i00.webp";
 
@@ -202,6 +209,7 @@
     { key: "galette-des-rois", label: "Galette des rois" },
     { key: "halloween", label: "Halloween" },
     { key: "cookeo", label: "Cookeo" },
+    { key: "zelda", label: "Zelda" },
     { key: "rapide", label: "Rapide" },
     { key: "pas-cher", label: "Pas cher" },
     { key: "vegetarien", label: "Végétarien" },
@@ -2320,6 +2328,116 @@
         "Mode Dorer : faire dorer le poulet et les oignons dans l'huile d'olive.",
         "Mélanger la moutarde, la crème, le bouillon et 100 ml d'eau, puis verser dans la cuve.",
         "Cuisson sous pression 10 minutes et parsemer de persil avant de servir."
+      ] },
+    { id: "d164", name: "Boulettes à la viande", tags: ["zelda", "rapide", "pas-cher"], minutes: 25,
+      ingredients: [
+        ing("Viande hachée de bœuf", 500, "g"), ing("Oignons", 1, "piece"), ing("Ail", 1, "gousse"),
+        ing("Œufs", 1, "piece"), ing("Chapelure", 40, "g"), ing("Persil frais", 1, "bouquet"), ing("Huile d'olive", 20, "ml")
+      ],
+      steps: [
+        "Mélanger la viande hachée avec l'oignon et l'ail hachés, l'œuf, la chapelure et le persil.",
+        "Former des boulettes avec les mains humides.",
+        "Les faire dorer à la poêle dans l'huile d'olive 10 minutes en les retournant.",
+        "Servir chaud avec du riz et un peu de sauce tomate."
+      ] },
+    { id: "d165", name: "Crêpe au miel", tags: ["zelda", "dessert", "gouter", "rapide"], minutes: 20,
+      ingredients: [
+        ing("Farine", 200, "g"), ing("Œufs", 3, "piece"), ing("Lait", 400, "ml"),
+        ing("Beurre", 30, "g"), ing("Miel", 60, "g"), ing("Sucre", 30, "g")
+      ],
+      steps: [
+        "Mélanger la farine, les œufs, le lait, le sucre et le beurre fondu pour obtenir une pâte lisse.",
+        "Laisser reposer la pâte 10 minutes.",
+        "Cuire les crêpes à la poêle chaude beurrée, 1 minute par face.",
+        "Napper chaque crêpe de miel tiède et plier en triangle."
+      ] },
+    { id: "d166", name: "Tarte aux pommes", tags: ["zelda", "dessert", "gouter"], minutes: 50,
+      ingredients: [
+        ing("Pâte brisée", 1, "rouleau"), ing("Pommes", 6, "piece"), ing("Sucre", 80, "g"),
+        ing("Beurre", 40, "g"), ing("Sucre vanillé", 1, "sachet")
+      ],
+      steps: [
+        "Préchauffer le four à 200 °C et foncer un moule avec la pâte brisée.",
+        "Éplucher les pommes, les couper en fines tranches et les ranger sur la pâte.",
+        "Saupoudrer de sucre et de sucre vanillé, puis parsemer de noisettes de beurre.",
+        "Cuire 30 minutes au four à 200 °C et servir tiède."
+      ] },
+    { id: "d167", name: "Curry de volaille", tags: ["zelda"], minutes: 35,
+      ingredients: [
+        ing("Filets de poulet", 600, "g"), ing("Riz", 300, "g"), ing("Curry", 15, "g"), ing("Oignons", 2, "piece"),
+        ing("Carottes", 2, "piece"), ing("Bouillon cube", 1, "piece"), ing("Huile d'olive", 20, "ml"), ing("Crème fraîche", 150, "ml")
+      ],
+      steps: [
+        "Couper le poulet en morceaux et les carottes en rondelles.",
+        "Faire revenir les oignons, le curry et le poulet dans l'huile d'olive 5 minutes.",
+        "Ajouter les carottes, le bouillon et 200 ml d'eau, puis mijoter 15 minutes.",
+        "Ajouter la crème fraîche et servir avec le riz cuit à part."
+      ] },
+    { id: "d168", name: "Soupe de champignons à la crème", tags: ["zelda", "soupe", "vegetarien"], minutes: 30,
+      ingredients: [
+        ing("Champignons de Paris", 500, "g"), ing("Oignons", 1, "piece"), ing("Bouillon cube", 1, "piece"),
+        ing("Crème fraîche", 200, "ml"), ing("Lait", 300, "ml"), ing("Beurre", 30, "g"), ing("Farine", 20, "g")
+      ],
+      steps: [
+        "Émincer les champignons et l'oignon.",
+        "Les faire revenir dans le beurre 5 minutes, puis ajouter la farine et mélanger.",
+        "Ajouter le lait, le bouillon et 300 ml d'eau, puis laisser cuire 15 minutes.",
+        "Ajouter la crème fraîche et mixer la soupe finement."
+      ] },
+    { id: "d169", name: "Bonbon au miel", tags: ["zelda", "dessert", "gouter", "rapide", "vegetarien"], minutes: 15,
+      ingredients: [
+        ing("Miel", 200, "g"), ing("Sucre", 80, "g"), ing("Beurre", 20, "g")
+      ],
+      steps: [
+        "Faire fondre le beurre dans une casserole à feu doux.",
+        "Ajouter le miel et le sucre, puis laisser cuire 5 minutes sans remuer.",
+        "Verser la préparation sur du papier cuisson et laisser durcir 20 minutes.",
+        "Casser en morceaux et conserver dans une boîte fermée."
+      ] },
+    { id: "d170", name: "Ragoût de viande", tags: ["zelda", "avance"], minutes: 60,
+      ingredients: [
+        ing("Bœuf à braiser", 700, "g"), ing("Carottes", 3, "piece"), ing("Pommes de terre", 5, "piece"),
+        ing("Oignons", 2, "piece"), ing("Tomates concassées", 1, "boite400"), ing("Bouillon cube", 1, "piece"),
+        ing("Herbes de Provence", 10, "g"), ing("Huile d'olive", 25, "ml")
+      ],
+      steps: [
+        "Couper la viande et les légumes en gros morceaux.",
+        "Faire dorer la viande et les oignons dans l'huile d'olive 5 minutes.",
+        "Ajouter les carottes, les pommes de terre, les tomates, le bouillon, les herbes et 300 ml d'eau.",
+        "Couvrir et laisser mijoter 45 minutes à feu doux, puis servir bien chaud."
+      ] },
+    { id: "d171", name: "Gâteau au miel", tags: ["zelda", "dessert", "gouter"], minutes: 55,
+      ingredients: [
+        ing("Farine", 250, "g"), ing("Miel", 150, "g"), ing("Œufs", 3, "piece"),
+        ing("Beurre", 120, "g"), ing("Sucre", 80, "g"), ing("Levure chimique", 1, "sachet"), ing("Lait", 100, "ml")
+      ],
+      steps: [
+        "Préchauffer le four à 180 °C et beurrer un moule à gâteau.",
+        "Fouetter les œufs avec le sucre et le miel, puis ajouter le beurre fondu et le lait.",
+        "Ajouter la farine et la levure, puis mélanger sans trop travailler la pâte.",
+        "Cuire 35 minutes au four à 180 °C et laisser refroidir avant de démouler."
+      ] },
+    { id: "d172", name: "Riz au curry", tags: ["zelda", "vegetarien", "pas-cher", "rapide"], minutes: 25,
+      ingredients: [
+        ing("Riz", 300, "g"), ing("Oignons", 1, "piece"), ing("Carottes", 2, "piece"),
+        ing("Petits pois surgelés", 200, "g"), ing("Curry", 10, "g"), ing("Bouillon cube", 2, "piece"), ing("Huile d'olive", 20, "ml")
+      ],
+      steps: [
+        "Faire revenir l'oignon émincé et le curry dans l'huile d'olive 2 minutes.",
+        "Ajouter le riz, les carottes en petits dés, les petits pois, les bouillons et 600 ml d'eau.",
+        "Couvrir et laisser cuire 15 minutes à feu doux.",
+        "Mélanger à la fourchette et servir chaud."
+      ] },
+    { id: "d173", name: "Poisson grillé aux herbes", tags: ["zelda", "rapide"], minutes: 20,
+      ingredients: [
+        ing("Filets de colin", 600, "g"), ing("Citron", 1, "piece"), ing("Ail", 2, "gousse"),
+        ing("Herbes de Provence", 10, "g"), ing("Huile d'olive", 30, "ml"), ing("Beurre", 30, "g"), ing("Persil frais", 1, "bouquet")
+      ],
+      steps: [
+        "Mélanger l'huile d'olive, l'ail haché, les herbes, le persil et le jus d'un demi-citron.",
+        "Badigeonner les filets de colin avec cette marinade.",
+        "Faire griller les filets 8 minutes à la poêle, en les retournant à mi-cuisson.",
+        "Ajouter une noisette de beurre et servir avec le reste de citron."
       ] }
   ];
 
@@ -2373,7 +2491,7 @@
     return week;
   }
 
-  const STATE_VERSION = 10;
+  const STATE_VERSION = 11;
 
   function cloneDish(d) {
     return {
@@ -2418,6 +2536,16 @@
     let result = null;
     if (slot.type === "dish" && typeof slot.dishId === "string") result = { type: "dish", dishId: slot.dishId };
     else if (slot.type === "free" && typeof slot.name === "string" && slot.name.trim()) result = { type: "free", name: slot.name.trim().slice(0, 80) };
+    else if (slot.type === "menu" && Array.isArray(slot.items)) {
+      const items = slot.items.filter(function (it) { return it && typeof it.dishId === "string"; }).slice(0, 5).map(function (it) {
+        return { role: String(it.role || "Recette").slice(0, 24), dishId: it.dishId };
+      });
+      if (items.length) {
+        result = { type: "menu", items: items };
+        const known = FESTES.find(function (f) { return f.key === slot.fete; });
+        if (known) result.fete = known.key;
+      }
+    }
     if (!result) return null;
     if (slot.leftovers === true) result.leftovers = true;
     if (Number.isInteger(slot.persons) && slot.persons >= 1 && slot.persons <= MAX_PERSONS) result.persons = slot.persons;
@@ -2710,8 +2838,34 @@
   function slotInfo(slot) {
     if (!slot) return { name: "", free: false, exists: false };
     if (slot.type === "free") return { name: slot.name, free: true, exists: true };
+    if (slot.type === "menu") {
+      const valid = slot.items.map(function (it) { return getDish(it.dishId); }).filter(Boolean);
+      if (!valid.length) return { name: "Menu supprimé", free: false, exists: false };
+      return { name: valid.map(function (d) { return d.name; }).join(" · "), free: false, exists: false };
+    }
     const dish = getDish(slot.dishId);
     return { name: dish ? dish.name : "Plat supprimé", free: false, exists: !!dish };
+  }
+
+  // Image d'un repas « menu » : le plat principal, sinon le premier plat du menu.
+  function menuImage(slot) {
+    if (!slot || slot.type !== "menu" || !slot.items || !slot.items.length) return PLACEHOLDER_IMAGE;
+    const main = slot.items.find(function (it) { return it.role === "Plat"; }) || slot.items[0];
+    const dish = main && getDish(main.dishId);
+    return dish ? dishImage(dish) : PLACEHOLDER_IMAGE;
+  }
+
+  function slotImage(slot) {
+    if (!slot) return PLACEHOLDER_IMAGE;
+    if (slot.type === "dish") return dishImage(getDish(slot.dishId));
+    if (slot.type === "menu") return menuImage(slot);
+    return PLACEHOLDER_IMAGE;
+  }
+
+  function menuTitle(slot) {
+    if (!slot || slot.type !== "menu") return "Menu";
+    const fete = slot.fete && FESTES.find(function (f) { return f.key === slot.fete; });
+    return fete ? "Menu " + fete.label : "Menu de fête";
   }
 
   function countPlanned() {
@@ -2736,18 +2890,21 @@
         if (!slot) return;
         mealsPlanned++;
         if (slot.leftovers === true) return; // restes de la veille : rien à acheter
-        if (slot.type !== "dish") return; // plat libre : pas d'ingrédients
-        const dish = getDish(slot.dishId);
-        if (!dish) return;
+        if (slot.type !== "dish" && slot.type !== "menu") return; // plat libre : pas d'ingrédients
+        const dishes = slot.type === "menu"
+          ? slot.items.map(function (it) { return getDish(it.dishId); }).filter(Boolean)
+          : [getDish(slot.dishId)].filter(Boolean);
         const factor = (slot.persons || state.persons) / 5;
-        dish.ingredients.forEach(function (i) {
-          const key = i.rayon + "|" + i.name + "|" + i.unit;
-          let item = map.get(key);
-          if (!item) {
-            item = { key: key, name: i.name, rayon: i.rayon, unit: i.unit, qty: 0, isExtra: false };
-            map.set(key, item);
-          }
-          item.qty += i.qty * factor;
+        dishes.forEach(function (dish) {
+          dish.ingredients.forEach(function (i) {
+            const key = i.rayon + "|" + i.name + "|" + i.unit;
+            let item = map.get(key);
+            if (!item) {
+              item = { key: key, name: i.name, rayon: i.rayon, unit: i.unit, qty: 0, isExtra: false };
+              map.set(key, item);
+            }
+            item.qty += i.qty * factor;
+          });
         });
       });
     });
@@ -3031,9 +3188,10 @@
       MEALS.forEach(function (meal) {
         const slot = state.week[day.key][meal.key];
         const info = slotInfo(slot);
-        const image = slot && slot.type === "dish" ? dishImage(getDish(slot.dishId)) : PLACEHOLDER_IMAGE;
+        const image = slotImage(slot);
         const tags = [];
         if (slot && slot.leftovers) tags.push("Restes");
+        if (slot && slot.type === "menu") tags.push("Menu");
         if (slot && slot.type === "dish" && slot.persons) tags.push(slot.persons + " pers.");
         mealsEl.append(el("div", { class: "menu-print-meal" },
           el("img", { class: "menu-print-img", src: image, alt: "", width: "64", height: "64" }),
@@ -3250,11 +3408,12 @@
         const slot = state.week[day.key][meal.key];
         const info = slotInfo(slot);
         const canView = !!(slot && slot.type === "dish" && info.exists);
-        const image = slot && slot.type === "dish" ? dishImage(getDish(slot.dishId)) : PLACEHOLDER_IMAGE;
+        const image = slotImage(slot);
         let label = day.label + " " + meal.label.toLowerCase() + " : " + (slot ? info.name : "aucun plat");
         if (slot && slot.leftovers) label += ", restes de la veille";
+        if (slot && slot.type === "menu") label += ", menu de fête";
         if (slot && slot.type === "dish" && slot.persons) label += ", " + slot.persons + " portions";
-        label += canView ? ". Toucher pour voir la recette." : ". Toucher pour choisir.";
+        label += canView ? ". Toucher pour voir la recette." : (slot && slot.type === "menu" ? ". Toucher pour voir le menu." : ". Toucher pour choisir.");
 
         const block = el("div", { class: "mp-meal" });
         block.append(el("span", { class: "mp-meal-label", text: meal.label }));
@@ -3271,6 +3430,7 @@
         } else {
           const badges = el("span", { class: "slot-badges" });
           if (slot.leftovers) badges.append(el("span", { class: "mini-badge", text: "Restes" }));
+          if (slot.type === "menu") badges.append(el("span", { class: "mini-badge", text: "Menu" }));
           if (slot.type === "dish" && slot.persons) badges.append(el("span", { class: "mini-badge", text: slot.persons + " pers." }));
           const mainChildren = [
             el("img", { class: "mp-img", src: image, alt: "", width: "150", height: "150", loading: "lazy" }),
@@ -3284,6 +3444,7 @@
               "aria-label": label,
               onclick: function () {
                 if (canView) openRecipe(slot.dishId);
+                else if (slot && slot.type === "menu") openMenuSlot(slot);
                 else openPicker(day, meal);
               }
             }, mainChildren),
@@ -3336,8 +3497,9 @@
         const canView = !!(slot && slot.type === "dish" && info.exists);
         let label = day.label + " " + meal.label.toLowerCase() + " : " + (slot ? info.name : "aucun plat");
         if (slot && slot.leftovers) label += ", restes de la veille";
+        if (slot && slot.type === "menu") label += ", menu de fête";
         if (slot && slot.type === "dish" && slot.persons) label += ", " + slot.persons + " portions";
-        label += canView ? ". Toucher pour voir la recette." : ". Toucher pour choisir.";
+        label += canView ? ". Toucher pour voir la recette." : (slot && slot.type === "menu" ? ". Toucher pour voir le menu." : ". Toucher pour choisir.");
 
         if (!slot) {
           slots.append(el("button", {
@@ -3354,14 +3516,15 @@
           return;
         }
 
-        const image = slot.type === "dish" ? dishImage(getDish(slot.dishId)) : PLACEHOLDER_IMAGE;
+        const image = slotImage(slot);
         const children = [
           el("span", { class: "meal", text: meal.label }),
           el("img", { class: "slot-img", src: image, alt: "", width: "150", height: "150", loading: "lazy" }),
-          el("span", { class: "dish", text: info.name })
+          el("span", { class: "dish", text: slot.type === "menu" ? menuTitle(slot) : info.name })
         ];
         const badges = el("span", { class: "slot-badges" });
         if (slot.leftovers) badges.append(el("span", { class: "mini-badge", text: "Restes" }));
+        if (slot.type === "menu") badges.append(el("span", { class: "mini-badge", text: "Menu" }));
         if (slot.type === "dish" && slot.persons) badges.append(el("span", { class: "mini-badge", text: slot.persons + " pers." }));
         if (badges.children.length) children.push(badges);
 
@@ -3374,6 +3537,7 @@
             dataset: { day: day.key, meal: meal.key },
             onclick: function () {
               if (canView) openRecipe(slot.dishId);
+              else if (slot && slot.type === "menu") openMenuSlot(slot);
               else openPicker(day, meal);
             }
           }, children),
@@ -5738,6 +5902,104 @@
     } catch (err) { /* pas de préférence de thème */ }
   }
 
+  // Repas « menu » dans la semaine : la fiche liste les plats du menu, chacun ouvre sa recette.
+  function openMenuSlot(slot) {
+    if (!slot || slot.type !== "menu") return;
+    const rows = slot.items.map(function (it) {
+      const dish = getDish(it.dishId);
+      if (!dish) return null;
+      return el("button", {
+        type: "button", class: "fete-dish",
+        "aria-label": "Voir la recette : " + dish.name,
+        onclick: function () { openRecipe(dish.id); }
+      },
+        el("img", { class: "fete-dish-img", src: dishImage(dish), alt: "", width: "52", height: "52", loading: "lazy" }),
+        el("span", { class: "fete-dish-text" },
+          el("span", { class: "fete-role", text: it.role }),
+          el("span", { class: "fete-dish-name", text: dish.name })
+        ),
+        el("span", { class: "fete-go", text: "Recette" })
+      );
+    }).filter(Boolean);
+    openModal(menuTitle(slot), el("div", { class: "fete-menu" }, rows));
+  }
+
+  // Planifier un menu de fête : choisir le jour et le repas, puis poser le menu dans la semaine.
+  function openPlanFete(fete) {
+    if (!fete) return;
+    const dayKeys = DAYS.map(function (d) { return d.key; });
+    let dayKey = dayKeys[todayDayIndex()] || dayKeys[0];
+    let mealKey = "soir";
+    const dayRow = el("div", { class: "chips", role: "group", "aria-label": "Jour du menu" });
+    const mealRow = el("div", { class: "chips", role: "group", "aria-label": "Repas du menu" });
+    const summary = el("p", { class: "muted small fete-plan-note" });
+
+    function sync() {
+      Array.from(dayRow.children).forEach(function (b) {
+        const on = b.dataset.day === dayKey;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      Array.from(mealRow.children).forEach(function (b) {
+        const on = b.dataset.meal === mealKey;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      const day = DAYS.find(function (d) { return d.key === dayKey; });
+      const meal = MEALS.find(function (m) { return m.key === mealKey; });
+      const old = state.week[dayKey] && state.week[dayKey][mealKey];
+      summary.textContent = "Le menu " + fete.label + " est posé le " + day.label.toLowerCase() + " " + meal.label.toLowerCase() + (old ? ". Il remplace : " + slotInfo(old).name + "." : ".");
+    }
+
+    DAYS.forEach(function (d) {
+      const btn = el("button", { type: "button", class: "chip", dataset: { day: d.key } }, d.label.slice(0, 3));
+      btn.addEventListener("click", function () { dayKey = d.key; sync(); });
+      dayRow.append(btn);
+    });
+    MEALS.forEach(function (m) {
+      const btn = el("button", { type: "button", class: "chip", dataset: { meal: m.key } }, m.label);
+      btn.addEventListener("click", function () { mealKey = m.key; sync(); });
+      mealRow.append(btn);
+    });
+
+    const items = fete.menu.map(function (e) { return { role: e.role, dishId: e.dishId }; });
+    const preview = el("ul", { class: "fete-plan-list" }, fete.menu.map(function (e) {
+      const dish = getDish(e.dishId);
+      if (!dish) return null;
+      return el("li", null,
+        el("span", { class: "fete-role", text: e.role }),
+        el("span", { class: "fete-dish-name", text: dish.name })
+      );
+    }).filter(Boolean));
+
+    const okBtn = el("button", {
+      type: "button", class: "btn fete-plan-ok",
+      onclick: function () {
+        const day = DAYS.find(function (d) { return d.key === dayKey; });
+        const meal = MEALS.find(function (m) { return m.key === mealKey; });
+        state.week[dayKey][mealKey] = { type: "menu", fete: fete.key, items: items };
+        save();
+        closeModal();
+        renderWeek();
+        renderCourses();
+        setTab("semaine");
+        showToast("Menu " + fete.label + " planifié : " + day.label.toLowerCase() + " " + meal.label.toLowerCase() + ".");
+      }
+    }, "Planifier ce menu");
+
+    sync();
+    openModal("Planifier : menu " + fete.label, el("div", { class: "plan-form fete-plan-form" },
+      el("p", { class: "muted small", text: "Choisis le jour et le repas. Tous les plats du menu sont ajoutés ensemble à la liste de courses." }),
+      preview,
+      el("h3", { class: "opt-label", text: "Jour" }),
+      dayRow,
+      el("h3", { class: "opt-label", text: "Repas" }),
+      mealRow,
+      summary,
+      okBtn
+    ));
+  }
+
   // Onglet Fêtes : un menu par fête, avec toutes ses recettes rangées par rôle puis par ordre alphabétique.
   function renderFestes() {
     if (!refs.fetesList) return;
@@ -5779,6 +6041,11 @@
               el("span", { class: "fete-go", text: "Recette" })
             );
           })),
+          el("button", {
+            type: "button", class: "btn fete-plan",
+            "aria-label": "Planifier le menu de " + fete.label + " sur la semaine",
+            onclick: function () { openPlanFete(fete); }
+          }, "Planifier ce menu"),
           el("p", { class: "muted small fete-count", text: ordered.length + (ordered.length > 1 ? " recettes" : " recette") + " pour cette fête." })
         )
       );
