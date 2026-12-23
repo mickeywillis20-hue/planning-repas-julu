@@ -54,6 +54,106 @@
   const DISH_IMAGE_IDS = {};
   for (let n = 1; n <= 59; n++) DISH_IMAGE_IDS["d" + String(n).padStart(2, "0")] = true;
   const PLACEHOLDER_IMAGE = "images/dishes/placeholder.webp";
+  // Image de chaque ingrédient fourni (même ordre que /tmp/julu-img/ingredients.txt).
+  const INGREDIENT_IMAGE_IDS = {
+    "ail": "i01",
+    "aubergines": "i02",
+    "avocat": "i03",
+    "baguettes": "i04",
+    "basilic frais": "i05",
+    "beaufort": "i06",
+    "beurre": "i07",
+    "bœuf a braiser": "i08",
+    "bœuf a griller": "i09",
+    "bouillon cube": "i10",
+    "boulgour": "i11",
+    "brocoli": "i12",
+    "buche de chevre": "i13",
+    "carottes": "i14",
+    "champignons de paris": "i15",
+    "chapelure": "i16",
+    "cheddar rape": "i17",
+    "chou-fleur": "i18",
+    "citron": "i19",
+    "concombre": "i20",
+    "coriandre fraiche": "i21",
+    "coulis de tomate": "i22",
+    "courgettes": "i23",
+    "creme fraiche": "i24",
+    "crevettes decortiquees": "i25",
+    "crozets": "i26",
+    "cuisses de poulet": "i27",
+    "curry": "i28",
+    "emmental en tranches": "i29",
+    "epices mexicaines": "i30",
+    "epinards frais": "i31",
+    "epinards surgeles": "i32",
+    "escalopes de dinde": "i33",
+    "farine": "i34",
+    "feta": "i35",
+    "filets de colin": "i36",
+    "filets de poulet": "i37",
+    "fromage a raclette": "i38",
+    "fromage rape": "i39",
+    "gingembre": "i40",
+    "haricots rouges": "i41",
+    "haricots verts surgeles": "i42",
+    "herbes de provence": "i43",
+    "huile d'olive": "i44",
+    "jambon": "i45",
+    "lait": "i46",
+    "lait de coco": "i47",
+    "lardons": "i48",
+    "mais en conserve": "i49",
+    "merguez": "i50",
+    "miel": "i51",
+    "moutarde": "i52",
+    "mozzarella": "i53",
+    "nouilles chinoises": "i54",
+    "œufs": "i55",
+    "oignons": "i56",
+    "olives noires denoyautees": "i57",
+    "pain de mie": "i58",
+    "pains burger": "i59",
+    "paprika": "i60",
+    "parmesan rape": "i61",
+    "patates douces": "i62",
+    "pate a pizza": "i63",
+    "pate brisee": "i64",
+    "pate feuilletee": "i65",
+    "pates": "i66",
+    "pates a lasagnes": "i67",
+    "pates fraiches": "i68",
+    "paves de saumon": "i69",
+    "persil frais": "i70",
+    "pesto": "i71",
+    "petits pois surgeles": "i72",
+    "poireaux": "i73",
+    "pois chiches": "i74",
+    "poisson pane": "i75",
+    "poivrons": "i76",
+    "pommes": "i77",
+    "pommes de terre": "i78",
+    "potiron": "i79",
+    "poulet fermier": "i80",
+    "quinoa": "i81",
+    "reblochon": "i82",
+    "riz": "i83",
+    "salade verte": "i84",
+    "sauce soja": "i85",
+    "saumon fume": "i86",
+    "semoule a couscous": "i87",
+    "steak hache": "i88",
+    "sucre": "i89",
+    "thon en conserve": "i90",
+    "tomates": "i91",
+    "tomates concassees": "i92",
+    "tortillas": "i93",
+    "viande hachee de bœuf": "i94",
+    "vinaigre balsamique": "i95",
+    "yaourt nature": "i96"
+  };
+  const INGREDIENT_FALLBACK_IMAGE = "images/ingredients/i00.webp";
   const RAYON_SLUGS = {
     "Fruits et légumes": "fruits-legumes",
     "Viande et poisson": "viande-poisson",
@@ -1116,7 +1216,7 @@
           ? raw.steps.filter(function (s) { return typeof s === "string" && s.trim(); }).map(function (s) { return s.trim().slice(0, 300); }).slice(0, 20)
           : [];
 
-        clean.dishes.push({ id: id, name: name.slice(0, 80), tags: tags, minutes: minutes, favorite: raw.favorite === true, steps: steps, ingredients: ings });
+        clean.dishes.push({ id: id, name: name.slice(0, 80), tags: tags, minutes: minutes, favorite: raw.favorite === true, steps: steps, ingredients: ings, imageId: (typeof raw.imageId === "string" && DISH_IMAGE_IDS[raw.imageId]) ? raw.imageId : "" });
       });
     }
 
@@ -1310,10 +1410,18 @@
     return PRICES[name];
   }
 
-  // Image d'un plat : illustration fournie pour les plats de base, sinon visuel générique.
+  // Image d'un plat : illustration fournie pour les plats de base, image choisie, sinon visuel générique.
   function dishImage(dish) {
     const id = dish && dish.id;
-    return "images/dishes/" + (id && DISH_IMAGE_IDS[id] ? id : "placeholder") + ".webp";
+    const chosen = dish && DISH_IMAGE_IDS[dish.imageId] ? dish.imageId : null;
+    const pick = chosen || (id && DISH_IMAGE_IDS[id] ? id : null);
+    return "images/dishes/" + (pick || "placeholder") + ".webp";
+  }
+
+  // Image d'un ingrédient : illustration fournie si le nom est connu, sinon panier générique.
+  function ingredientImage(name) {
+    const id = INGREDIENT_IMAGE_IDS[normalizeText(name || "").replace(/\s+/g, " ")];
+    return "images/ingredients/" + (id || "i00") + ".webp";
   }
 
   function slotInfo(slot) {
@@ -1573,6 +1681,103 @@
    *  Rendu : la semaine
    * ------------------------------------------------------------------ */
 
+  // Index du jour actuel : 0 = lundi, 6 = dimanche.
+  function todayDayIndex() {
+    return (new Date().getDay() + 6) % 7;
+  }
+
+  // Met en avant le jour d'aujourd'hui : défile jusqu'à lui et le fait clignoter.
+  function goToToday() {
+    const idx = todayDayIndex();
+    if (state.weekView === "table") {
+      const p = posterRefs;
+      if (!p) return;
+      const poster = p.view.closest(".menu-poster");
+      if (poster) poster.scrollIntoView({ behavior: "smooth", block: "start" });
+      const col = p.canvas.querySelector('.mp-day[data-day="' + (idx + 1) + '"]');
+      if (col && p.scaledW > p.view.clientWidth && p.canvas.offsetWidth) {
+        const scale = p.scaledW / p.canvas.offsetWidth;
+        const center = (col.offsetLeft + col.offsetWidth / 2) * scale;
+        p.view.scrollTo({ left: Math.max(0, center - p.view.clientWidth / 2), behavior: "smooth" });
+      }
+      flashToday(col);
+    } else {
+      const dayEl = refs.weekList.querySelector(".day-today");
+      if (dayEl) {
+        dayEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        flashToday(dayEl);
+      }
+    }
+  }
+
+  function flashToday(node) {
+    if (!node) return;
+    node.classList.remove("today-flash");
+    void node.offsetWidth;
+    node.classList.add("today-flash");
+    setTimeout(function () { node.classList.remove("today-flash"); }, 1800);
+  }
+
+  // Version « poster vertical » du menu, pour l'impression (une ligne par jour).
+  function buildMenuPrintPoster() {
+    const monday = new Date();
+    monday.setDate(monday.getDate() - todayDayIndex());
+    const sunday = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + 6);
+    function shortDate(d) {
+      try { return new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long" }).format(d); }
+      catch (err) { return ""; }
+    }
+    const poster = el("div", { class: "menu-print" });
+    poster.append(
+      el("div", { class: "menu-print-head" },
+        el("p", { class: "menu-print-title", text: "Menu de la semaine" }),
+        el("p", { class: "menu-print-sub", text: "Du " + shortDate(monday) + " au " + shortDate(sunday) + " · " + personLabel(state.persons) })
+      )
+    );
+    DAYS.forEach(function (day, dayIndex) {
+      const mealsEl = el("div", { class: "menu-print-meals" });
+      MEALS.forEach(function (meal) {
+        const slot = state.week[day.key][meal.key];
+        const info = slotInfo(slot);
+        const image = slot && slot.type === "dish" ? dishImage(getDish(slot.dishId)) : PLACEHOLDER_IMAGE;
+        const tags = [];
+        if (slot && slot.leftovers) tags.push("Restes");
+        if (slot && slot.type === "dish" && slot.persons) tags.push(slot.persons + " pers.");
+        mealsEl.append(el("div", { class: "menu-print-meal" },
+          el("img", { class: "menu-print-img", src: image, alt: "", width: "64", height: "64" }),
+          el("div", { class: "menu-print-text" },
+            el("span", { class: "menu-print-meal-label", text: meal.label }),
+            el("span", { class: "menu-print-name", text: slot ? info.name : "Aucun plat" }),
+            tags.length ? el("span", { class: "menu-print-tags", text: tags.join(" · ") }) : null
+          )
+        ));
+      });
+      poster.append(el("div", { class: "menu-print-day", "data-day": String(dayIndex + 1) },
+        el("div", { class: "menu-print-dayname", text: day.label }),
+        mealsEl
+      ));
+    });
+    poster.append(el("p", { class: "menu-print-foot", text: "Planning repas de Julien et Mylène" }));
+    return poster;
+  }
+
+  function printMenuPoster() {
+    const old = document.getElementById("menu-print");
+    if (old) old.remove();
+    const poster = buildMenuPrintPoster();
+    poster.id = "menu-print";
+    document.body.append(poster);
+    document.body.classList.add("print-menu");
+    const cleanup = function () {
+      document.body.classList.remove("print-menu");
+      const node = document.getElementById("menu-print");
+      if (node) node.remove();
+      window.removeEventListener("afterprint", cleanup);
+    };
+    window.addEventListener("afterprint", cleanup);
+    window.print();
+  }
+
   // Planning en tableau : « Menu de la semaine » illustré, une colonne par jour.
   // Le tableau est mis à l'échelle pour tenir dans la largeur de l'écran ; des boutons + et − permettent de zoomer.
   const POSTER_ZOOM_STEPS = [1, 1.5, 2, 2.75];
@@ -1650,10 +1855,17 @@
     const zoomValue = el("span", { class: "mp-zoom-val", "aria-live": "polite" });
     const zoomBar = el("div", { class: "mp-zoom", role: "group", "aria-label": "Zoom du tableau" },
       zoomOut, zoomValue, zoomIn);
+    const printBtn = el("button", {
+      type: "button", class: "btn btn-small mp-print-btn",
+      onclick: function () { printMenuPoster(); }
+    }, "Imprimer le menu");
+    const tools = el("div", { class: "mp-tools" }, zoomBar, printBtn);
     const strip = el("div", { class: "mp-strip" });
     DAYS.forEach(function (day, dayIndex) {
-      const col = el("section", { class: "mp-day", "data-day": String(dayIndex + 1), "aria-label": day.label });
+      const isToday = dayIndex === todayDayIndex();
+      const col = el("section", { class: "mp-day" + (isToday ? " mp-today" : ""), "data-day": String(dayIndex + 1), "aria-label": day.label + (isToday ? " (aujourd'hui)" : "") });
       col.append(el("h3", { class: "mp-day-name", text: day.label.slice(0, 3) }));
+      if (isToday) col.append(el("span", { class: "mp-today-tag", text: "Aujourd'hui" }));
       MEALS.forEach(function (meal) {
         const slot = state.week[day.key][meal.key];
         const info = slotInfo(slot);
@@ -1713,7 +1925,7 @@
     wrap.append(
       el("p", { class: "mp-title", text: "Menu de la semaine" }),
       hint,
-      zoomBar,
+      tools,
       view
     );
 
@@ -1734,7 +1946,8 @@
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutPoster);
     } else {
       clearPoster();
-      DAYS.forEach(function (day) {
+      DAYS.forEach(function (day, dayIndex) {
+      const isToday = dayIndex === todayDayIndex();
       const slots = el("div", { class: "day-slots" });
       MEALS.forEach(function (meal) {
         const slot = state.week[day.key][meal.key];
@@ -1789,8 +2002,11 @@
         ));
       });
       refs.weekList.append(
-        el("section", { class: "day", "aria-label": day.label },
-          el("h3", { class: "day-name", text: day.label }),
+        el("section", { class: "day" + (isToday ? " day-today" : ""), "aria-label": day.label + (isToday ? " (aujourd'hui)" : "") },
+          el("h3", { class: "day-name" },
+            day.label,
+            isToday ? el("span", { class: "today-badge", text: "Aujourd'hui" }) : null
+          ),
           slots
         )
       );
@@ -1991,6 +2207,7 @@
           el("label", { class: "item-main" },
             input,
             el("span", { class: "box", "aria-hidden": "true" }),
+            el("img", { class: "item-thumb", src: ingredientImage(item.name), alt: "", width: "32", height: "32", loading: "lazy" }),
             el("span", { class: "item-name", text: item.name }),
             el("span", { class: "item-qty", text: item.isExtra ? "" : formatQty(item.qty, item.unit) })
           )
@@ -2298,6 +2515,7 @@
             "aria-pressed": isCurrent ? "true" : "false",
             onclick: function () { chooseSlot(day, meal, { type: "dish", dishId: dish.id }); }
           },
+            el("img", { class: "picker-thumb", src: dishImage(dish), alt: "", width: "44", height: "44", loading: "lazy" }),
             el("span", { class: "picker-text" },
               el("span", { class: "picker-name", text: dish.name }),
               tagLabels ? el("span", { class: "picker-tags", text: tagLabels }) : null
@@ -2526,6 +2744,7 @@
       }, "Mode cuisine");
 
       const content = el("div", { class: "recipe" },
+        el("img", { class: "recipe-img", src: dishImage(dish), alt: "", width: "320", height: "320" }),
         metaParts.length ? el("p", { class: "recipe-meta", text: metaParts.join(" · ") }) : null,
         el("h3", { text: "Ingrédients pour 5 personnes" }),
         dish.ingredients.length ? ingsList : el("p", { class: "muted", text: "Aucun ingrédient enregistré." }),
@@ -2604,6 +2823,40 @@
       value: existing ? existing.steps.join("\n") : ""
     });
 
+    // Image du plat : illustration par défaut, ou choix parmi les illustrations fournies.
+    let chosenImageId = existing && DISH_IMAGE_IDS[existing.imageId] ? existing.imageId : "";
+    const imagePreview = el("img", { class: "dish-pick-preview", src: dishImage(existing || { id: "", imageId: "" }), alt: "", width: "64", height: "64" });
+    const imageGrid = el("div", { class: "image-grid", role: "group", "aria-label": "Choisir une image pour le plat" });
+    const imageButtons = [];
+    function syncImagePreview() {
+      imagePreview.src = dishImage({ id: existing ? existing.id : "", imageId: chosenImageId });
+    }
+    function addImageChoice(id, label, src) {
+      const btn = el("button", {
+        type: "button",
+        class: "image-choice" + (chosenImageId === id ? " active" : ""),
+        "aria-label": label,
+        "aria-pressed": chosenImageId === id ? "true" : "false"
+      }, el("img", { src: src, alt: "", width: "48", height: "48", loading: "lazy" }));
+      btn.addEventListener("click", function () {
+        chosenImageId = id;
+        imageButtons.forEach(function (b) {
+          b.classList.remove("active");
+          b.setAttribute("aria-pressed", "false");
+        });
+        btn.classList.add("active");
+        btn.setAttribute("aria-pressed", "true");
+        syncImagePreview();
+      });
+      imageButtons.push(btn);
+      imageGrid.append(btn);
+    }
+    addImageChoice("", "Image par défaut", dishImage({ id: existing ? existing.id : "", imageId: "" }));
+    Object.keys(DISH_IMAGE_IDS).forEach(function (id) {
+      const d = getDish(id);
+      addImageChoice(id, "Image : " + (d ? d.name : id), "images/dishes/" + id + ".webp");
+    });
+
     const rows = el("div", { class: "ing-rows", id: "ing-rows" });
     const errorBox = el("p", { class: "form-error", role: "alert" });
     const datalist = el("datalist", { id: "ingredient-names" },
@@ -2670,6 +2923,14 @@
       el("div", { class: "field" },
         el("label", { for: "dish-name", text: "Nom du plat" }),
         nameInput
+      ),
+      el("div", { class: "field" },
+        el("span", { class: "field-label", text: "Image du plat (facultatif)" }),
+        el("div", { class: "image-pick" },
+          imagePreview,
+          el("p", { class: "muted small", text: "Image par défaut, ou touche une illustration ci-dessous pour la choisir." })
+        ),
+        imageGrid
       ),
       el("div", { class: "field" },
         el("span", { class: "field-label", text: "Étiquettes (facultatif)" }),
@@ -2770,9 +3031,10 @@
         existing.tags = tags;
         existing.minutes = minutes;
         existing.steps = steps;
+        existing.imageId = chosenImageId;
         saved = existing;
       } else {
-        saved = { id: makeId(), name: name.slice(0, 70), tags: tags, minutes: minutes, favorite: false, steps: steps, ingredients: ings };
+        saved = { id: makeId(), name: name.slice(0, 70), tags: tags, minutes: minutes, favorite: false, steps: steps, ingredients: ings, imageId: chosenImageId };
         state.dishes.push(saved);
       }
       save();
@@ -3928,6 +4190,7 @@
     refs.weekList = document.getElementById("week-list");
     refs.weekSummary = document.getElementById("week-summary");
     refs.btnWeekView = document.getElementById("btn-week-view");
+    refs.btnToday = document.getElementById("btn-today");
     refs.weekPlans = document.getElementById("week-plans");
     refs.weekRecap = document.getElementById("week-recap");
     refs.reminders = document.getElementById("reminders");
@@ -4001,6 +4264,7 @@
       save();
       renderWeek();
     });
+    if (refs.btnToday) refs.btnToday.addEventListener("click", goToToday);
     window.addEventListener("resize", layoutPoster);
     refs.propose.addEventListener("click", openProposeWeek);
     refs.saveWeek.addEventListener("click", saveWeek);
