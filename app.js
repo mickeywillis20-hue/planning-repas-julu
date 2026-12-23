@@ -52,7 +52,7 @@
 
   // Illustrations (même style) pour les plats fournis et pour les rayons.
   const DISH_IMAGE_IDS = {};
-  for (let n = 1; n <= 133; n++) DISH_IMAGE_IDS["d" + String(n).padStart(2, "0")] = true;
+  for (let n = 1; n <= 163; n++) DISH_IMAGE_IDS["d" + String(n).padStart(2, "0")] = true;
   const PLACEHOLDER_IMAGE = "images/dishes/placeholder.webp";
   // Image de chaque ingrédient fourni (même ordre que /tmp/julu-img/ingredients.txt).
   const INGREDIENT_IMAGE_IDS = {
@@ -167,7 +167,12 @@
     "poudre d'amandes": "i109",
     "noix de saint-jacques": "i110",
     "dinde": "i111",
-    "asperges": "i115"
+    "marrons epluches": "i112",
+    "fruits confits": "i113",
+    "amandes effilees": "i114",
+    "asperges": "i115",
+    "levure boulangere": "i116",
+    "roti de porc": "i117"
   };
   const INGREDIENT_FALLBACK_IMAGE = "images/ingredients/i00.webp";
 
@@ -196,6 +201,7 @@
     { key: "anniversaire", label: "Anniversaire" },
     { key: "galette-des-rois", label: "Galette des rois" },
     { key: "halloween", label: "Halloween" },
+    { key: "cookeo", label: "Cookeo" },
     { key: "rapide", label: "Rapide" },
     { key: "pas-cher", label: "Pas cher" },
     { key: "vegetarien", label: "Végétarien" },
@@ -254,6 +260,7 @@
     "Fraises": "Fruits et légumes",
     "Asperges": "Fruits et légumes",
     "Poires": "Fruits et légumes",
+    "Navets": "Fruits et légumes",
     // Viande et poisson
     "Viande hachée de bœuf": "Viande et poisson",
     "Poulet fermier": "Viande et poisson",
@@ -273,6 +280,9 @@
     "Dinde": "Viande et poisson",
     "Rôti de porc": "Viande et poisson",
     "Saucisses de Strasbourg": "Viande et poisson",
+    "Épaule de veau": "Viande et poisson",
+    "Côtes de porc": "Viande et poisson",
+    "Épaule d'agneau": "Viande et poisson",
     // Crèmerie
     "Lait": "Crèmerie",
     "Beurre": "Crèmerie",
@@ -340,6 +350,9 @@
     "Sucre glace": "Épicerie",
     "Pépites de chocolat": "Épicerie",
     "Perles de sucre": "Épicerie",
+    "Lentilles vertes": "Épicerie",
+    "Vin rouge": "Épicerie",
+    "Vin blanc": "Épicerie",
     // Surgelés
     "Poisson pané": "Surgelés",
     "Petits pois surgelés": "Surgelés",
@@ -385,6 +398,7 @@
     "Fraises": 0.008,
     "Asperges": 0.012,
     "Poires": 0.60,
+    "Navets": 0.50,
     "Viande hachée de bœuf": 0.013,
     "Poulet fermier": 7.50,
     "Lardons": 0.011,
@@ -403,6 +417,9 @@
     "Dinde": 0.009,
     "Rôti de porc": 0.011,
     "Saucisses de Strasbourg": 0.35,
+    "Épaule de veau": 0.018,
+    "Côtes de porc": 0.009,
+    "Épaule d'agneau": 0.016,
     "Lait": 0.001,
     "Beurre": 0.009,
     "Crème fraîche": 0.0035,
@@ -468,6 +485,9 @@
     "Sucre glace": 0.003,
     "Pépites de chocolat": 0.009,
     "Perles de sucre": 0.012,
+    "Lentilles vertes": 0.003,
+    "Vin rouge": 0.004,
+    "Vin blanc": 0.004,
     "Poisson pané": 0.65,
     "Petits pois surgelés": 0.0028,
     "Haricots verts surgelés": 0.003,
@@ -1971,6 +1991,335 @@
         "Les mettre dans une casserole avec le sucre, le jus de citron et un verre d'eau.",
         "Faire cuire 20 minutes à feu doux, puis mixer la compote.",
         "Servir tiède ou bien frais."
+      ] },
+    { id: "d134", name: "Bœuf bourguignon au Cookeo", tags: ["cookeo", "avance"], minutes: 75,
+      ingredients: [
+        ing("Bœuf à braiser", 800, "g"), ing("Carottes", 400, "g"), ing("Oignons", 2, "piece"), ing("Champignons de Paris", 250, "g"),
+        ing("Lardons", 150, "g"), ing("Vin rouge", 300, "ml"), ing("Farine", 30, "g"), ing("Bouillon cube", 1, "piece"),
+        ing("Ail", 2, "gousse"), ing("Herbes de Provence", 10, "g")
+      ],
+      steps: [
+        "Mode Dorer : faire revenir les lardons, puis la viande et les oignons émincés.",
+        "Ajouter la farine, mélanger, puis verser le vin rouge, le bouillon, l'ail, les herbes, les carottes et les champignons.",
+        "Cuisson sous pression 45 minutes.",
+        "Mélanger et servir avec des pommes de terre ou des pâtes."
+      ] },
+    { id: "d135", name: "Blanquette de veau au Cookeo", tags: ["cookeo", "avance"], minutes: 80,
+      ingredients: [
+        ing("Épaule de veau", 800, "g"), ing("Carottes", 300, "g"), ing("Oignons", 2, "piece"), ing("Champignons de Paris", 250, "g"),
+        ing("Bouillon cube", 2, "piece"), ing("Crème fraîche", 200, "ml"), ing("Œufs", 1, "piece"), ing("Citron", 1, "piece"), ing("Beurre", 30, "g")
+      ],
+      steps: [
+        "Mode Dorer : faire revenir la viande et les oignons dans le beurre.",
+        "Ajouter les carottes, les champignons, les bouillons et 300 ml d'eau.",
+        "Cuisson sous pression 35 minutes.",
+        "Mélanger la crème fraîche avec le jaune d'œuf et le jus de citron, puis incorporer hors du feu."
+      ] },
+    { id: "d136", name: "Poulet basquaise au Cookeo", tags: ["cookeo"], minutes: 45,
+      ingredients: [
+        ing("Cuisses de poulet", 6, "piece"), ing("Poivrons", 3, "piece"), ing("Tomates concassées", 2, "boite400"),
+        ing("Oignons", 2, "piece"), ing("Ail", 2, "gousse"), ing("Huile d'olive", 20, "ml"), ing("Paprika", 5, "g")
+      ],
+      steps: [
+        "Mode Dorer : faire dorer les cuisses de poulet dans l'huile d'olive.",
+        "Ajouter les poivrons et les oignons émincés, l'ail, le paprika et les tomates concassées.",
+        "Cuisson sous pression 20 minutes.",
+        "Vérifier que le poulet est bien cuit et servir avec du riz."
+      ] },
+    { id: "d137", name: "Curry de poulet au lait de coco au Cookeo", tags: ["cookeo"], minutes: 35,
+      ingredients: [
+        ing("Filets de poulet", 600, "g"), ing("Lait de coco", 400, "ml"), ing("Curry", 15, "g"), ing("Poivrons", 2, "piece"),
+        ing("Oignons", 2, "piece"), ing("Tomates concassées", 1, "boite400"), ing("Riz", 300, "g"), ing("Huile d'olive", 20, "ml")
+      ],
+      steps: [
+        "Couper le poulet en morceaux et émincer les oignons et les poivrons.",
+        "Mode Dorer : faire revenir le poulet, les oignons et le curry dans l'huile d'olive.",
+        "Ajouter les poivrons, les tomates et le lait de coco, puis cuire sous pression 15 minutes.",
+        "Servir avec le riz cuit à part."
+      ] },
+    { id: "d138", name: "Chili con carne au Cookeo", tags: ["cookeo", "pas-cher"], minutes: 40,
+      ingredients: [
+        ing("Viande hachée de bœuf", 500, "g"), ing("Haricots rouges", 2, "boite"), ing("Maïs en conserve", 1, "boite"),
+        ing("Tomates concassées", 2, "boite400"), ing("Oignons", 2, "piece"), ing("Ail", 2, "gousse"), ing("Épices mexicaines", 15, "g"), ing("Huile d'olive", 20, "ml")
+      ],
+      steps: [
+        "Mode Dorer : faire revenir les oignons et l'ail dans l'huile d'olive, puis ajouter la viande hachée.",
+        "Ajouter les épices, les tomates, les haricots rouges et le maïs.",
+        "Cuisson sous pression 15 minutes.",
+        "Servir avec du riz ou des tortillas."
+      ] },
+    { id: "d139", name: "Lentilles aux saucisses de Strasbourg au Cookeo", tags: ["cookeo", "pas-cher"], minutes: 45,
+      ingredients: [
+        ing("Lentilles vertes", 400, "g"), ing("Saucisses de Strasbourg", 8, "piece"), ing("Carottes", 2, "piece"),
+        ing("Oignons", 1, "piece"), ing("Bouillon cube", 2, "piece"), ing("Beurre", 20, "g"), ing("Herbes de Provence", 5, "g")
+      ],
+      steps: [
+        "Mode Dorer : faire revenir l'oignon émincé dans le beurre.",
+        "Ajouter les lentilles, les carottes en rondelles, les bouillons, les herbes et 1 litre d'eau.",
+        "Cuisson sous pression 20 minutes.",
+        "Ajouter les saucisses coupées en rondelles et laisser chauffer 5 minutes."
+      ] },
+    { id: "d140", name: "Rôti de porc aux pommes de terre au Cookeo", tags: ["cookeo", "avance"], minutes: 55,
+      ingredients: [
+        ing("Rôti de porc", 800, "g"), ing("Pommes de terre", 900, "g"), ing("Oignons", 2, "piece"),
+        ing("Moutarde", 20, "g"), ing("Bouillon cube", 1, "piece"), ing("Huile d'olive", 20, "ml"), ing("Herbes de Provence", 10, "g")
+      ],
+      steps: [
+        "Badigeonner le rôti de moutarde et d'herbes.",
+        "Mode Dorer : faire dorer le rôti et les oignons dans l'huile d'olive.",
+        "Ajouter les pommes de terre coupées en gros morceaux, le bouillon et 200 ml d'eau.",
+        "Cuisson sous pression 25 minutes, puis trancher le rôti et arroser de jus."
+      ] },
+    { id: "d141", name: "Côtes de porc au miel et à la moutarde au Cookeo", tags: ["cookeo"], minutes: 35,
+      ingredients: [
+        ing("Côtes de porc", 6, "piece"), ing("Miel", 30, "g"), ing("Moutarde", 30, "g"),
+        ing("Crème fraîche", 150, "ml"), ing("Oignons", 1, "piece"), ing("Huile d'olive", 15, "ml")
+      ],
+      steps: [
+        "Mode Dorer : faire dorer les côtes de porc et l'oignon émincé dans l'huile d'olive.",
+        "Mélanger le miel, la moutarde, la crème fraîche et 100 ml d'eau, puis verser dans la cuve.",
+        "Cuisson sous pression 15 minutes.",
+        "Servir bien chaud avec le jus nappé sur la viande."
+      ] },
+    { id: "d142", name: "Poulet aux champignons au Cookeo", tags: ["cookeo", "rapide"], minutes: 35,
+      ingredients: [
+        ing("Filets de poulet", 600, "g"), ing("Champignons de Paris", 300, "g"), ing("Crème fraîche", 200, "ml"),
+        ing("Oignons", 2, "piece"), ing("Moutarde", 20, "g"), ing("Bouillon cube", 1, "piece"), ing("Huile d'olive", 20, "ml")
+      ],
+      steps: [
+        "Couper le poulet en morceaux et émincer les oignons et les champignons.",
+        "Mode Dorer : faire dorer le poulet et les oignons dans l'huile d'olive.",
+        "Ajouter les champignons, la crème, la moutarde, le bouillon et 100 ml d'eau, puis cuire sous pression 12 minutes.",
+        "Servir avec du riz ou des pâtes."
+      ] },
+    { id: "d143", name: "Saumon vapeur aux courgettes au Cookeo", tags: ["cookeo", "rapide"], minutes: 25,
+      ingredients: [
+        ing("Pavés de saumon", 600, "g"), ing("Courgettes", 3, "piece"), ing("Citron", 1, "piece"),
+        ing("Huile d'olive", 20, "ml"), ing("Persil frais", 1, "bouquet")
+      ],
+      steps: [
+        "Couper les courgettes en rondelles et les déposer dans le panier vapeur.",
+        "Poser les pavés de saumon dessus, ajouter le jus de citron, le persil et l'huile d'olive.",
+        "Cuisson vapeur 10 minutes.",
+        "Servir avec du riz ou du quinoa."
+      ] },
+    { id: "d144", name: "Colin vapeur aux petits légumes au Cookeo", tags: ["cookeo", "rapide"], minutes: 30,
+      ingredients: [
+        ing("Filets de colin", 700, "g"), ing("Carottes", 300, "g"), ing("Brocoli", 1, "piece"),
+        ing("Pommes de terre", 500, "g"), ing("Citron", 1, "piece"), ing("Huile d'olive", 20, "ml"), ing("Persil frais", 1, "bouquet")
+      ],
+      steps: [
+        "Couper les carottes, les pommes de terre et le brocoli en morceaux.",
+        "Mettre les légumes dans le panier vapeur et poser les filets de colin dessus.",
+        "Ajouter le jus de citron, le persil et l'huile d'olive, puis cuire à la vapeur 15 minutes.",
+        "Servir avec un filet de citron."
+      ] },
+    { id: "d145", name: "Crevettes au curry et au lait de coco au Cookeo", tags: ["cookeo", "rapide"], minutes: 25,
+      ingredients: [
+        ing("Crevettes décortiquées", 400, "g"), ing("Lait de coco", 400, "ml"), ing("Curry", 10, "g"),
+        ing("Poivrons", 2, "piece"), ing("Ail", 1, "gousse"), ing("Riz", 300, "g"), ing("Huile d'olive", 15, "ml")
+      ],
+      steps: [
+        "Mode Dorer : faire revenir l'ail et les poivrons émincés dans l'huile d'olive avec le curry.",
+        "Ajouter le lait de coco et les crevettes.",
+        "Cuisson sous pression 6 minutes.",
+        "Servir avec le riz cuit à part."
+      ] },
+    { id: "d146", name: "Noix de Saint-Jacques aux poireaux au Cookeo", tags: ["cookeo"], minutes: 30,
+      ingredients: [
+        ing("Noix de Saint-Jacques", 400, "g"), ing("Poireaux", 4, "piece"), ing("Crème fraîche", 150, "ml"),
+        ing("Beurre", 30, "g"), ing("Ail", 1, "gousse"), ing("Citron", 1, "piece")
+      ],
+      steps: [
+        "Émincer les poireaux et l'ail.",
+        "Mode Dorer : faire fondre les poireaux dans le beurre 5 minutes, puis ajouter la crème fraîche.",
+        "Poser les noix de Saint-Jacques sur les poireaux et cuire sous pression 4 minutes.",
+        "Ajouter le jus de citron et servir aussitôt."
+      ] },
+    { id: "d147", name: "Soupe à l'oignon gratinée au Cookeo", tags: ["cookeo", "soupe"], minutes: 45,
+      ingredients: [
+        ing("Oignons", 5, "piece"), ing("Bouillon cube", 2, "piece"), ing("Beurre", 40, "g"),
+        ing("Baguettes", 2, "piece"), ing("Fromage râpé", 150, "g"), ing("Farine", 20, "g")
+      ],
+      steps: [
+        "Mode Dorer : faire revenir les oignons émincés dans le beurre 10 minutes, puis ajouter la farine.",
+        "Ajouter 1 litre d'eau et les bouillons, puis cuire sous pression 15 minutes.",
+        "Répartir la soupe dans des bols, poser des tranches de baguette et le fromage râpé.",
+        "Passer 5 minutes sous le gril du four bien chaud."
+      ] },
+    { id: "d148", name: "Velouté de courgettes au Cookeo", tags: ["cookeo", "soupe", "vegetarien", "pas-cher"], minutes: 30,
+      ingredients: [
+        ing("Courgettes", 900, "g"), ing("Pommes de terre", 300, "g"), ing("Oignons", 1, "piece"),
+        ing("Crème fraîche", 100, "ml"), ing("Bouillon cube", 1, "piece"), ing("Beurre", 20, "g")
+      ],
+      steps: [
+        "Couper les courgettes, les pommes de terre et l'oignon en morceaux.",
+        "Mettre les légumes dans la cuve avec le bouillon, le beurre et 500 ml d'eau.",
+        "Cuisson sous pression 10 minutes.",
+        "Ajouter la crème fraîche et mixer finement."
+      ] },
+    { id: "d149", name: "Velouté de potiron au Cookeo", tags: ["cookeo", "soupe", "vegetarien", "pas-cher"], minutes: 30,
+      ingredients: [
+        ing("Potiron", 900, "g"), ing("Pommes de terre", 300, "g"), ing("Oignons", 1, "piece"),
+        ing("Crème fraîche", 100, "ml"), ing("Bouillon cube", 1, "piece"), ing("Beurre", 20, "g")
+      ],
+      steps: [
+        "Couper le potiron, les pommes de terre et l'oignon en morceaux.",
+        "Mettre les légumes dans la cuve avec le bouillon, le beurre et 500 ml d'eau.",
+        "Cuisson sous pression 10 minutes.",
+        "Ajouter la crème fraîche et mixer finement."
+      ] },
+    { id: "d150", name: "Soupe d'hiver aux légumes au Cookeo", tags: ["cookeo", "soupe", "vegetarien", "pas-cher"], minutes: 35,
+      ingredients: [
+        ing("Poireaux", 2, "piece"), ing("Carottes", 300, "g"), ing("Pommes de terre", 400, "g"),
+        ing("Navets", 2, "piece"), ing("Oignons", 1, "piece"), ing("Bouillon cube", 2, "piece"), ing("Beurre", 20, "g")
+      ],
+      steps: [
+        "Éplucher et couper tous les légumes en morceaux.",
+        "Les mettre dans la cuve avec les bouillons, le beurre et 1 litre d'eau.",
+        "Cuisson sous pression 15 minutes.",
+        "Mixer la moitié de la soupe et mélanger avant de servir."
+      ] },
+    { id: "d151", name: "Gratin de pommes de terre et lardons au Cookeo", tags: ["cookeo"], minutes: 55,
+      ingredients: [
+        ing("Pommes de terre", 1000, "g"), ing("Lardons", 200, "g"), ing("Crème fraîche", 250, "ml"),
+        ing("Fromage râpé", 150, "g"), ing("Lait", 150, "ml"), ing("Ail", 2, "gousse"), ing("Oignons", 1, "piece")
+      ],
+      steps: [
+        "Couper les pommes de terre en fines rondelles et émincer l'oignon.",
+        "Mode Dorer : faire revenir les lardons et l'oignon, puis ajouter les pommes de terre, le lait, la crème et l'ail.",
+        "Cuisson sous pression 15 minutes.",
+        "Verser dans un plat, parsemer de fromage râpé et gratiner 10 minutes au four à 200 °C."
+      ] },
+    { id: "d152", name: "Curry de légumes aux pois chiches au Cookeo", tags: ["cookeo", "vegetarien", "pas-cher"], minutes: 35,
+      ingredients: [
+        ing("Pois chiches", 1, "boite"), ing("Patates douces", 500, "g"), ing("Poivrons", 2, "piece"),
+        ing("Lait de coco", 400, "ml"), ing("Curry", 15, "g"), ing("Épinards frais", 200, "g"), ing("Oignons", 1, "piece"), ing("Riz", 300, "g")
+      ],
+      steps: [
+        "Couper les patates douces et les poivrons en morceaux et émincer l'oignon.",
+        "Mode Dorer : faire revenir l'oignon avec le curry, puis ajouter les légumes, les pois chiches et le lait de coco.",
+        "Cuisson sous pression 10 minutes.",
+        "Ajouter les épinards, mélanger et servir avec le riz."
+      ] },
+    { id: "d153", name: "Risotto aux champignons au Cookeo", tags: ["cookeo", "vegetarien"], minutes: 30,
+      ingredients: [
+        ing("Riz", 350, "g"), ing("Champignons de Paris", 300, "g"), ing("Bouillon cube", 2, "piece"),
+        ing("Oignons", 1, "piece"), ing("Parmesan râpé", 80, "g"), ing("Beurre", 40, "g"), ing("Vin blanc", 100, "ml")
+      ],
+      steps: [
+        "Mode Dorer : faire revenir l'oignon et les champignons émincés dans le beurre.",
+        "Ajouter le riz, le vin blanc, les bouillons et 700 ml d'eau.",
+        "Cuisson sous pression 10 minutes.",
+        "Incorporer le parmesan hors du feu et mélanger."
+      ] },
+    { id: "d154", name: "Pâtes crémeuses au poulet et aux champignons au Cookeo", tags: ["cookeo", "rapide", "pas-cher"], minutes: 30,
+      ingredients: [
+        ing("Pâtes", 500, "g"), ing("Filets de poulet", 500, "g"), ing("Champignons de Paris", 250, "g"),
+        ing("Crème fraîche", 200, "ml"), ing("Bouillon cube", 2, "piece"), ing("Oignons", 1, "piece"), ing("Fromage râpé", 80, "g")
+      ],
+      steps: [
+        "Couper le poulet en morceaux et émincer l'oignon et les champignons.",
+        "Mode Dorer : faire revenir le poulet, l'oignon et les champignons 5 minutes.",
+        "Ajouter les pâtes, les bouillons et 800 ml d'eau, puis cuire sous pression 8 minutes.",
+        "Ajouter la crème fraîche et le fromage râpé, mélanger et servir."
+      ] },
+    { id: "d155", name: "Colin à la provençale au Cookeo", tags: ["cookeo", "rapide"], minutes: 30,
+      ingredients: [
+        ing("Filets de colin", 700, "g"), ing("Tomates concassées", 1, "boite400"), ing("Poivrons", 2, "piece"),
+        ing("Oignons", 2, "piece"), ing("Ail", 2, "gousse"), ing("Olives noires dénoyautées", 1, "boite"), ing("Herbes de Provence", 10, "g"), ing("Huile d'olive", 20, "ml")
+      ],
+      steps: [
+        "Mode Dorer : faire revenir les poivrons, les oignons et l'ail dans l'huile d'olive.",
+        "Ajouter les tomates, les olives et les herbes.",
+        "Poser les filets de colin dessus et cuire sous pression 6 minutes.",
+        "Servir avec du riz."
+      ] },
+    { id: "d156", name: "Boulettes de bœuf à la tomate au Cookeo", tags: ["cookeo", "pas-cher"], minutes: 40,
+      ingredients: [
+        ing("Viande hachée de bœuf", 600, "g"), ing("Œufs", 1, "piece"), ing("Chapelure", 50, "g"),
+        ing("Oignons", 2, "piece"), ing("Tomates concassées", 2, "boite400"), ing("Ail", 2, "gousse"), ing("Herbes de Provence", 10, "g"), ing("Huile d'olive", 20, "ml")
+      ],
+      steps: [
+        "Mélanger la viande hachée avec l'œuf, la chapelure, l'ail et les herbes, puis former des boulettes.",
+        "Mode Dorer : faire dorer les oignons et les boulettes dans l'huile d'olive.",
+        "Ajouter les tomates concassées et cuire sous pression 12 minutes.",
+        "Servir avec des pâtes ou du riz."
+      ] },
+    { id: "d157", name: "Riz au lait crémeux au Cookeo", tags: ["cookeo", "dessert", "gouter", "vegetarien", "pas-cher"], minutes: 40,
+      ingredients: [
+        ing("Riz", 150, "g"), ing("Lait", 1000, "ml"), ing("Sucre", 100, "g"), ing("Sucre vanillé", 2, "sachet")
+      ],
+      steps: [
+        "Mettre le lait, le riz, le sucre et le sucre vanillé dans la cuve.",
+        "Cuisson sous pression 20 minutes.",
+        "Laisser reposer 5 minutes, mélanger et servir tiède ou froid."
+      ] },
+    { id: "d158", name: "Gâteau vapeur au chocolat au Cookeo", tags: ["cookeo", "dessert", "gouter"], minutes: 45,
+      ingredients: [
+        ing("Chocolat pâtissier", 150, "g"), ing("Beurre", 100, "g"), ing("Œufs", 3, "piece"),
+        ing("Sucre", 100, "g"), ing("Farine", 150, "g"), ing("Levure chimique", 1, "sachet")
+      ],
+      steps: [
+        "Faire fondre le chocolat avec le beurre, puis mélanger avec les œufs et le sucre.",
+        "Ajouter la farine et la levure, puis verser dans un moule beurré posé dans le panier vapeur.",
+        "Cuisson vapeur 25 minutes.",
+        "Démouler tiède et laisser refroidir avant de servir."
+      ] },
+    { id: "d159", name: "Compote pommes-poires à la vanille au Cookeo", tags: ["cookeo", "dessert", "gouter", "vegetarien", "pas-cher"], minutes: 25,
+      ingredients: [
+        ing("Pommes", 4, "piece"), ing("Poires", 3, "piece"), ing("Sucre", 60, "g"), ing("Sucre vanillé", 1, "sachet"), ing("Citron", 1, "piece")
+      ],
+      steps: [
+        "Éplucher et couper les pommes et les poires en morceaux.",
+        "Mettre les fruits dans la cuve avec le sucre, le sucre vanillé et le jus de citron.",
+        "Cuisson sous pression 8 minutes.",
+        "Mixer et servir tiède ou bien frais."
+      ] },
+    { id: "d160", name: "Couscous de poulet et merguez au Cookeo", tags: ["cookeo"], minutes: 50,
+      ingredients: [
+        ing("Semoule à couscous", 500, "g"), ing("Cuisses de poulet", 4, "piece"), ing("Merguez", 6, "piece"),
+        ing("Courgettes", 2, "piece"), ing("Carottes", 3, "piece"), ing("Pois chiches", 1, "boite"),
+        ing("Tomates concassées", 1, "boite400"), ing("Oignons", 2, "piece"), ing("Huile d'olive", 30, "ml"), ing("Paprika", 10, "g")
+      ],
+      steps: [
+        "Mode Dorer : faire dorer le poulet, les oignons et les merguez dans l'huile d'olive avec le paprika.",
+        "Ajouter les carottes, les courgettes, les pois chiches, les tomates et 400 ml d'eau.",
+        "Cuisson sous pression 20 minutes.",
+        "Préparer la semoule et servir avec le bouillon et les légumes."
+      ] },
+    { id: "d161", name: "Navarin d'agneau au Cookeo", tags: ["cookeo", "avance"], minutes: 70,
+      ingredients: [
+        ing("Épaule d'agneau", 900, "g"), ing("Carottes", 400, "g"), ing("Navets", 3, "piece"), ing("Pommes de terre", 600, "g"),
+        ing("Petits pois surgelés", 300, "g"), ing("Oignons", 2, "piece"), ing("Tomates concassées", 1, "boite400"), ing("Herbes de Provence", 10, "g"), ing("Huile d'olive", 20, "ml")
+      ],
+      steps: [
+        "Couper l'agneau en morceaux et émincer les oignons.",
+        "Mode Dorer : faire dorer la viande et les oignons dans l'huile d'olive.",
+        "Ajouter les carottes, les navets, les pommes de terre, les tomates, les herbes et 300 ml d'eau.",
+        "Cuisson sous pression 30 minutes, puis ajouter les petits pois et laisser chauffer 5 minutes."
+      ] },
+    { id: "d162", name: "Soupe de lentilles corail au lait de coco au Cookeo", tags: ["cookeo", "soupe", "vegetarien", "pas-cher", "rapide"], minutes: 30,
+      ingredients: [
+        ing("Lentilles corail", 300, "g"), ing("Lait de coco", 400, "ml"), ing("Carottes", 200, "g"),
+        ing("Oignons", 1, "piece"), ing("Curry", 10, "g"), ing("Bouillon cube", 1, "piece")
+      ],
+      steps: [
+        "Éplucher et couper les carottes et l'oignon.",
+        "Mettre tous les ingrédients dans la cuve avec 600 ml d'eau.",
+        "Cuisson sous pression 10 minutes.",
+        "Mixer finement et servir bien chaud."
+      ] },
+    { id: "d163", name: "Poulet à la moutarde au Cookeo", tags: ["cookeo", "rapide"], minutes: 35,
+      ingredients: [
+        ing("Filets de poulet", 600, "g"), ing("Moutarde", 30, "g"), ing("Crème fraîche", 200, "ml"),
+        ing("Oignons", 2, "piece"), ing("Bouillon cube", 1, "piece"), ing("Huile d'olive", 15, "ml"), ing("Persil frais", 1, "bouquet")
+      ],
+      steps: [
+        "Couper le poulet en morceaux et émincer les oignons.",
+        "Mode Dorer : faire dorer le poulet et les oignons dans l'huile d'olive.",
+        "Mélanger la moutarde, la crème, le bouillon et 100 ml d'eau, puis verser dans la cuve.",
+        "Cuisson sous pression 10 minutes et parsemer de persil avant de servir."
       ] }
   ];
 
@@ -2024,7 +2373,7 @@
     return week;
   }
 
-  const STATE_VERSION = 9;
+  const STATE_VERSION = 10;
 
   function cloneDish(d) {
     return {
