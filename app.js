@@ -1020,7 +1020,8 @@
       extras: [],
       lastSeenWeek: isoWeekKey(new Date()),
       theme: "auto",
-      textSize: "normal"
+      textSize: "normal",
+      weekView: "cards"
     };
   }
 
@@ -1217,6 +1218,7 @@
 
     if (["auto", "light", "dark"].indexOf(data.theme) !== -1) clean.theme = data.theme;
     if (["normal", "large"].indexOf(data.textSize) !== -1) clean.textSize = data.textSize;
+    if (data.weekView === "table" || data.weekView === "cards") clean.weekView = data.weekView;
     if (["semaine", "courses", "plats", "plus"].indexOf(data.tab) !== -1) clean.tab = data.tab;
     return clean;
   }
@@ -1549,9 +1551,71 @@
    *  Rendu : la semaine
    * ------------------------------------------------------------------ */
 
+  function buildWeekTable() {
+    const table = el("table", { class: "week-table" });
+    table.append(el("thead", null,
+      el("tr", null,
+        el("th", { scope: "col", text: "Jour" }),
+        el("th", { scope: "col", text: "Midi" }),
+        el("th", { scope: "col", text: "Soir" })
+      )
+    ));
+    const tbody = el("tbody");
+    DAYS.forEach(function (day) {
+      const row = el("tr");
+      row.append(el("th", { scope: "row", class: "wt-day", "aria-label": day.label, text: day.label.slice(0, 3) }));
+      MEALS.forEach(function (meal) {
+        const slot = state.week[day.key][meal.key];
+        const info = slotInfo(slot);
+        const canView = !!(slot && slot.type === "dish" && info.exists);
+        let label = day.label + " " + meal.label.toLowerCase() + " : " + (slot ? info.name : "aucun plat");
+        if (slot && slot.leftovers) label += ", restes de la veille";
+        if (slot && slot.type === "dish" && slot.persons) label += ", " + slot.persons + " portions";
+        label += canView ? ". Toucher pour voir la recette." : ". Toucher pour choisir.";
+        const cell = el("td");
+        if (!slot) {
+          cell.append(el("button", {
+            type: "button",
+            class: "wt-slot wt-empty",
+            "aria-label": label,
+            onclick: function () { openPicker(day, meal); }
+          }, "+ Choisir"));
+        } else {
+          const badges = el("span", { class: "slot-badges" });
+          if (slot.leftovers) badges.append(el("span", { class: "mini-badge", text: "Restes" }));
+          if (slot.type === "dish" && slot.persons) badges.append(el("span", { class: "mini-badge", text: slot.persons + " pers." }));
+          const mainChildren = [el("span", { class: "wt-name", text: info.name })];
+          if (badges.children.length) mainChildren.push(badges);
+          cell.append(el("div", { class: "wt-slot wt-filled" },
+            el("button", {
+              type: "button",
+              class: "wt-main",
+              "aria-label": label,
+              onclick: function () {
+                if (canView) openRecipe(slot.dishId);
+                else openPicker(day, meal);
+              }
+            }, mainChildren),
+            el("button", {
+              type: "button",
+              class: "wt-change",
+              "aria-label": "Changer le repas : " + day.label + " " + meal.label.toLowerCase(),
+              onclick: function () { openPicker(day, meal); }
+            }, "Changer")
+          ));
+        }
+        row.append(cell);
+      });
+      tbody.append(row);
+    });
+    table.append(tbody);
+    return table;
+  }
+
   function renderWeek() {
     refs.weekList.innerHTML = "";
-    DAYS.forEach(function (day) {
+    if (state.weekView === "table") refs.weekList.append(buildWeekTable());
+    else DAYS.forEach(function (day) {
       const slots = el("div", { class: "day-slots" });
       MEALS.forEach(function (meal) {
         const slot = state.week[day.key][meal.key];
@@ -1615,6 +1679,7 @@
 
     const planned = countPlanned();
     refs.weekSummary.textContent = planned === 0 ? "Aucun repas choisi" : planned + " repas sur 14";
+    refs.btnWeekView.textContent = state.weekView === "table" ? "Voir en cartes" : "Voir en tableau";
     refs.clearWeek.disabled = planned === 0;
     refs.saveWeek.disabled = planned === 0;
     renderWeekPlans();
@@ -3735,6 +3800,7 @@
     refs.panels = Array.from(document.querySelectorAll(".panel"));
     refs.weekList = document.getElementById("week-list");
     refs.weekSummary = document.getElementById("week-summary");
+    refs.btnWeekView = document.getElementById("btn-week-view");
     refs.weekPlans = document.getElementById("week-plans");
     refs.weekRecap = document.getElementById("week-recap");
     refs.reminders = document.getElementById("reminders");
@@ -3803,6 +3869,11 @@
       refs.tabButtons[next].focus();
     });
 
+    refs.btnWeekView.addEventListener("click", function () {
+      state.weekView = state.weekView === "table" ? "cards" : "table";
+      save();
+      renderWeek();
+    });
     refs.propose.addEventListener("click", openProposeWeek);
     refs.saveWeek.addEventListener("click", saveWeek);
     refs.savedWeeks.addEventListener("click", openSavedWeeks);
