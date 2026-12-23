@@ -50,6 +50,21 @@
     "Autres"
   ];
 
+  // Illustrations (même style) pour les plats fournis et pour les rayons.
+  const DISH_IMAGE_IDS = {};
+  for (let n = 1; n <= 59; n++) DISH_IMAGE_IDS["d" + String(n).padStart(2, "0")] = true;
+  const PLACEHOLDER_IMAGE = "images/dishes/placeholder.webp";
+  const RAYON_SLUGS = {
+    "Fruits et légumes": "fruits-legumes",
+    "Viande et poisson": "viande-poisson",
+    "Crèmerie": "cremerie",
+    "Épicerie": "epicerie",
+    "Surgelés": "surgeles",
+    "Boulangerie": "boulangerie",
+    "Autres": "autres",
+    "Placard": "placard"
+  };
+
   const TAGS = [
     { key: "rapide", label: "Rapide" },
     { key: "pas-cher", label: "Pas cher" },
@@ -1295,6 +1310,12 @@
     return PRICES[name];
   }
 
+  // Image d'un plat : illustration fournie pour les plats de base, sinon visuel générique.
+  function dishImage(dish) {
+    const id = dish && dish.id;
+    return "images/dishes/" + (id && DISH_IMAGE_IDS[id] ? id : "placeholder") + ".webp";
+  }
+
   function slotInfo(slot) {
     if (!slot) return { name: "", free: false, exists: false };
     if (slot.type === "free") return { name: slot.name, free: true, exists: true };
@@ -1551,45 +1572,52 @@
    *  Rendu : la semaine
    * ------------------------------------------------------------------ */
 
+  // Planning en tableau : « Menu de la semaine » illustré, une colonne par jour.
   function buildWeekTable() {
-    const table = el("table", { class: "week-table" });
-    table.append(el("thead", null,
-      el("tr", null,
-        el("th", { scope: "col", text: "Jour" }),
-        el("th", { scope: "col", text: "Midi" }),
-        el("th", { scope: "col", text: "Soir" })
-      )
-    ));
-    const tbody = el("tbody");
-    DAYS.forEach(function (day) {
-      const row = el("tr");
-      row.append(el("th", { scope: "row", class: "wt-day", "aria-label": day.label, text: day.label.slice(0, 3) }));
+    const wrap = el("div", { class: "menu-poster" });
+    wrap.append(
+      el("p", { class: "mp-title", text: "Menu de la semaine" }),
+      el("p", { class: "mp-hint", text: "Glisse pour voir tous les jours" })
+    );
+    const strip = el("div", { class: "mp-strip" });
+    DAYS.forEach(function (day, dayIndex) {
+      const col = el("section", { class: "mp-day", "data-day": String(dayIndex + 1), "aria-label": day.label });
+      col.append(el("h3", { class: "mp-day-name", text: day.label.slice(0, 3) }));
       MEALS.forEach(function (meal) {
         const slot = state.week[day.key][meal.key];
         const info = slotInfo(slot);
         const canView = !!(slot && slot.type === "dish" && info.exists);
+        const image = slot && slot.type === "dish" ? dishImage(getDish(slot.dishId)) : PLACEHOLDER_IMAGE;
         let label = day.label + " " + meal.label.toLowerCase() + " : " + (slot ? info.name : "aucun plat");
         if (slot && slot.leftovers) label += ", restes de la veille";
         if (slot && slot.type === "dish" && slot.persons) label += ", " + slot.persons + " portions";
         label += canView ? ". Toucher pour voir la recette." : ". Toucher pour choisir.";
-        const cell = el("td");
+
+        const block = el("div", { class: "mp-meal" });
+        block.append(el("span", { class: "mp-meal-label", text: meal.label }));
         if (!slot) {
-          cell.append(el("button", {
+          block.append(el("button", {
             type: "button",
-            class: "wt-slot wt-empty",
+            class: "mp-empty",
             "aria-label": label,
             onclick: function () { openPicker(day, meal); }
-          }, "+ Choisir"));
+          },
+            el("img", { class: "mp-img", src: PLACEHOLDER_IMAGE, alt: "", width: "150", height: "150", loading: "lazy" }),
+            el("span", { class: "mp-empty-text", text: "+ Choisir" })
+          ));
         } else {
           const badges = el("span", { class: "slot-badges" });
           if (slot.leftovers) badges.append(el("span", { class: "mini-badge", text: "Restes" }));
           if (slot.type === "dish" && slot.persons) badges.append(el("span", { class: "mini-badge", text: slot.persons + " pers." }));
-          const mainChildren = [el("span", { class: "wt-name", text: info.name })];
+          const mainChildren = [
+            el("img", { class: "mp-img", src: image, alt: "", width: "150", height: "150", loading: "lazy" }),
+            el("span", { class: "mp-name", text: info.name })
+          ];
           if (badges.children.length) mainChildren.push(badges);
-          cell.append(el("div", { class: "wt-slot wt-filled" },
+          block.append(
             el("button", {
               type: "button",
-              class: "wt-main",
+              class: "mp-main",
               "aria-label": label,
               onclick: function () {
                 if (canView) openRecipe(slot.dishId);
@@ -1598,18 +1626,18 @@
             }, mainChildren),
             el("button", {
               type: "button",
-              class: "wt-change",
+              class: "mp-change",
               "aria-label": "Changer le repas : " + day.label + " " + meal.label.toLowerCase(),
               onclick: function () { openPicker(day, meal); }
             }, "Changer")
-          ));
+          );
         }
-        row.append(cell);
+        col.append(block);
       });
-      tbody.append(row);
+      strip.append(col);
     });
-    table.append(tbody);
-    return table;
+    wrap.append(strip);
+    return wrap;
   }
 
   function renderWeek() {
@@ -1890,9 +1918,13 @@
         });
         itemsEl.append(row);
       });
+      const slug = RAYON_SLUGS[group.rayon] || "autres";
       refs.coursesList.append(
-        el("section", { class: "rayon" + (group.rayon === "Placard" ? " rayon-pantry" : "") },
-          el("h3", { class: "rayon-title", text: rayonLabel(group.rayon) }),
+        el("section", { class: "rayon" + (group.rayon === "Placard" ? " rayon-pantry" : ""), "data-rayon": slug },
+          el("div", { class: "rayon-head" },
+            el("h3", { class: "rayon-title", text: rayonLabel(group.rayon) }),
+            el("img", { class: "rayon-img", src: "images/rayons/" + slug + ".webp", alt: "", width: "56", height: "56", loading: "lazy" })
+          ),
           itemsEl
         )
       );
@@ -2309,7 +2341,10 @@
           ),
           pills,
           el("p", { class: "dish-meta", text: metaParts.join(" · ") }),
-          el("p", { class: "dish-ing", text: names || "Aucun ingrédient" }),
+          el("div", { class: "dish-visual" },
+            el("img", { class: "dish-thumb", src: dishImage(dish), alt: "", width: "84", height: "84", loading: "lazy" }),
+            el("p", { class: "dish-ing", text: names || "Aucun ingrédient" })
+          ),
           el("div", { class: "dish-actions" },
             el("button", { type: "button", class: "btn btn-small", "aria-label": "Voir la recette : " + dish.name, onclick: function () { openRecipe(dish.id); } }, "Recette"),
             el("button", { type: "button", class: "btn btn-small", "aria-label": "Modifier " + dish.name, onclick: function () { openDishEditor(dish.id); } }, "Modifier"),
