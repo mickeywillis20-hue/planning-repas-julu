@@ -154,6 +154,10 @@
     "yaourt nature": "i96"
   };
   const INGREDIENT_FALLBACK_IMAGE = "images/ingredients/i00.webp";
+
+  // Zoom du tableau de la semaine : de 1 (tableau entier) à 2,75. Les boutons + et − suivent ces paliers.
+  const POSTER_ZOOM_STEPS = [1, 1.5, 2, 2.75];
+  const POSTER_ZOOM_MAX = POSTER_ZOOM_STEPS[POSTER_ZOOM_STEPS.length - 1];
   const RAYON_SLUGS = {
     "Fruits et légumes": "fruits-legumes",
     "Viande et poisson": "viande-poisson",
@@ -1136,7 +1140,8 @@
       lastSeenWeek: isoWeekKey(new Date()),
       theme: "auto",
       textSize: "normal",
-      weekView: "cards"
+      weekView: "cards",
+      posterZoom: 1
     };
   }
 
@@ -1334,6 +1339,9 @@
     if (["auto", "light", "dark"].indexOf(data.theme) !== -1) clean.theme = data.theme;
     if (["normal", "large"].indexOf(data.textSize) !== -1) clean.textSize = data.textSize;
     if (data.weekView === "table" || data.weekView === "cards") clean.weekView = data.weekView;
+    if (typeof data.posterZoom === "number" && isFinite(data.posterZoom)) {
+      clean.posterZoom = Math.round(Math.max(POSTER_ZOOM_STEPS[0], Math.min(POSTER_ZOOM_MAX, data.posterZoom)) * 100) / 100;
+    }
     if (["semaine", "courses", "plats", "plus"].indexOf(data.tab) !== -1) clean.tab = data.tab;
     return clean;
   }
@@ -1779,9 +1787,9 @@
   }
 
   // Planning en tableau : « Menu de la semaine » illustré, une colonne par jour.
-  // Le tableau est mis à l'échelle pour tenir dans la largeur de l'écran ; des boutons + et − permettent de zoomer.
-  const POSTER_ZOOM_STEPS = [1, 1.5, 2, 2.75];
-  let posterZoomIndex = 0;
+  // Le tableau est mis à l'échelle pour tenir dans la largeur de l'écran ; le pincement à deux doigts
+  // et les boutons + et − permettent de zoomer. Le zoom est enregistré dans les données.
+  let posterZoom = 1;
   let posterRefs = null;
   let posterObserver = null;
 
@@ -1793,6 +1801,14 @@
     posterRefs = null;
   }
 
+  // Enregistre le zoom avec les autres réglages (il est retrouvé à la prochaine ouverture).
+  function rememberPosterZoom() {
+    const value = Math.round(posterZoom * 100) / 100;
+    if (state.posterZoom === value) return;
+    state.posterZoom = value;
+    save();
+  }
+
   function layoutPoster() {
     const p = posterRefs;
     if (!p || !p.canvas.isConnected) return;
@@ -1801,56 +1817,124 @@
     const baseW = p.canvas.offsetWidth;
     const baseH = p.canvas.offsetHeight;
     if (!baseW) return;
-    const zoom = POSTER_ZOOM_STEPS[posterZoomIndex];
-    const scale = (containerW / baseW) * zoom;
+    const scale = (containerW / baseW) * posterZoom;
     const scaledW = baseW * scale;
     p.canvas.style.transform = "scale(" + scale + ")";
     p.sizer.style.width = Math.round(scaledW) + "px";
     p.sizer.style.height = Math.round(baseH * scale) + "px";
     p.scaledW = scaledW;
-    p.zoomOut.disabled = posterZoomIndex <= 0;
-    p.zoomIn.disabled = posterZoomIndex >= POSTER_ZOOM_STEPS.length - 1;
-    p.zoomValue.textContent = Math.round(zoom * 100) + " %";
+    p.zoomOut.disabled = posterZoom <= POSTER_ZOOM_STEPS[0] + 0.005;
+    p.zoomIn.disabled = posterZoom >= POSTER_ZOOM_MAX - 0.005;
+    p.zoomValue.textContent = Math.round(posterZoom * 100) + " %";
     p.hint.textContent = scaledW > containerW + 1
-      ? "Glisse pour voir le reste du tableau"
-      : "Tableau entier. Zoome avec + et −";
+      ? "Glisse pour voir le reste. Pince pour zoomer"
+      : "Tableau entier. Pince ou utilise + et −";
   }
 
-  function setPosterZoom(nextIndex) {
-    nextIndex = Math.max(0, Math.min(POSTER_ZOOM_STEPS.length - 1, nextIndex));
-    if (nextIndex === posterZoomIndex) return;
+  // Change le zoom en gardant le même endroit du tableau sous le point de repère (ou au centre).
+  function applyPosterZoom(value, focalClientX) {
+    const clamped = Math.round(Math.max(POSTER_ZOOM_STEPS[0], Math.min(POSTER_ZOOM_MAX, value)) * 100) / 100;
     const p = posterRefs;
-    const view = p && p.view.isConnected ? p.view : null;
-    const oldW = p && p.scaledW ? p.scaledW : 0;
-    let ratio = 0.5;
-    if (view && oldW > view.clientWidth) {
-      ratio = (view.scrollLeft + view.clientWidth / 2) / oldW;
+    if (!p || !p.view.isConnected) {
+      posterZoom = clamped;
+      return;
     }
-    posterZoomIndex = nextIndex;
+    const view = p.view;
+    const rect = view.getBoundingClientRect();
+    let localX = view.clientWidth / 2;
+    if (typeof focalClientX === "number") {
+      localX = Math.max(0, Math.min(view.clientWidth, focalClientX - rect.left));
+    }
+    const oldW = p.scaledW || 0;
+    const ratio = oldW > 0 ? (view.scrollLeft + localX) / oldW : localX / Math.max(1, view.clientWidth);
+    posterZoom = clamped;
     layoutPoster();
-    if (view) {
-      if (posterRefs && posterRefs.scaledW > view.clientWidth) {
-        view.scrollLeft = Math.max(0, ratio * posterRefs.scaledW - view.clientWidth / 2);
-      } else {
-        view.scrollLeft = 0;
+    if (p.scaledW > view.clientWidth) {
+      view.scrollLeft = Math.max(0, ratio * p.scaledW - localX);
+    } else {
+      view.scrollLeft = 0;
+    }
+  }
+
+  // Boutons + et − : passe au palier suivant ou précédent.
+  function stepPosterZoom(dir) {
+    let next = posterZoom;
+    if (dir > 0) {
+      for (let i = 0; i < POSTER_ZOOM_STEPS.length; i++) {
+        if (POSTER_ZOOM_STEPS[i] > posterZoom + 0.005) { next = POSTER_ZOOM_STEPS[i]; break; }
+      }
+    } else {
+      for (let i = POSTER_ZOOM_STEPS.length - 1; i >= 0; i--) {
+        if (POSTER_ZOOM_STEPS[i] < posterZoom - 0.005) { next = POSTER_ZOOM_STEPS[i]; break; }
       }
     }
+    if (Math.abs(next - posterZoom) < 0.005) return;
+    applyPosterZoom(next, null);
+    rememberPosterZoom();
+  }
+
+  function touchDistance(touches) {
+    const dx = touches[0].clientX - touches[1].clientX;
+    const dy = touches[0].clientY - touches[1].clientY;
+    return Math.sqrt(dx * dx + dy * dy);
+  }
+
+  // Pincement à deux doigts sur le tableau : zoom continu autour du milieu des doigts.
+  function bindPosterPinch(view) {
+    let pinching = false;
+    let startDist = 1;
+    let startZoom = 1;
+    if ("ongesturestart" in window) {
+      // Safari : événements « gesture » dédiés.
+      view.addEventListener("gesturestart", function (e) {
+        e.preventDefault();
+        startZoom = posterZoom;
+      }, { passive: false });
+      view.addEventListener("gesturechange", function (e) {
+        if (e.cancelable) e.preventDefault();
+        if (typeof e.scale === "number" && e.scale > 0) applyPosterZoom(startZoom * e.scale, null);
+      }, { passive: false });
+      view.addEventListener("gestureend", rememberPosterZoom);
+      return;
+    }
+    view.addEventListener("touchstart", function (e) {
+      if (e.touches && e.touches.length === 2) {
+        pinching = true;
+        startDist = touchDistance(e.touches) || 1;
+        startZoom = posterZoom;
+      }
+    }, { passive: true });
+    view.addEventListener("touchmove", function (e) {
+      if (!pinching || !e.touches || e.touches.length !== 2) return;
+      if (e.cancelable) e.preventDefault();
+      const dist = touchDistance(e.touches);
+      if (!dist) return;
+      const midX = (e.touches[0].clientX + e.touches[1].clientX) / 2;
+      applyPosterZoom(startZoom * (dist / startDist), midX);
+    }, { passive: false });
+    function finish(e) {
+      if (!pinching || (e.touches && e.touches.length >= 2)) return;
+      pinching = false;
+      rememberPosterZoom();
+    }
+    view.addEventListener("touchend", finish);
+    view.addEventListener("touchcancel", finish);
   }
 
   function buildWeekTable() {
     const wrap = el("div", { class: "menu-poster" });
-    const hint = el("p", { class: "mp-hint", text: "Tableau entier. Zoome avec + et −" });
+    const hint = el("p", { class: "mp-hint", text: "Tableau entier. Pince ou utilise + et −" });
     const zoomOut = el("button", {
       type: "button",
       class: "mp-zoom-btn",
       "aria-label": "Dézoomer le tableau",
-      onclick: function () { setPosterZoom(posterZoomIndex - 1); }
+      onclick: function () { stepPosterZoom(-1); }
     }, "−");
     const zoomIn = el("button", {
       type: "button",
       class: "mp-zoom-btn",
       "aria-label": "Zoomer le tableau",
-      onclick: function () { setPosterZoom(posterZoomIndex + 1); }
+      onclick: function () { stepPosterZoom(1); }
     }, "+");
     const zoomValue = el("span", { class: "mp-zoom-val", "aria-live": "polite" });
     const zoomBar = el("div", { class: "mp-zoom", role: "group", "aria-label": "Zoom du tableau" },
@@ -1922,6 +2006,7 @@
     const canvas = el("div", { class: "mp-canvas" }, strip);
     const sizer = el("div", { class: "mp-sizer" }, canvas);
     const view = el("div", { class: "mp-view" }, sizer);
+    bindPosterPinch(view);
     wrap.append(
       el("p", { class: "mp-title", text: "Menu de la semaine" }),
       hint,
@@ -4362,6 +4447,7 @@
   function init() {
     cacheDom();
     state = loadState();
+    posterZoom = state.posterZoom || 1;
     EXTRA_RAYONS.forEach(function (r) {
       refs.extraRayon.append(el("option", { value: r, text: r }));
     });
