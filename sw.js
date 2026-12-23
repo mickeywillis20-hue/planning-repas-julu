@@ -3,7 +3,7 @@
    Stratégie : le cache d'abord (démarrage immédiat, même sans réseau),
    puis mise à jour de la copie en arrière-plan quand le réseau répond. */
 
-const CACHE_NAME = "julu-repas-v14";
+const CACHE_NAME = "julu-repas-v15";
 
 const ASSETS = [
   "./",
@@ -96,6 +96,10 @@ const ASSETS = [
   "./images/dishes/d77.webp",
   "./images/dishes/d78.webp",
   "./images/dishes/d79.webp",
+  "./images/dishes/d80.webp",
+  "./images/dishes/d81.webp",
+  "./images/dishes/d82.webp",
+  "./images/dishes/d83.webp",
   "./images/dishes/placeholder.webp",
   "./images/rayons/autres.webp",
   "./images/rayons/boulangerie.webp",

@@ -52,7 +52,7 @@
 
   // Illustrations (même style) pour les plats fournis et pour les rayons.
   const DISH_IMAGE_IDS = {};
-  for (let n = 1; n <= 79; n++) DISH_IMAGE_IDS["d" + String(n).padStart(2, "0")] = true;
+  for (let n = 1; n <= 83; n++) DISH_IMAGE_IDS["d" + String(n).padStart(2, "0")] = true;
   const PLACEHOLDER_IMAGE = "images/dishes/placeholder.webp";
   // Image de chaque ingrédient fourni (même ordre que /tmp/julu-img/ingredients.txt).
   const INGREDIENT_IMAGE_IDS = {
@@ -179,13 +179,16 @@
   };
 
   const TAGS = [
+    { key: "bowl", label: "Bowl" },
+    { key: "soupe", label: "Soupe" },
+    { key: "tartine", label: "Tartine" },
+    { key: "dessert", label: "Dessert" },
+    { key: "gouter", label: "Goûter" },
     { key: "rapide", label: "Rapide" },
     { key: "pas-cher", label: "Pas cher" },
     { key: "vegetarien", label: "Végétarien" },
     { key: "avance", label: "À préparer à l'avance" },
-    { key: "surgele", label: "Surgelés" },
-    { key: "dessert", label: "Dessert" },
-    { key: "gouter", label: "Goûter" }
+    { key: "surgele", label: "Surgelés" }
   ];
 
   const TAG_LABELS = {};
@@ -487,7 +490,7 @@
         "Mélanger les courgettes, les œufs et le fromage râpé.",
         "Verser dans un plat et cuire 25 minutes au four à 200 °C."
       ] },
-    { id: "d05", name: "Soupe de légumes", tags: ["pas-cher", "vegetarien"], minutes: 35,
+    { id: "d05", name: "Soupe de légumes", tags: ["soupe", "pas-cher", "vegetarien"], minutes: 35,
       ingredients: [
         ing("Carottes", 500, "g"), ing("Pommes de terre", 400, "g"), ing("Poireaux", 2, "piece"),
         ing("Oignons", 1, "piece"), ing("Bouillon cube", 2, "piece"), ing("Beurre", 20, "g")
@@ -617,7 +620,7 @@
         "Ajouter les tomates concassées, les herbes et un verre d'eau.",
         "Couvrir et laisser mijoter 1 heure 30 à feu doux."
       ] },
-    { id: "d17", name: "Velouté de potiron", tags: ["vegetarien", "pas-cher"], minutes: 35,
+    { id: "d17", name: "Velouté de potiron", tags: ["soupe", "vegetarien", "pas-cher"], minutes: 35,
       ingredients: [
         ing("Potiron", 1000, "g"), ing("Pommes de terre", 300, "g"), ing("Oignons", 2, "piece"),
         ing("Crème fraîche", 150, "ml"), ing("Bouillon cube", 2, "piece"), ing("Beurre", 20, "g")
@@ -863,7 +866,7 @@
         "Faire revenir les oignons, les poivrons, l'ail et le gingembre 6 minutes.",
         "Remettre le bœuf, ajouter la sauce soja, mélanger et servir avec le riz."
       ] },
-    { id: "d39", name: "Soupe de nouilles chinoises au poulet", tags: ["pas-cher"], minutes: 35,
+    { id: "d39", name: "Soupe de nouilles chinoises au poulet", tags: ["soupe", "pas-cher"], minutes: 35,
       ingredients: [
         ing("Filets de poulet", 400, "g"), ing("Nouilles chinoises", 250, "g"), ing("Bouillon cube", 2, "piece"), ing("Carottes", 200, "g"),
         ing("Champignons de Paris", 200, "g"), ing("Oignons", 1, "piece"), ing("Ail", 1, "gousse"), ing("Gingembre", 1, "piece"), ing("Sauce soja", 40, "ml")
@@ -1038,7 +1041,7 @@
         "Dans la même poêle, faire revenir l'oignon émincé, ajouter la crème fraîche et la moutarde, et mélanger.",
         "Remettre la dinde dans la sauce 2 minutes et servir avec la purée."
       ] },
-    { id: "d54", name: "Buddha bowl de patates douces rôties, pois chiches et avocat", tags: ["vegetarien"], minutes: 40,
+    { id: "d54", name: "Buddha bowl de patates douces rôties, pois chiches et avocat", tags: ["bowl", "vegetarien"], minutes: 40,
       ingredients: [
         ing("Patates douces", 800, "g"), ing("Pois chiches", 1, "boite"), ing("Avocat", 2, "piece"),
         ing("Épinards frais", 150, "g"), ing("Concombre", 1, "piece"), ing("Yaourt nature", 150, "g"),
@@ -1077,7 +1080,7 @@
         "Faire dorer le poulet 6 minutes de chaque côté dans l'huile d'olive à feu moyen.",
         "Mélanger le boulgour et le brocoli avec le jus de citron, puis servir avec le poulet."
       ] },
-    { id: "d57", name: "Soupe thaïe de crevettes au lait de coco et nouilles", tags: ["rapide"], minutes: 30,
+    { id: "d57", name: "Soupe thaïe de crevettes au lait de coco et nouilles", tags: ["soupe", "rapide"], minutes: 30,
       ingredients: [
         ing("Crevettes décortiquées", 300, "g"), ing("Lait de coco", 400, "ml"), ing("Nouilles chinoises", 250, "g"),
         ing("Champignons de Paris", 200, "g"), ing("Poivrons", 1, "piece"), ing("Carottes", 200, "g"),
@@ -1089,7 +1092,7 @@
         "Ajouter les nouilles chinoises et les crevettes, puis cuire 4 minutes.",
         "Servir la soupe bien chaude avec de la coriandre ciselée."
       ] },
-    { id: "d58", name: "Tartines de chèvre au miel et tomates rôties", tags: ["vegetarien", "rapide"], minutes: 25,
+    { id: "d58", name: "Tartines de chèvre au miel et tomates rôties", tags: ["tartine", "vegetarien", "rapide"], minutes: 25,
       ingredients: [
         ing("Baguettes", 2, "piece"), ing("Bûche de chèvre", 1, "piece"), ing("Miel", 30, "g"),
         ing("Tomates", 4, "piece"), ing("Salade verte", 1, "piece"), ing("Huile d'olive", 20, "ml"), ing("Herbes de Provence", 5, "g")
@@ -1113,7 +1116,7 @@
         "Ajouter la crème fraîche, le parmesan et le jus de citron, puis mélanger.",
         "Incorporer les pâtes et le saumon fumé coupé en lanières, poivrer et servir aussitôt."
       ] },
-    { id: "d60", name: "Bowl de riz, poulet teriyaki et avocat", tags: ["rapide"], minutes: 30,
+    { id: "d60", name: "Bowl de riz, poulet teriyaki et avocat", tags: ["bowl", "rapide"], minutes: 30,
       ingredients: [
         ing("Filets de poulet", 500, "g"), ing("Riz", 300, "g"), ing("Avocat", 2, "piece"), ing("Concombre", 1, "piece"),
         ing("Carottes", 200, "g"), ing("Sauce soja", 60, "ml"), ing("Miel", 20, "g"), ing("Ail", 1, "gousse"), ing("Huile d'olive", 20, "ml")
@@ -1124,7 +1127,7 @@
         "Mélanger la sauce soja et le miel, verser sur le poulet et laisser réduire 2 minutes.",
         "Couper l'avocat, le concombre et les carottes, puis les disposer dans les bols avec le poulet."
       ] },
-    { id: "d61", name: "Bowl méditerranéen de semoule, pois chiches rôtis et feta", tags: ["vegetarien", "rapide"], minutes: 25,
+    { id: "d61", name: "Bowl méditerranéen de semoule, pois chiches rôtis et feta", tags: ["bowl", "vegetarien", "rapide"], minutes: 25,
       ingredients: [
         ing("Semoule à couscous", 300, "g"), ing("Pois chiches", 2, "boite"), ing("Feta", 150, "g"), ing("Tomates", 4, "piece"),
         ing("Concombre", 1, "piece"), ing("Oignons", 1, "piece"), ing("Citron", 1, "piece"), ing("Huile d'olive", 40, "ml"),
@@ -1136,7 +1139,7 @@
         "Couper les tomates, le concombre, l'oignon et la feta en dés.",
         "Mélanger le jus de citron et le reste d'huile d'olive, puis répartir la semoule, les légumes, les pois chiches et la feta dans les bols."
       ] },
-    { id: "d62", name: "Bowl de nouilles sautées au bœuf et légumes croquants", tags: ["rapide"], minutes: 25,
+    { id: "d62", name: "Bowl de nouilles sautées au bœuf et légumes croquants", tags: ["bowl", "rapide"], minutes: 25,
       ingredients: [
         ing("Nouilles chinoises", 400, "g"), ing("Bœuf à griller", 500, "g"), ing("Poivrons", 2, "piece"), ing("Carottes", 200, "g"),
         ing("Concombre", 1, "piece"), ing("Ail", 1, "gousse"), ing("Gingembre", 1, "piece"), ing("Sauce soja", 60, "ml"), ing("Huile d'olive", 25, "ml")
@@ -1147,7 +1150,7 @@
         "Faire revenir les poivrons, les carottes, l'ail et le gingembre 5 minutes, puis ajouter la sauce soja.",
         "Répartir les nouilles dans les bols, ajouter le bœuf et les légumes, puis le concombre coupé en fins bâtonnets."
       ] },
-    { id: "d63", name: "Bowl de riz au thon, maïs et avocat", tags: ["rapide", "pas-cher"], minutes: 15,
+    { id: "d63", name: "Bowl de riz au thon, maïs et avocat", tags: ["bowl", "rapide", "pas-cher"], minutes: 15,
       ingredients: [
         ing("Riz", 300, "g"), ing("Thon en conserve", 3, "boite"), ing("Maïs en conserve", 1, "boite"), ing("Avocat", 2, "piece"),
         ing("Concombre", 1, "piece"), ing("Tomates", 3, "piece"), ing("Citron", 1, "piece"), ing("Huile d'olive", 30, "ml"), ing("Sauce soja", 20, "ml")
@@ -1158,7 +1161,7 @@
         "Mélanger le jus de citron, l'huile d'olive et la sauce soja pour faire la sauce.",
         "Répartir le riz dans les bols, ajouter le thon, le maïs et les légumes, puis napper de sauce."
       ] },
-    { id: "d64", name: "Tartines gratinées au thon et à la mozzarella", tags: ["rapide"], minutes: 20,
+    { id: "d64", name: "Tartines gratinées au thon et à la mozzarella", tags: ["tartine", "rapide"], minutes: 20,
       ingredients: [
         ing("Baguettes", 2, "piece"), ing("Thon en conserve", 3, "boite"), ing("Mozzarella", 2, "piece"), ing("Tomates", 4, "piece"),
         ing("Crème fraîche", 100, "ml"), ing("Huile d'olive", 20, "ml"), ing("Herbes de Provence", 5, "g"), ing("Salade verte", 1, "piece")
@@ -1169,7 +1172,7 @@
         "Étaler la préparation sur les tartines, ajouter les tomates en rondelles et la mozzarella en dés.",
         "Enfourner 12 minutes jusqu'à ce que le fromage soit gratiné, puis servir avec la salade."
       ] },
-    { id: "d65", name: "Tartines au four au jambon et au fromage", tags: ["rapide", "pas-cher"], minutes: 20,
+    { id: "d65", name: "Tartines au four au jambon et au fromage", tags: ["tartine", "rapide", "pas-cher"], minutes: 20,
       ingredients: [
         ing("Baguettes", 2, "piece"), ing("Jambon", 8, "tranche"), ing("Fromage râpé", 150, "g"), ing("Crème fraîche", 150, "ml"),
         ing("Moutarde", 20, "g"), ing("Tomates", 2, "piece"), ing("Salade verte", 1, "piece")
@@ -1180,7 +1183,7 @@
         "Ajouter le jambon coupé en morceaux, les tomates en rondelles et le fromage râpé.",
         "Cuire 12 minutes au four et servir chaud avec la salade."
       ] },
-    { id: "d66", name: "Tartines gratinées aux champignons et au chèvre", tags: ["vegetarien", "rapide"], minutes: 25,
+    { id: "d66", name: "Tartines gratinées aux champignons et au chèvre", tags: ["tartine", "vegetarien", "rapide"], minutes: 25,
       ingredients: [
         ing("Baguettes", 2, "piece"), ing("Champignons de Paris", 400, "g"), ing("Bûche de chèvre", 1, "piece"), ing("Crème fraîche", 100, "ml"),
         ing("Ail", 1, "gousse"), ing("Persil frais", 1, "bouquet"), ing("Huile d'olive", 20, "ml"), ing("Salade verte", 1, "piece")
@@ -1191,7 +1194,7 @@
         "Couper les baguettes en deux dans la longueur, puis les garnir de champignons, de crème fraîche et de rondelles de chèvre.",
         "Cuire 10 minutes au four et parsemer de persil ciselé avant de servir avec la salade."
       ] },
-    { id: "d67", name: "Tartines au four au poulet et aux poivrons", tags: ["rapide"], minutes: 25,
+    { id: "d67", name: "Tartines au four au poulet et aux poivrons", tags: ["tartine", "rapide"], minutes: 25,
       ingredients: [
         ing("Baguettes", 2, "piece"), ing("Filets de poulet", 500, "g"), ing("Poivrons", 3, "piece"), ing("Crème fraîche", 150, "ml"),
         ing("Fromage râpé", 120, "g"), ing("Oignons", 1, "piece"), ing("Paprika", 8, "g"), ing("Huile d'olive", 25, "ml"), ing("Salade verte", 1, "piece")
@@ -1202,7 +1205,7 @@
         "Ajouter la crème fraîche et mélanger 2 minutes.",
         "Garnir les baguettes coupées en deux de cette préparation, couvrir de fromage râpé et gratiner 10 minutes."
       ] },
-    { id: "d68", name: "Soupe à l'oignon gratinée", tags: ["pas-cher"], minutes: 50,
+    { id: "d68", name: "Soupe à l'oignon gratinée", tags: ["soupe", "pas-cher"], minutes: 50,
       ingredients: [
         ing("Oignons", 6, "piece"), ing("Beurre", 50, "g"), ing("Farine", 30, "g"), ing("Bouillon cube", 2, "piece"),
         ing("Baguettes", 1, "piece"), ing("Fromage râpé", 150, "g"), ing("Herbes de Provence", 5, "g")
@@ -1213,7 +1216,7 @@
         "Laisser mijoter 15 minutes à petits bouillons.",
         "Répartir la soupe dans des bols, ajouter des tranches de baguette et le fromage râpé, puis gratiner 8 minutes au four à 200 °C."
       ] },
-    { id: "d69", name: "Soupe de carottes, lentilles corail et lait de coco", tags: ["vegetarien", "pas-cher"], minutes: 35,
+    { id: "d69", name: "Soupe de carottes, lentilles corail et lait de coco", tags: ["soupe", "vegetarien", "pas-cher"], minutes: 35,
       ingredients: [
         ing("Carottes", 600, "g"), ing("Lentilles corail", 200, "g"), ing("Lait de coco", 400, "ml"), ing("Oignons", 2, "piece"),
         ing("Ail", 1, "gousse"), ing("Bouillon cube", 2, "piece"), ing("Curry", 10, "g"), ing("Huile d'olive", 20, "ml"), ing("Coriandre fraîche", 1, "bouquet")
@@ -1224,7 +1227,7 @@
         "Couvrir d'eau avec les bouillons cubes et cuire 20 minutes à petits bouillons.",
         "Ajouter le lait de coco, mixer la soupe et servir avec la coriandre ciselée."
       ] },
-    { id: "d70", name: "Soupe de poireaux et pommes de terre", tags: ["vegetarien", "pas-cher"], minutes: 35,
+    { id: "d70", name: "Soupe de poireaux et pommes de terre", tags: ["soupe", "vegetarien", "pas-cher"], minutes: 35,
       ingredients: [
         ing("Poireaux", 4, "piece"), ing("Pommes de terre", 600, "g"), ing("Oignons", 1, "piece"), ing("Bouillon cube", 2, "piece"),
         ing("Crème fraîche", 150, "ml"), ing("Beurre", 20, "g"), ing("Persil frais", 1, "bouquet")
@@ -1235,7 +1238,7 @@
         "Ajouter 1,2 litre d'eau et les bouillons cubes, puis cuire 20 minutes.",
         "Ajouter la crème fraîche, mixer la soupe et parsemer de persil ciselé."
       ] },
-    { id: "d71", name: "Soupe de tomates et poivrons rôtis", tags: ["vegetarien", "pas-cher"], minutes: 45,
+    { id: "d71", name: "Soupe de tomates et poivrons rôtis", tags: ["soupe", "vegetarien", "pas-cher"], minutes: 45,
       ingredients: [
         ing("Tomates", 8, "piece"), ing("Poivrons", 3, "piece"), ing("Oignons", 2, "piece"), ing("Ail", 2, "gousse"),
         ing("Bouillon cube", 1, "piece"), ing("Huile d'olive", 30, "ml"), ing("Basilic frais", 1, "bouquet"), ing("Crème fraîche", 100, "ml")
@@ -1331,6 +1334,54 @@
         "Battre les œufs avec le sucre, la farine et le sucre vanillé, puis ajouter le lait petit à petit.",
         "Verser la préparation sur la pâte et cuire 45 minutes au four jusqu'à ce que le flan soit doré.",
         "Laisser refroidir complètement et mettre au frais avant de servir."
+      ] },
+    { id: "d80", name: "Bowl de quinoa, poulet grillé et légumes rôtis", tags: ["bowl"], minutes: 35,
+      ingredients: [
+        ing("Quinoa", 300, "g"), ing("Filets de poulet", 500, "g"), ing("Courgettes", 2, "piece"), ing("Poivrons", 2, "piece"),
+        ing("Tomates", 4, "piece"), ing("Oignons", 1, "piece"), ing("Ail", 1, "gousse"), ing("Citron", 1, "piece"),
+        ing("Huile d'olive", 35, "ml"), ing("Persil frais", 1, "bouquet")
+      ],
+      steps: [
+        "Préchauffer le four à 200 °C et couper les courgettes, les poivrons, les tomates et l'oignon en morceaux.",
+        "Déposer les légumes sur une plaque avec l'ail et la moitié de l'huile d'olive, puis rôtir 25 minutes.",
+        "Cuire le quinoa 12 minutes dans deux fois son volume d'eau salée, puis l'égoutter.",
+        "Faire griller les filets de poulet 6 minutes de chaque côté dans le reste d'huile d'olive et les couper en lamelles.",
+        "Répartir le quinoa dans les bols, ajouter les légumes rôtis et le poulet, puis arroser de jus de citron et parsemer de persil."
+      ] },
+    { id: "d81", name: "Bowl de riz aux crevettes sautées et légumes croquants", tags: ["bowl", "rapide"], minutes: 25,
+      ingredients: [
+        ing("Riz", 300, "g"), ing("Crevettes décortiquées", 300, "g"), ing("Poivrons", 2, "piece"), ing("Carottes", 200, "g"),
+        ing("Concombre", 1, "piece"), ing("Ail", 1, "gousse"), ing("Gingembre", 1, "piece"), ing("Sauce soja", 40, "ml"),
+        ing("Huile d'olive", 25, "ml"), ing("Coriandre fraîche", 1, "bouquet")
+      ],
+      steps: [
+        "Cuire le riz selon le paquet et le répartir dans les bols.",
+        "Émincer les poivrons, les carottes, l'ail et le gingembre, puis les faire sauter 5 minutes dans l'huile d'olive.",
+        "Ajouter les crevettes et la sauce soja, puis cuire 4 minutes jusqu'à ce qu'elles soient roses.",
+        "Ajouter le concombre coupé en fins bâtonnets, parsemer de coriandre ciselée et servir."
+      ] },
+    { id: "d82", name: "Bowl de boulgour, chou-fleur rôti et pois chiches à la sauce yaourt-citron", tags: ["bowl", "vegetarien"], minutes: 35,
+      ingredients: [
+        ing("Boulgour", 300, "g"), ing("Chou-fleur", 1, "piece"), ing("Pois chiches", 1, "boite"), ing("Yaourt nature", 200, "g"),
+        ing("Citron", 1, "piece"), ing("Ail", 1, "gousse"), ing("Paprika", 10, "g"), ing("Huile d'olive", 30, "ml"), ing("Persil frais", 1, "bouquet")
+      ],
+      steps: [
+        "Préchauffer le four à 200 °C et couper le chou-fleur en petits bouquets.",
+        "Mélanger le chou-fleur et les pois chiches égouttés avec le paprika et l'huile d'olive, puis rôtir 25 minutes.",
+        "Cuire le boulgour 12 minutes dans deux fois son volume d'eau salée, puis l'égoutter.",
+        "Mélanger le yaourt avec le jus de citron, l'ail écrasé, du sel et du poivre.",
+        "Répartir le boulgour dans les bols, ajouter le chou-fleur et les pois chiches, napper de sauce et parsemer de persil."
+      ] },
+    { id: "d83", name: "Bowl de riz au saumon fumé, avocat et concombre", tags: ["bowl", "rapide"], minutes: 15,
+      ingredients: [
+        ing("Riz", 300, "g"), ing("Saumon fumé", 200, "g"), ing("Avocat", 2, "piece"), ing("Concombre", 1, "piece"),
+        ing("Carottes", 200, "g"), ing("Citron", 1, "piece"), ing("Huile d'olive", 20, "ml"), ing("Sauce soja", 20, "ml"), ing("Persil frais", 1, "bouquet")
+      ],
+      steps: [
+        "Cuire le riz selon le paquet, l'égoutter et le laisser tiédir.",
+        "Couper le saumon fumé en lanières, l'avocat en tranches, le concombre en dés et les carottes en fins bâtonnets.",
+        "Mélanger le jus de citron, l'huile d'olive et la sauce soja pour faire la sauce.",
+        "Répartir le riz dans les bols, disposer le saumon, l'avocat, le concombre et les carottes, puis napper de sauce et parsemer de persil."
       ] }
   ];
 
@@ -1357,7 +1408,7 @@
     return week;
   }
 
-  const STATE_VERSION = 6;
+  const STATE_VERSION = 7;
 
   function cloneDish(d) {
     return {
@@ -1601,6 +1652,16 @@
     });
   }
 
+  // Ajoute aux plats fournis les nouvelles étiquettes (catégories) parues depuis la sauvegarde.
+  function syncDefaultDishTags(stateObj) {
+    const byId = new Map(DEFAULT_DISHES.map(function (d) { return [d.id, d]; }));
+    stateObj.dishes.forEach(function (d) {
+      const def = byId.get(d.id);
+      if (!def) return;
+      def.tags.forEach(function (t) { if (d.tags.indexOf(t) === -1) d.tags.push(t); });
+    });
+  }
+
   // Convertit une sauvegarde de n'importe quelle ancienne version vers la version actuelle.
   function migrateState(data) {
     if (!data || typeof data !== "object" || !Number.isInteger(data.version)) return null;
@@ -1608,6 +1669,7 @@
     const clean = sanitizeState(data);
     if (data.version < STATE_VERSION) {
       addMissingDefaultDishes(clean);
+      syncDefaultDishTags(clean);
       clean.version = STATE_VERSION;
     }
     return clean;
