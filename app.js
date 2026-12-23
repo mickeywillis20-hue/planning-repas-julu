@@ -52,7 +52,7 @@
 
   // Illustrations (même style) pour les plats fournis et pour les rayons.
   const DISH_IMAGE_IDS = {};
-  for (let n = 1; n <= 184; n++) DISH_IMAGE_IDS["d" + String(n).padStart(2, "0")] = true;
+  for (let n = 1; n <= 194; n++) DISH_IMAGE_IDS["d" + String(n).padStart(2, "0")] = true;
   const PLACEHOLDER_IMAGE = "images/dishes/placeholder.webp";
   // Image de chaque ingrédient fourni (même ordre que /tmp/julu-img/ingredients.txt).
   const INGREDIENT_IMAGE_IDS = {
@@ -187,7 +187,10 @@
     "vin blanc": "i129",
     "biere brune": "i130",
     "cassonade": "i131",
-    "pain d'epices": "i132"
+    "pain d'epices": "i132",
+    "roquefort": "i133",
+    "cornichons": "i134",
+    "echalote": "i135"
   };
   const INGREDIENT_FALLBACK_IMAGE = "images/ingredients/i00.webp";
 
@@ -218,6 +221,7 @@
     { key: "halloween", label: "Halloween" },
     { key: "cookeo", label: "Cookeo" },
     { key: "zelda", label: "Zelda" },
+    { key: "sauce", label: "Sauce" },
     { key: "rapide", label: "Rapide" },
     { key: "pas-cher", label: "Pas cher" },
     { key: "vegetarien", label: "Végétarien" },
@@ -277,6 +281,7 @@
     "Asperges": "Fruits et légumes",
     "Poires": "Fruits et légumes",
     "Navets": "Fruits et légumes",
+    "Échalote": "Fruits et légumes",
     // Viande et poisson
     "Viande hachée de bœuf": "Viande et poisson",
     "Poulet fermier": "Viande et poisson",
@@ -317,6 +322,7 @@
     "Beaufort": "Crèmerie",
     "Cheddar râpé": "Crèmerie",
     "Feta": "Crèmerie",
+    "Roquefort": "Crèmerie",
     "Yaourt nature": "Crèmerie",
     "Pâtes fraîches": "Crèmerie",
     "Saumon fumé": "Crèmerie",
@@ -372,6 +378,7 @@
     "Bière brune": "Épicerie",
     "Cassonade": "Épicerie",
     "Pain d'épices": "Épicerie",
+    "Cornichons": "Épicerie",
     // Surgelés
     "Poisson pané": "Surgelés",
     "Petits pois surgelés": "Surgelés",
@@ -418,6 +425,7 @@
     "Asperges": 0.012,
     "Poires": 0.60,
     "Navets": 0.50,
+    "Échalote": 0.40,
     "Viande hachée de bœuf": 0.013,
     "Poulet fermier": 7.50,
     "Lardons": 0.011,
@@ -456,6 +464,7 @@
     "Beaufort": 0.022,
     "Cheddar râpé": 0.014,
     "Feta": 0.018,
+    "Roquefort": 0.025,
     "Yaourt nature": 0.003,
     "Pâtes fraîches": 0.004,
     "Saumon fumé": 0.035,
@@ -510,6 +519,7 @@
     "Bière brune": 0.003,
     "Cassonade": 0.002,
     "Pain d'épices": 0.20,
+    "Cornichons": 0.25,
     "Poisson pané": 0.65,
     "Petits pois surgelés": 0.0028,
     "Haricots verts surgelés": 0.003,
@@ -2574,6 +2584,108 @@
         "Passer les filets de colin dans la farine, puis dans les œufs battus, puis dans la chapelure.",
         "Poser les filets sur la plaque et arroser d'un filet d'huile d'olive.",
         "Cuire 15 minutes au four à 200 °C et servir avec des quartiers de citron."
+      ] },
+    { id: "d185", name: "Sauce béchamel", tags: ["sauce", "rapide", "pas-cher", "vegetarien"], minutes: 15,
+      ingredients: [
+        ing("Beurre", 40, "g"), ing("Farine", 40, "g"), ing("Lait", 500, "ml")
+      ],
+      steps: [
+        "Faire fondre le beurre dans une casserole à feu doux.",
+        "Ajouter la farine et mélanger 1 minute sans laisser colorer.",
+        "Verser le lait petit à petit en fouettant, puis cuire 5 minutes jusqu'à épaississement.",
+        "Saler, poivrer et servir avec des légumes, des pâtes ou un gratin."
+      ] },
+    { id: "d186", name: "Sauce au poivre", tags: ["sauce", "rapide"], minutes: 10,
+      ingredients: [
+        ing("Échalote", 2, "piece"), ing("Beurre", 20, "g"), ing("Crème fraîche", 200, "ml"), ing("Bouillon cube", 1, "piece")
+      ],
+      steps: [
+        "Émincer finement les échalotes et les faire revenir dans le beurre 2 minutes.",
+        "Ajouter le bouillon et 100 ml d'eau, puis laisser réduire 3 minutes.",
+        "Verser la crème fraîche et poivrer généreusement au moulin.",
+        "Laisser épaissir 3 minutes à feu doux et servir avec une viande grillée."
+      ] },
+    { id: "d187", name: "Sauce Roquefort", tags: ["sauce", "rapide", "vegetarien"], minutes: 10,
+      ingredients: [
+        ing("Roquefort", 150, "g"), ing("Crème fraîche", 200, "ml"), ing("Beurre", 20, "g"), ing("Lait", 100, "ml")
+      ],
+      steps: [
+        "Faire fondre le beurre dans une casserole à feu doux.",
+        "Ajouter la crème fraîche et le lait, puis mélanger.",
+        "Émietter le Roquefort et l'ajouter, puis chauffer 5 minutes sans faire bouillir.",
+        "Poivrer et servir avec des pommes de terre, des pâtes ou du pain grillé."
+      ] },
+    { id: "d188", name: "Sauce tartare", tags: ["sauce", "rapide", "vegetarien"], minutes: 10,
+      ingredients: [
+        ing("Œufs", 1, "piece"), ing("Moutarde", 20, "g"), ing("Huile de tournesol", 200, "ml"),
+        ing("Cornichons", 6, "piece"), ing("Échalote", 1, "piece"), ing("Persil frais", 1, "bouquet"), ing("Citron", 1, "piece")
+      ],
+      steps: [
+        "Mélanger le jaune d'œuf avec la moutarde dans un bol.",
+        "Verser l'huile en filet tout en fouettant jusqu'à obtenir une mayonnaise ferme.",
+        "Ajouter les cornichons et l'échalote coupés en petits dés, le persil haché et le jus de citron.",
+        "Saler, poivrer et servir avec du poisson ou des frites."
+      ] },
+    { id: "d189", name: "Sauce à la moutarde", tags: ["sauce", "rapide", "pas-cher"], minutes: 10,
+      ingredients: [
+        ing("Échalote", 1, "piece"), ing("Beurre", 20, "g"), ing("Moutarde", 30, "g"), ing("Crème fraîche", 200, "ml"), ing("Bouillon cube", 1, "piece")
+      ],
+      steps: [
+        "Faire revenir l'échalote émincée dans le beurre 2 minutes.",
+        "Ajouter le bouillon et 100 ml d'eau, puis laisser réduire 2 minutes.",
+        "Ajouter la moutarde et la crème fraîche, puis cuire 3 minutes à feu doux.",
+        "Saler, poivrer et servir avec une viande ou du poisson."
+      ] },
+    { id: "d190", name: "Sauce tomate maison", tags: ["sauce", "pas-cher", "vegetarien"], minutes: 30,
+      ingredients: [
+        ing("Tomates concassées", 2, "boite400"), ing("Oignons", 2, "piece"), ing("Ail", 2, "gousse"),
+        ing("Huile d'olive", 30, "ml"), ing("Sucre", 10, "g"), ing("Herbes de Provence", 10, "g"), ing("Basilic frais", 1, "bouquet")
+      ],
+      steps: [
+        "Émincer les oignons et l'ail, puis les faire revenir dans l'huile d'olive 5 minutes.",
+        "Ajouter les tomates concassées, le sucre et les herbes de Provence.",
+        "Laisser mijoter 20 minutes à feu doux.",
+        "Ajouter le basilic ciselé, saler, poivrer et mixer si tu veux une sauce lisse."
+      ] },
+    { id: "d191", name: "Sauce bourguignonne", tags: ["sauce", "avance"], minutes: 45,
+      ingredients: [
+        ing("Vin rouge", 300, "ml"), ing("Oignons", 2, "piece"), ing("Champignons de Paris", 200, "g"),
+        ing("Lardons", 100, "g"), ing("Farine", 20, "g"), ing("Beurre", 20, "g"), ing("Bouillon cube", 1, "piece"), ing("Herbes de Provence", 5, "g")
+      ],
+      steps: [
+        "Faire revenir les lardons, les oignons émincés et les champignons dans le beurre 5 minutes.",
+        "Ajouter la farine, mélanger, puis verser le vin rouge, le bouillon et 100 ml d'eau.",
+        "Ajouter les herbes et laisser mijoter 30 minutes à feu doux.",
+        "Saler, poivrer et servir avec une viande ou des pommes de terre."
+      ] },
+    { id: "d192", name: "Vinaigrette à la moutarde", tags: ["sauce", "rapide", "vegetarien", "pas-cher"], minutes: 5,
+      ingredients: [
+        ing("Huile d'olive", 100, "ml"), ing("Vinaigre balsamique", 40, "ml"), ing("Moutarde", 15, "g"), ing("Miel", 10, "g"), ing("Ail", 1, "gousse")
+      ],
+      steps: [
+        "Mélanger la moutarde, le miel et le vinaigre balsamique dans un bol.",
+        "Ajouter l'ail haché, puis verser l'huile d'olive en filet en fouettant.",
+        "Saler, poivrer et servir sur une salade."
+      ] },
+    { id: "d193", name: "Mayonnaise maison", tags: ["sauce", "rapide", "vegetarien", "pas-cher"], minutes: 10,
+      ingredients: [
+        ing("Œufs", 1, "piece"), ing("Moutarde", 20, "g"), ing("Huile de tournesol", 250, "ml"), ing("Vinaigre balsamique", 10, "ml"), ing("Citron", 1, "piece")
+      ],
+      steps: [
+        "Mettre le jaune d'œuf et la moutarde dans un bol et fouetter.",
+        "Verser l'huile en mince filet tout en fouettant sans s'arrêter.",
+        "Quand la mayonnaise est ferme, ajouter le vinaigre et le jus de citron.",
+        "Saler, poivrer et réserver au frais."
+      ] },
+    { id: "d194", name: "Sauce hollandaise", tags: ["sauce", "vegetarien"], minutes: 15,
+      ingredients: [
+        ing("Beurre", 200, "g"), ing("Œufs", 3, "piece"), ing("Citron", 1, "piece")
+      ],
+      steps: [
+        "Faire fondre le beurre doucement et écumer la mousse blanche.",
+        "Mettre les jaunes d'œufs dans un bol avec 1 cuillère à soupe d'eau et le jus d'un demi-citron.",
+        "Placer le bol au-dessus d'une casserole d'eau frémissante et fouetter jusqu'à ce que le mélange épaississe.",
+        "Ajouter le beurre fondu en filet en fouettant, saler, poivrer et servir avec du poisson ou des légumes."
       ] }
   ];
 
@@ -2627,7 +2739,7 @@
     return week;
   }
 
-  const STATE_VERSION = 13;
+  const STATE_VERSION = 14;
 
   function cloneDish(d) {
     return {
