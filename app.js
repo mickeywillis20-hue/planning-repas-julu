@@ -1694,6 +1694,15 @@
     return (new Date().getDay() + 6) % 7;
   }
 
+  // Fait défiler la page jusqu'à un élément en laissant la place aux onglets collés en haut.
+  function scrollToWithTabsTop(node, behavior) {
+    if (!node) return;
+    const tabs = document.querySelector(".tabs");
+    const offset = (tabs ? tabs.getBoundingClientRect().height : 0) + 8;
+    const top = node.getBoundingClientRect().top + window.scrollY - offset;
+    window.scrollTo({ top: Math.max(0, top), behavior: behavior || "smooth" });
+  }
+
   // Met en avant le jour d'aujourd'hui : défile jusqu'à lui et le fait clignoter.
   function goToToday() {
     const idx = todayDayIndex();
@@ -1701,7 +1710,7 @@
       const p = posterRefs;
       if (!p) return;
       const poster = p.view.closest(".menu-poster");
-      if (poster) poster.scrollIntoView({ behavior: "smooth", block: "start" });
+      scrollToWithTabsTop(poster, "smooth");
       const col = p.canvas.querySelector('.mp-day[data-day="' + (idx + 1) + '"]');
       if (col && p.scaledW > p.view.clientWidth && p.canvas.offsetWidth) {
         const scale = p.scaledW / p.canvas.offsetWidth;
@@ -1712,7 +1721,7 @@
     } else {
       const dayEl = refs.weekList.querySelector(".day-today");
       if (dayEl) {
-        dayEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        scrollToWithTabsTop(dayEl, "smooth");
         flashToday(dayEl);
       }
     }
@@ -1792,6 +1801,8 @@
   let posterZoom = 1;
   let posterRefs = null;
   let posterObserver = null;
+  // Quand le tableau s'ouvre, on le centre sur la colonne d'aujourd'hui (si le zoom dépasse la largeur de l'écran).
+  let posterCenterTodayPending = false;
 
   function clearPoster() {
     if (posterObserver) {
@@ -1829,6 +1840,16 @@
     p.hint.textContent = scaledW > containerW + 1
       ? "Glisse pour voir le reste. Pince pour zoomer"
       : "Tableau entier. Pince ou utilise + et −";
+    if (posterCenterTodayPending) {
+      posterCenterTodayPending = false;
+      const col = p.canvas.querySelector('.mp-day[data-day="' + (todayDayIndex() + 1) + '"]');
+      if (col && scaledW > containerW + 1) {
+        const center = (col.offsetLeft + col.offsetWidth / 2) * (scaledW / baseW);
+        p.view.scrollLeft = Math.max(0, Math.min(scaledW - containerW, center - containerW / 2));
+      } else {
+        p.view.scrollLeft = 0;
+      }
+    }
   }
 
   // Change le zoom en gardant le même endroit du tableau sous le point de repère (ou au centre).
@@ -3424,7 +3445,11 @@
       { label: "Poisson", value: String(stats.fish) },
       { label: "Rapides", value: String(stats.quick) }
     ];
-    if (stats.hasCost) items.push({ label: "Budget estimé", value: "~" + Math.max(1, Math.round(stats.cost)) + " €" });
+    // Même calcul que la liste de courses, pour afficher le même montant partout.
+    const list = buildList();
+    if (list.hasBudget && list.budget > 0) {
+      items.push({ label: "Budget estimé", value: "~" + Math.max(1, Math.round(list.budget)) + " €" });
+    }
     box.append(
       el("h3", { class: "recap-title", text: "Récap de la semaine" }),
       el("div", { class: "recap-grid" }, items.map(function (it) {
@@ -4349,6 +4374,7 @@
 
     refs.btnWeekView.addEventListener("click", function () {
       state.weekView = state.weekView === "table" ? "cards" : "table";
+      posterCenterTodayPending = state.weekView === "table";
       save();
       renderWeek();
     });
@@ -4451,6 +4477,7 @@
     cacheDom();
     state = loadState();
     posterZoom = state.posterZoom || 1;
+    posterCenterTodayPending = state.weekView === "table";
     EXTRA_RAYONS.forEach(function (r) {
       refs.extraRayon.append(el("option", { value: r, text: r }));
     });
