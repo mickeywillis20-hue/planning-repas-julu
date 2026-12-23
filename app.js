@@ -52,7 +52,7 @@
 
   // Illustrations (même style) pour les plats fournis et pour les rayons.
   const DISH_IMAGE_IDS = {};
-  for (let n = 1; n <= 92; n++) DISH_IMAGE_IDS["d" + String(n).padStart(2, "0")] = true;
+  for (let n = 1; n <= 133; n++) DISH_IMAGE_IDS["d" + String(n).padStart(2, "0")] = true;
   const PLACEHOLDER_IMAGE = "images/dishes/placeholder.webp";
   // Image de chaque ingrédient fourni (même ordre que /tmp/julu-img/ingredients.txt).
   const INGREDIENT_IMAGE_IDS = {
@@ -164,7 +164,10 @@
     "filet de bœuf": "i106",
     "gigot d'agneau": "i107",
     "fraises": "i108",
-    "poudre d'amandes": "i109"
+    "poudre d'amandes": "i109",
+    "noix de saint-jacques": "i110",
+    "dinde": "i111",
+    "asperges": "i115"
   };
   const INGREDIENT_FALLBACK_IMAGE = "images/ingredients/i00.webp";
 
@@ -249,6 +252,8 @@
     "Oranges": "Fruits et légumes",
     "Menthe fraîche": "Fruits et légumes",
     "Fraises": "Fruits et légumes",
+    "Asperges": "Fruits et légumes",
+    "Poires": "Fruits et légumes",
     // Viande et poisson
     "Viande hachée de bœuf": "Viande et poisson",
     "Poulet fermier": "Viande et poisson",
@@ -265,6 +270,9 @@
     "Bœuf à griller": "Viande et poisson",
     "Filet de bœuf": "Viande et poisson",
     "Gigot d'agneau": "Viande et poisson",
+    "Dinde": "Viande et poisson",
+    "Rôti de porc": "Viande et poisson",
+    "Saucisses de Strasbourg": "Viande et poisson",
     // Crèmerie
     "Lait": "Crèmerie",
     "Beurre": "Crèmerie",
@@ -325,12 +333,20 @@
     "Lentilles corail": "Épicerie",
     "Huile de tournesol": "Épicerie",
     "Poudre d'amandes": "Épicerie",
+    "Marrons épluchés": "Épicerie",
+    "Fruits confits": "Épicerie",
+    "Amandes effilées": "Épicerie",
+    "Levure boulangère": "Épicerie",
+    "Sucre glace": "Épicerie",
+    "Pépites de chocolat": "Épicerie",
+    "Perles de sucre": "Épicerie",
     // Surgelés
     "Poisson pané": "Surgelés",
     "Petits pois surgelés": "Surgelés",
     "Haricots verts surgelés": "Surgelés",
     "Épinards surgelés": "Surgelés",
     "Crevettes décortiquées": "Surgelés",
+    "Noix de Saint-Jacques": "Surgelés",
     // Boulangerie
     "Pain de mie": "Boulangerie",
     "Pains burger": "Boulangerie",
@@ -367,6 +383,8 @@
     "Oranges": 0.60,
     "Menthe fraîche": 1.20,
     "Fraises": 0.008,
+    "Asperges": 0.012,
+    "Poires": 0.60,
     "Viande hachée de bœuf": 0.013,
     "Poulet fermier": 7.50,
     "Lardons": 0.011,
@@ -382,6 +400,9 @@
     "Bœuf à griller": 0.018,
     "Filet de bœuf": 0.032,
     "Gigot d'agneau": 0.016,
+    "Dinde": 0.009,
+    "Rôti de porc": 0.011,
+    "Saucisses de Strasbourg": 0.35,
     "Lait": 0.001,
     "Beurre": 0.009,
     "Crème fraîche": 0.0035,
@@ -440,11 +461,19 @@
     "Lentilles corail": 0.003,
     "Huile de tournesol": 0.003,
     "Poudre d'amandes": 0.012,
+    "Marrons épluchés": 0.006,
+    "Fruits confits": 0.018,
+    "Amandes effilées": 0.014,
+    "Levure boulangère": 0.25,
+    "Sucre glace": 0.003,
+    "Pépites de chocolat": 0.009,
+    "Perles de sucre": 0.012,
     "Poisson pané": 0.65,
     "Petits pois surgelés": 0.0028,
     "Haricots verts surgelés": 0.003,
     "Épinards surgelés": 0.003,
     "Crevettes décortiquées": 0.016,
+    "Noix de Saint-Jacques": 0.022,
     "Pain de mie": 1.30,
     "Pains burger": 0.45,
     "Baguettes": 1.00
@@ -1500,20 +1529,465 @@
         "Faire fondre le sucre avec 10 cl d'eau et le jus de citron dans une casserole jusqu'à obtenir un caramel rouge.",
         "Tremper chaque pomme dans le caramel, puis les poser sur une feuille de papier cuisson.",
         "Laisser durcir 30 minutes avant de servir."
+      ] },
+    { id: "d93", name: "Toasts au saumon fumé", tags: ["noel", "rapide"], minutes: 10,
+      ingredients: [
+        ing("Baguettes", 2, "piece"), ing("Saumon fumé", 200, "g"), ing("Crème fraîche", 150, "ml"), ing("Citron", 1, "piece"), ing("Persil frais", 1, "bouquet")
+      ],
+      steps: [
+        "Couper les baguettes en tranches fines et les toaster 3 minutes au four à 200 °C.",
+        "Mélanger la crème fraîche avec le jus de citron et le persil ciselé.",
+        "Étaler la crème sur les toasts et ajouter le saumon fumé coupé en lanières."
+      ] },
+    { id: "d94", name: "Coquilles Saint-Jacques à la crème", tags: ["noel", "avance"], minutes: 30,
+      ingredients: [
+        ing("Noix de Saint-Jacques", 500, "g"), ing("Champignons de Paris", 300, "g"), ing("Crème fraîche", 200, "ml"), ing("Oignons", 2, "piece"),
+        ing("Beurre", 30, "g"), ing("Chapelure", 40, "g"), ing("Persil frais", 1, "bouquet"), ing("Citron", 1, "piece")
+      ],
+      steps: [
+        "Préchauffer le four à 200 °C et émincer les oignons et les champignons.",
+        "Faire revenir les oignons et les champignons 8 minutes dans le beurre, puis ajouter les noix de Saint-Jacques et cuire 3 minutes.",
+        "Ajouter la crème fraîche, le jus de citron et le persil, saler et poivrer.",
+        "Répartir dans des ramequins, parsemer de chapelure et gratiner 10 minutes au four."
+      ] },
+    { id: "d95", name: "Dinde rôtie aux marrons", tags: ["noel", "avance"], minutes: 120,
+      ingredients: [
+        ing("Dinde", 1, "piece"), ing("Marrons épluchés", 400, "g"), ing("Pommes de terre", 800, "g"), ing("Oignons", 2, "piece"),
+        ing("Ail", 2, "gousse"), ing("Beurre", 60, "g"), ing("Herbes de Provence", 10, "g"), ing("Bouillon cube", 1, "piece")
+      ],
+      steps: [
+        "Préchauffer le four à 200 °C et déposer la dinde dans un grand plat.",
+        "Glisser le beurre, l'ail et les herbes sous la peau, puis saler et poivrer.",
+        "Entourer la dinde des pommes de terre coupées en gros morceaux, des oignons et des marrons.",
+        "Arroser d'un verre d'eau avec le bouillon cube et enfourner 1 heure 30 en arrosant toutes les 30 minutes."
+      ] },
+    { id: "d96", name: "Crozets aux champignons et au Beaufort", tags: ["noel", "vegetarien"], minutes: 30,
+      ingredients: [
+        ing("Crozets", 500, "g"), ing("Champignons de Paris", 400, "g"), ing("Beaufort", 150, "g"), ing("Crème fraîche", 250, "ml"),
+        ing("Oignons", 2, "piece"), ing("Ail", 1, "gousse"), ing("Beurre", 20, "g"), ing("Persil frais", 1, "bouquet")
+      ],
+      steps: [
+        "Faire cuire les crozets 15 minutes dans l'eau bouillante salée, puis les égoutter.",
+        "Faire revenir les oignons, l'ail et les champignons émincés 10 minutes dans le beurre.",
+        "Ajouter la crème fraîche et le Beaufort râpé, puis mélanger jusqu'à ce que le fromage fonde.",
+        "Ajouter les crozets, mélanger 2 minutes à feu doux et parsemer de persil."
+      ] },
+    { id: "d97", name: "Truffes au chocolat", tags: ["noel", "dessert", "rapide", "pas-cher"], minutes: 20,
+      ingredients: [
+        ing("Chocolat pâtissier", 250, "g"), ing("Crème fraîche", 120, "ml"), ing("Beurre", 30, "g"), ing("Sucre vanillé", 1, "sachet")
+      ],
+      steps: [
+        "Faire fondre le chocolat avec la crème fraîche et le beurre à feu doux, puis ajouter le sucre vanillé.",
+        "Couvrir et mettre au frais 2 heures jusqu'à ce que la préparation soit ferme.",
+        "Former de petites boules avec les mains et les poser sur du papier cuisson.",
+        "Garder au frais jusqu'au moment de servir."
+      ] },
+    { id: "d98", name: "Pain d'épices de Noël", tags: ["noel", "dessert", "gouter"], minutes: 55,
+      ingredients: [
+        ing("Farine", 250, "g"), ing("Miel", 250, "g"), ing("Beurre", 80, "g"), ing("Œufs", 2, "piece"), ing("Sucre", 80, "g"),
+        ing("Lait", 100, "ml"), ing("Levure chimique", 1, "sachet"), ing("Gingembre", 1, "piece"), ing("Sucre vanillé", 1, "sachet")
+      ],
+      steps: [
+        "Préchauffer le four à 170 °C et beurrer un moule à cake.",
+        "Faire fondre le miel avec le beurre et le lait dans une casserole.",
+        "Mélanger la farine, la levure, le sucre, le sucre vanillé et le gingembre râpé, puis ajouter les œufs et le mélange au miel.",
+        "Verser dans le moule et cuire 40 minutes au four à 170 °C."
+      ] },
+    { id: "d99", name: "Cake de Noël aux fruits confits", tags: ["noel", "dessert", "gouter"], minutes: 60,
+      ingredients: [
+        ing("Farine", 250, "g"), ing("Beurre", 180, "g"), ing("Sucre", 150, "g"), ing("Œufs", 4, "piece"),
+        ing("Fruits confits", 200, "g"), ing("Levure chimique", 1, "sachet"), ing("Sucre vanillé", 1, "sachet")
+      ],
+      steps: [
+        "Préchauffer le four à 170 °C et beurrer un moule à cake.",
+        "Battre le beurre mou avec le sucre et le sucre vanillé, puis ajouter les œufs un par un.",
+        "Ajouter la farine et la levure, puis les fruits confits coupés en dés.",
+        "Verser dans le moule et cuire 45 minutes au four à 170 °C."
+      ] },
+    { id: "d100", name: "Mendiants au chocolat", tags: ["noel", "dessert", "rapide"], minutes: 15,
+      ingredients: [
+        ing("Chocolat pâtissier", 200, "g"), ing("Amandes effilées", 100, "g"), ing("Fruits confits", 80, "g")
+      ],
+      steps: [
+        "Faire griller les amandes effilées 3 minutes à la poêle sèche.",
+        "Faire fondre le chocolat au bain-marie et déposer de petits tas sur du papier cuisson.",
+        "Ajouter les amandes grillées et les fruits confits coupés en dés sur chaque tas.",
+        "Laisser durcir 30 minutes au frais avant de servir."
+      ] },
+    { id: "d101", name: "Œufs mimosa", tags: ["paques", "rapide", "pas-cher"], minutes: 20,
+      ingredients: [
+        ing("Œufs", 8, "piece"), ing("Moutarde", 20, "g"), ing("Crème fraîche", 100, "ml"), ing("Persil frais", 1, "bouquet"), ing("Salade verte", 1, "piece")
+      ],
+      steps: [
+        "Faire cuire les œufs 9 minutes dans l'eau bouillante, puis les rafraîchir et les écaler.",
+        "Couper les œufs en deux, sortir les jaunes et les écraser à la fourchette.",
+        "Mélanger les jaunes avec la moutarde, la crème fraîche et le persil ciselé, saler et poivrer.",
+        "Remplir les blancs de cette préparation et servir sur un lit de salade."
+      ] },
+    { id: "d102", name: "Asperges rôties au parmesan", tags: ["paques", "vegetarien", "rapide"], minutes: 20,
+      ingredients: [
+        ing("Asperges", 500, "g"), ing("Parmesan râpé", 60, "g"), ing("Huile d'olive", 25, "ml"), ing("Citron", 1, "piece"), ing("Ail", 1, "gousse")
+      ],
+      steps: [
+        "Préchauffer le four à 200 °C et laver les asperges.",
+        "Les déposer sur une plaque avec l'huile d'olive, l'ail émincé, du sel et du poivre.",
+        "Rôtir 12 minutes, puis parsemer de parmesan et remettre 4 minutes au four.",
+        "Arroser de jus de citron avant de servir."
+      ] },
+    { id: "d103", name: "Navarin d'agneau aux légumes", tags: ["paques", "avance"], minutes: 90,
+      ingredients: [
+        ing("Gigot d'agneau", 1000, "g"), ing("Carottes", 500, "g"), ing("Pommes de terre", 600, "g"), ing("Petits pois surgelés", 300, "g"),
+        ing("Oignons", 2, "piece"), ing("Tomates concassées", 1, "boite400"), ing("Ail", 2, "gousse"), ing("Huile d'olive", 30, "ml"),
+        ing("Bouillon cube", 1, "piece"), ing("Herbes de Provence", 10, "g")
+      ],
+      steps: [
+        "Couper le gigot d'agneau en gros morceaux et les faire dorer dans l'huile d'olive.",
+        "Ajouter les oignons, l'ail et les carottes en rondelles, puis cuire 5 minutes.",
+        "Ajouter les tomates concassées, le bouillon cube, les herbes et un verre d'eau, puis mijoter 45 minutes.",
+        "Ajouter les pommes de terre et les petits pois et poursuivre la cuisson 25 minutes."
+      ] },
+    { id: "d104", name: "Quiche aux asperges et au jambon", tags: ["paques"], minutes: 50,
+      ingredients: [
+        ing("Pâte brisée", 1, "rouleau"), ing("Asperges", 400, "g"), ing("Jambon", 6, "tranche"), ing("Œufs", 4, "piece"),
+        ing("Crème fraîche", 250, "ml"), ing("Lait", 100, "ml"), ing("Fromage râpé", 80, "g")
+      ],
+      steps: [
+        "Préchauffer le four à 200 °C et étaler la pâte brisée dans un moule.",
+        "Couper les asperges en morceaux et les faire cuire 5 minutes à la vapeur.",
+        "Battre les œufs avec la crème fraîche et le lait, puis ajouter le jambon en dés et les asperges.",
+        "Verser sur la pâte, parsemer de fromage râpé et cuire 35 minutes au four."
+      ] },
+    { id: "d105", name: "Brioche de Pâques", tags: ["paques", "gouter"], minutes: 60,
+      ingredients: [
+        ing("Farine", 500, "g"), ing("Œufs", 4, "piece"), ing("Lait", 150, "ml"), ing("Beurre", 120, "g"),
+        ing("Sucre", 100, "g"), ing("Levure boulangère", 1, "sachet"), ing("Sucre vanillé", 1, "sachet")
+      ],
+      steps: [
+        "Délayer la levure dans le lait tiède et laisser reposer 10 minutes.",
+        "Mélanger la farine, le sucre, le sucre vanillé et les œufs, puis ajouter le lait et le beurre mou.",
+        "Pétrir 10 minutes et laisser lever 1 heure dans un endroit tiède.",
+        "Façonner des boules, les poser dans un moule et laisser lever encore 30 minutes.",
+        "Badigeonner d'un œuf battu et cuire 25 minutes au four à 180 °C."
+      ] },
+    { id: "d106", name: "Mousse au citron", tags: ["paques", "dessert", "rapide"], minutes: 20,
+      ingredients: [
+        ing("Œufs", 4, "piece"), ing("Sucre", 150, "g"), ing("Citron", 3, "piece"), ing("Beurre", 80, "g"), ing("Crème fraîche", 150, "ml")
+      ],
+      steps: [
+        "Râper le zeste d'un citron et presser les trois citrons.",
+        "Faire fondre le beurre dans une casserole avec le jus de citron, le zeste et le sucre.",
+        "Ajouter les œufs battus et cuire doucement en fouettant jusqu'à ce que la crème épaississe, puis laisser refroidir.",
+        "Ajouter la crème fraîche, mélanger et mettre au frais 1 heure avant de servir."
+      ] },
+    { id: "d107", name: "Salade croquante aux œufs durs", tags: ["paques", "rapide", "pas-cher"], minutes: 20,
+      ingredients: [
+        ing("Salade verte", 1, "piece"), ing("Œufs", 6, "piece"), ing("Tomates", 4, "piece"), ing("Concombre", 1, "piece"),
+        ing("Baguettes", 1, "piece"), ing("Moutarde", 20, "g"), ing("Huile d'olive", 30, "ml"), ing("Vinaigre balsamique", 15, "ml")
+      ],
+      steps: [
+        "Faire cuire les œufs 9 minutes dans l'eau bouillante, puis les écaler et les couper en quartiers.",
+        "Couper la baguette en dés et les faire griller 5 minutes au four à 200 °C.",
+        "Laver la salade, les tomates et le concombre, puis les couper en morceaux.",
+        "Mélanger la moutarde, l'huile d'olive et le vinaigre, puis assaisonner la salade et ajouter les œufs et les croûtons."
+      ] },
+    { id: "d108", name: "Rôti de porc aux herbes", tags: ["paques", "avance"], minutes: 75,
+      ingredients: [
+        ing("Rôti de porc", 800, "g"), ing("Pommes de terre", 1000, "g"), ing("Oignons", 2, "piece"), ing("Ail", 3, "gousse"),
+        ing("Moutarde", 30, "g"), ing("Herbes de Provence", 10, "g"), ing("Huile d'olive", 30, "ml"), ing("Beurre", 30, "g")
+      ],
+      steps: [
+        "Préchauffer le four à 200 °C et badigeonner le rôti de moutarde, d'ail écrasé et d'herbes.",
+        "Déposer le rôti dans un plat avec les oignons et les pommes de terre coupées en quartiers.",
+        "Arroser d'huile d'olive, ajouter le beurre et un verre d'eau.",
+        "Enfourner 1 heure en arrosant toutes les 20 minutes."
+      ] },
+    { id: "d109", name: "Mini-pizzas au jambon et au fromage", tags: ["anniversaire", "rapide"], minutes: 20,
+      ingredients: [
+        ing("Pâte à pizza", 2, "rouleau"), ing("Coulis de tomate", 300, "ml"), ing("Mozzarella", 3, "piece"), ing("Jambon", 8, "tranche"),
+        ing("Olives noires dénoyautées", 1, "boite"), ing("Huile d'olive", 10, "ml")
+      ],
+      steps: [
+        "Préchauffer le four à 220 °C et découper les pâtes à pizza en petits ronds.",
+        "Poser les ronds sur des plaques huilées et les napper de coulis de tomate.",
+        "Répartir la mozzarella en dés, le jambon en morceaux et les olives.",
+        "Cuire 12 minutes au four à 220 °C et servir chaud."
+      ] },
+    { id: "d110", name: "Nuggets de poulet maison", tags: ["anniversaire", "rapide"], minutes: 25,
+      ingredients: [
+        ing("Filets de poulet", 600, "g"), ing("Chapelure", 120, "g"), ing("Farine", 60, "g"), ing("Œufs", 2, "piece"),
+        ing("Paprika", 10, "g"), ing("Huile d'olive", 40, "ml")
+      ],
+      steps: [
+        "Couper les filets de poulet en morceaux et les aplatir légèrement.",
+        "Préparer trois assiettes avec la farine, les œufs battus et la chapelure mélangée au paprika.",
+        "Passer chaque morceau dans la farine, puis dans l'œuf, puis dans la chapelure.",
+        "Faire dorer les nuggets 8 minutes dans l'huile d'olive en les retournant, puis les égoutter sur du papier absorbant."
+      ] },
+    { id: "d111", name: "Club sandwich au poulet", tags: ["anniversaire", "rapide"], minutes: 25,
+      ingredients: [
+        ing("Pain de mie", 1, "paquet"), ing("Filets de poulet", 500, "g"), ing("Jambon", 4, "tranche"), ing("Emmental en tranches", 4, "tranche"),
+        ing("Salade verte", 1, "piece"), ing("Tomates", 2, "piece"), ing("Crème fraîche", 100, "ml"), ing("Moutarde", 15, "g"), ing("Huile d'olive", 15, "ml")
+      ],
+      steps: [
+        "Cuire les filets de poulet 6 minutes de chaque côté dans l'huile d'olive, puis les couper en lamelles.",
+        "Mélanger la crème fraîche avec la moutarde pour faire la sauce.",
+        "Toaster les tranches de pain de mie et les tartiner de sauce.",
+        "Monter les sandwichs avec la salade, les tomates, le jambon, l'emmental et le poulet, puis les couper en triangles."
+      ] },
+    { id: "d112", name: "Roulés au jambon et à l'emmental", tags: ["anniversaire", "rapide", "pas-cher"], minutes: 10,
+      ingredients: [
+        ing("Jambon", 8, "tranche"), ing("Emmental en tranches", 8, "tranche"), ing("Salade verte", 1, "piece")
+      ],
+      steps: [
+        "Poser une tranche d'emmental sur chaque tranche de jambon.",
+        "Rouler les tranches bien serrées et les maintenir avec un petit pic si besoin.",
+        "Couper les roulés en deux et les servir sur un lit de salade."
+      ] },
+    { id: "d113", name: "Cupcakes à la vanille", tags: ["anniversaire", "dessert", "gouter"], minutes: 40,
+      ingredients: [
+        ing("Farine", 200, "g"), ing("Beurre", 120, "g"), ing("Sucre", 150, "g"), ing("Œufs", 2, "piece"),
+        ing("Lait", 100, "ml"), ing("Levure chimique", 1, "sachet"), ing("Sucre glace", 150, "g"), ing("Sucre vanillé", 1, "sachet")
+      ],
+      steps: [
+        "Préchauffer le four à 180 °C et poser des caissettes en papier dans un moule à muffins.",
+        "Battre le beurre mou avec le sucre et le sucre vanillé, puis ajouter les œufs, la farine, la levure et le lait.",
+        "Remplir les caissettes aux trois quarts et cuire 20 minutes au four à 180 °C.",
+        "Mélanger le sucre glace avec un peu d'eau pour faire un glaçage et en napper les cupcakes refroidis."
+      ] },
+    { id: "d114", name: "Muffins aux pépites de chocolat", tags: ["anniversaire", "dessert", "gouter", "rapide"], minutes: 35,
+      ingredients: [
+        ing("Farine", 250, "g"), ing("Œufs", 2, "piece"), ing("Sucre", 120, "g"), ing("Beurre", 100, "g"),
+        ing("Lait", 120, "ml"), ing("Levure chimique", 1, "sachet"), ing("Pépites de chocolat", 150, "g")
+      ],
+      steps: [
+        "Préchauffer le four à 180 °C et poser des caissettes dans un moule à muffins.",
+        "Mélanger la farine, la levure et le sucre, puis ajouter les œufs, le beurre fondu et le lait.",
+        "Ajouter les pépites de chocolat et mélanger délicatement.",
+        "Remplir les caissettes et cuire 22 minutes au four à 180 °C."
+      ] },
+    { id: "d115", name: "Cookies aux pépites de chocolat", tags: ["anniversaire", "dessert", "gouter", "rapide"], minutes: 25,
+      ingredients: [
+        ing("Farine", 250, "g"), ing("Beurre", 120, "g"), ing("Sucre", 120, "g"), ing("Œufs", 1, "piece"),
+        ing("Pépites de chocolat", 150, "g"), ing("Levure chimique", 1, "sachet"), ing("Sucre vanillé", 1, "sachet")
+      ],
+      steps: [
+        "Préchauffer le four à 180 °C et recouvrir une plaque de papier cuisson.",
+        "Mélanger le beurre mou avec le sucre et le sucre vanillé, puis ajouter l'œuf, la farine et la levure.",
+        "Ajouter les pépites de chocolat et former des petits tas sur la plaque.",
+        "Cuire 12 minutes au four à 180 °C et laisser refroidir."
+      ] },
+    { id: "d116", name: "Moelleux au chocolat", tags: ["anniversaire", "dessert", "rapide"], minutes: 25,
+      ingredients: [
+        ing("Chocolat pâtissier", 200, "g"), ing("Beurre", 120, "g"), ing("Œufs", 4, "piece"), ing("Sucre", 120, "g"), ing("Farine", 60, "g")
+      ],
+      steps: [
+        "Préchauffer le four à 200 °C et beurrer des ramequins.",
+        "Faire fondre le chocolat avec le beurre à feu doux.",
+        "Battre les œufs avec le sucre, ajouter la farine puis le chocolat fondu.",
+        "Verser dans les ramequins et cuire 10 minutes au four à 200 °C."
+      ] },
+    { id: "d117", name: "Galette des rois aux pommes", tags: ["galette-des-rois", "dessert", "gouter"], minutes: 50,
+      ingredients: [
+        ing("Pâte feuilletée", 2, "rouleau"), ing("Pommes", 5, "piece"), ing("Poudre d'amandes", 150, "g"), ing("Beurre", 100, "g"),
+        ing("Sucre", 120, "g"), ing("Œufs", 3, "piece")
+      ],
+      steps: [
+        "Préchauffer le four à 200 °C et éplucher les pommes, puis les couper en fines tranches.",
+        "Mélanger la poudre d'amandes, le beurre mou, le sucre et 2 œufs pour faire la frangipane.",
+        "Étaler la frangipane sur le premier rouleau de pâte, ajouter les pommes et recouvrir du second rouleau.",
+        "Souder les bords, badigeonner avec l'œuf battu et cuire 30 minutes au four à 200 °C."
+      ] },
+    { id: "d118", name: "Galette des rois au chocolat", tags: ["galette-des-rois", "dessert", "gouter"], minutes: 50,
+      ingredients: [
+        ing("Pâte feuilletée", 2, "rouleau"), ing("Chocolat pâtissier", 150, "g"), ing("Poudre d'amandes", 150, "g"), ing("Beurre", 100, "g"),
+        ing("Sucre", 100, "g"), ing("Œufs", 3, "piece")
+      ],
+      steps: [
+        "Préchauffer le four à 200 °C et faire fondre le chocolat au bain-marie.",
+        "Mélanger la poudre d'amandes, le beurre mou, le sucre et 2 œufs, puis ajouter le chocolat fondu.",
+        "Étaler cette crème sur le premier rouleau de pâte et recouvrir du second.",
+        "Souder les bords, badigeonner avec l'œuf battu et cuire 30 minutes au four à 200 °C."
+      ] },
+    { id: "d119", name: "Galette des rois poire et chocolat", tags: ["galette-des-rois", "dessert"], minutes: 50,
+      ingredients: [
+        ing("Pâte feuilletée", 2, "rouleau"), ing("Poires", 4, "piece"), ing("Chocolat pâtissier", 120, "g"), ing("Poudre d'amandes", 120, "g"),
+        ing("Beurre", 80, "g"), ing("Sucre", 80, "g"), ing("Œufs", 2, "piece")
+      ],
+      steps: [
+        "Préchauffer le four à 200 °C et éplucher les poires, puis les couper en dés.",
+        "Faire fondre le chocolat et le mélanger avec la poudre d'amandes, le beurre mou, le sucre et les œufs.",
+        "Étaler la crème sur un rouleau de pâte, ajouter les poires et recouvrir du second rouleau.",
+        "Souder les bords et cuire 30 minutes au four à 200 °C."
+      ] },
+    { id: "d120", name: "Galette bretonne à la frangipane", tags: ["galette-des-rois", "dessert", "gouter"], minutes: 45,
+      ingredients: [
+        ing("Pâte brisée", 1, "rouleau"), ing("Poudre d'amandes", 150, "g"), ing("Beurre", 100, "g"), ing("Sucre", 120, "g"),
+        ing("Œufs", 3, "piece"), ing("Sucre vanillé", 1, "sachet")
+      ],
+      steps: [
+        "Préchauffer le four à 180 °C et garnir un moule avec la pâte brisée.",
+        "Mélanger la poudre d'amandes, le beurre mou, le sucre, le sucre vanillé et 2 œufs.",
+        "Verser la préparation sur la pâte et lisser la surface.",
+        "Badigeonner avec l'œuf battu et cuire 30 minutes au four à 180 °C."
+      ] },
+    { id: "d121", name: "Brioche des rois aux fruits confits", tags: ["galette-des-rois", "gouter"], minutes: 70,
+      ingredients: [
+        ing("Farine", 500, "g"), ing("Œufs", 4, "piece"), ing("Lait", 150, "ml"), ing("Beurre", 120, "g"),
+        ing("Sucre", 80, "g"), ing("Levure boulangère", 1, "sachet"), ing("Fruits confits", 150, "g"), ing("Sucre vanillé", 1, "sachet")
+      ],
+      steps: [
+        "Délayer la levure dans le lait tiède et laisser reposer 10 minutes.",
+        "Mélanger la farine, le sucre, le sucre vanillé et les œufs, puis ajouter le lait et le beurre mou.",
+        "Pétrir 10 minutes, ajouter les fruits confits et laisser lever 1 heure.",
+        "Façonner une couronne, poser la fève et laisser lever encore 30 minutes.",
+        "Badigeonner d'un œuf battu et cuire 25 minutes au four à 180 °C."
+      ] },
+    { id: "d122", name: "Couronne des rois aux perles de sucre", tags: ["galette-des-rois", "gouter"], minutes: 65,
+      ingredients: [
+        ing("Farine", 500, "g"), ing("Œufs", 4, "piece"), ing("Lait", 150, "ml"), ing("Beurre", 100, "g"),
+        ing("Sucre", 100, "g"), ing("Levure boulangère", 1, "sachet"), ing("Perles de sucre", 50, "g")
+      ],
+      steps: [
+        "Délayer la levure dans le lait tiède et laisser reposer 10 minutes.",
+        "Mélanger la farine, le sucre et les œufs, puis ajouter le lait et le beurre mou.",
+        "Pétrir 10 minutes et laisser lever 1 heure dans un endroit tiède.",
+        "Façonner une couronne, laisser lever 30 minutes, puis badigeonner d'œuf et parsemer de perles de sucre.",
+        "Cuire 25 minutes au four à 180 °C."
+      ] },
+    { id: "d123", name: "Galette des rois au citron", tags: ["galette-des-rois", "dessert"], minutes: 50,
+      ingredients: [
+        ing("Pâte feuilletée", 2, "rouleau"), ing("Poudre d'amandes", 150, "g"), ing("Sucre", 120, "g"), ing("Beurre", 100, "g"),
+        ing("Œufs", 3, "piece"), ing("Citron", 2, "piece")
+      ],
+      steps: [
+        "Préchauffer le four à 200 °C et râper le zeste d'un citron.",
+        "Mélanger la poudre d'amandes, le beurre mou, le sucre, 2 œufs, le zeste et le jus d'un citron.",
+        "Étaler cette crème sur un rouleau de pâte et recouvrir du second.",
+        "Souder les bords, badigeonner avec l'œuf battu et cuire 30 minutes au four à 200 °C."
+      ] },
+    { id: "d124", name: "Galette des rois au miel et aux amandes", tags: ["galette-des-rois", "dessert", "gouter"], minutes: 50,
+      ingredients: [
+        ing("Pâte feuilletée", 2, "rouleau"), ing("Poudre d'amandes", 180, "g"), ing("Miel", 80, "g"), ing("Beurre", 100, "g"),
+        ing("Sucre", 80, "g"), ing("Œufs", 2, "piece"), ing("Amandes effilées", 30, "g")
+      ],
+      steps: [
+        "Préchauffer le four à 200 °C.",
+        "Mélanger la poudre d'amandes, le beurre mou, le sucre, le miel et les œufs.",
+        "Étaler la crème sur un rouleau de pâte, recouvrir du second et souder les bords.",
+        "Badigeonner d'un peu de lait, parsemer d'amandes effilées et cuire 30 minutes au four à 200 °C."
+      ] },
+    { id: "d125", name: "Tarte des rois à l'orange", tags: ["galette-des-rois", "dessert"], minutes: 50,
+      ingredients: [
+        ing("Pâte feuilletée", 2, "rouleau"), ing("Poudre d'amandes", 150, "g"), ing("Oranges", 3, "piece"), ing("Sucre", 140, "g"),
+        ing("Beurre", 100, "g"), ing("Œufs", 3, "piece")
+      ],
+      steps: [
+        "Préchauffer le four à 200 °C et prélever le zeste d'une orange.",
+        "Mélanger la poudre d'amandes, le beurre mou, le sucre, 2 œufs, le zeste et le jus d'une demi-orange.",
+        "Étaler la crème sur un rouleau de pâte, ajouter les oranges coupées en fines rondelles et recouvrir du second rouleau.",
+        "Souder les bords, badigeonner avec l'œuf battu et cuire 30 minutes au four à 200 °C."
+      ] },
+    { id: "d126", name: "Soupe de potiron et carottes au lait de coco", tags: ["halloween", "soupe", "vegetarien", "pas-cher"], minutes: 35,
+      ingredients: [
+        ing("Potiron", 800, "g"), ing("Carottes", 300, "g"), ing("Oignons", 2, "piece"), ing("Lait de coco", 400, "ml"),
+        ing("Bouillon cube", 2, "piece"), ing("Huile d'olive", 15, "ml"), ing("Curry", 5, "g")
+      ],
+      steps: [
+        "Éplucher et couper le potiron et les carottes, puis émincer les oignons.",
+        "Faire revenir les oignons dans l'huile d'olive avec le curry, puis ajouter le potiron et les carottes.",
+        "Ajouter les bouillons cubes et 80 cl d'eau, puis cuire 20 minutes.",
+        "Ajouter le lait de coco, mixer la soupe et servir bien chaud."
+      ] },
+    { id: "d127", name: "Doigts de sorcière", tags: ["halloween", "rapide"], minutes: 25,
+      ingredients: [
+        ing("Pâte feuilletée", 1, "rouleau"), ing("Saucisses de Strasbourg", 12, "piece"), ing("Amandes effilées", 40, "g"),
+        ing("Moutarde", 20, "g"), ing("Œufs", 1, "piece")
+      ],
+      steps: [
+        "Préchauffer le four à 200 °C et découper la pâte feuilletée en bandes.",
+        "Badigeonner les bandes de moutarde et enrouler chaque saucisse dedans en laissant dépasser le bout.",
+        "Poser une amande effilée au bout de chaque doigt pour faire l'ongle et badigeonner d'œuf battu.",
+        "Cuire 15 minutes au four à 200 °C et servir chaud."
+      ] },
+    { id: "d128", name: "Toasts fantômes", tags: ["halloween", "rapide", "vegetarien"], minutes: 15,
+      ingredients: [
+        ing("Pain de mie", 1, "paquet"), ing("Fromage râpé", 150, "g"), ing("Crème fraîche", 100, "ml"), ing("Olives noires dénoyautées", 1, "boite")
+      ],
+      steps: [
+        "Préchauffer le four à 200 °C et poser les tranches de pain de mie sur une plaque.",
+        "Mélanger la crème fraîche avec le fromage râpé et étaler sur les tranches.",
+        "Découper des olives en petits morceaux et les poser sur le fromage pour faire les yeux et la bouche des fantômes.",
+        "Cuire 8 minutes au four à 200 °C."
+      ] },
+    { id: "d129", name: "Bouchées de potiron gratinées", tags: ["halloween", "vegetarien", "pas-cher"], minutes: 40,
+      ingredients: [
+        ing("Potiron", 800, "g"), ing("Crème fraîche", 150, "ml"), ing("Fromage râpé", 100, "g"), ing("Œufs", 3, "piece"), ing("Ail", 2, "gousse")
+      ],
+      steps: [
+        "Préchauffer le four à 200 °C et couper le potiron en cubes.",
+        "Faire cuire le potiron 15 minutes à la vapeur avec l'ail, puis l'écraser à la fourchette.",
+        "Mélanger la purée avec la crème fraîche, les œufs et le fromage râpé.",
+        "Répartir dans des petits ramequins et gratiner 20 minutes au four."
+      ] },
+    { id: "d130", name: "Muffins d'Halloween au chocolat", tags: ["halloween", "dessert", "gouter", "rapide"], minutes: 35,
+      ingredients: [
+        ing("Chocolat pâtissier", 150, "g"), ing("Beurre", 100, "g"), ing("Œufs", 3, "piece"), ing("Sucre", 120, "g"),
+        ing("Farine", 200, "g"), ing("Levure chimique", 1, "sachet"), ing("Pépites de chocolat", 100, "g")
+      ],
+      steps: [
+        "Préchauffer le four à 180 °C et poser des caissettes dans un moule à muffins.",
+        "Faire fondre le chocolat avec le beurre, puis mélanger avec les œufs et le sucre.",
+        "Ajouter la farine et la levure, puis les pépites de chocolat.",
+        "Remplir les caissettes et cuire 20 minutes au four à 180 °C."
+      ] },
+    { id: "d131", name: "Gâteau d'Halloween au potiron", tags: ["halloween", "dessert", "gouter"], minutes: 60,
+      ingredients: [
+        ing("Potiron", 500, "g"), ing("Œufs", 4, "piece"), ing("Sucre", 180, "g"), ing("Farine", 250, "g"),
+        ing("Beurre", 120, "g"), ing("Levure chimique", 1, "sachet"), ing("Sucre vanillé", 2, "sachet")
+      ],
+      steps: [
+        "Préchauffer le four à 180 °C et beurrer un moule à gâteau.",
+        "Faire cuire le potiron 15 minutes à la vapeur, puis l'écraser en purée et le laisser refroidir.",
+        "Battre les œufs avec le sucre et le sucre vanillé, puis ajouter la purée, la farine, la levure et le beurre fondu.",
+        "Verser dans le moule et cuire 40 minutes au four à 180 °C."
+      ] },
+    { id: "d132", name: "Brownies monstres au chocolat", tags: ["halloween", "dessert", "gouter"], minutes: 40,
+      ingredients: [
+        ing("Chocolat pâtissier", 200, "g"), ing("Beurre", 150, "g"), ing("Œufs", 4, "piece"), ing("Sucre", 180, "g"),
+        ing("Farine", 100, "g"), ing("Pépites de chocolat", 80, "g")
+      ],
+      steps: [
+        "Préchauffer le four à 180 °C et beurrer un moule carré.",
+        "Faire fondre le chocolat avec le beurre, puis mélanger avec le sucre et les œufs.",
+        "Ajouter la farine et les pépites de chocolat, puis verser dans le moule.",
+        "Cuire 25 minutes au four à 180 °C et couper en carrés après refroidissement."
+      ] },
+    { id: "d133", name: "Compote de potiron et pommes", tags: ["halloween", "dessert", "pas-cher"], minutes: 30,
+      ingredients: [
+        ing("Potiron", 500, "g"), ing("Pommes", 4, "piece"), ing("Sucre", 80, "g"), ing("Citron", 1, "piece")
+      ],
+      steps: [
+        "Éplucher le potiron et les pommes, puis les couper en morceaux.",
+        "Les mettre dans une casserole avec le sucre, le jus de citron et un verre d'eau.",
+        "Faire cuire 20 minutes à feu doux, puis mixer la compote.",
+        "Servir tiède ou bien frais."
       ] }
   ];
 
   // Menus de fêtes : les recettes de chaque fête, avec leur place dans le menu.
   const FESTES = [
     { key: "noel", label: "Noël", desc: "Le menu du réveillon.", menu: [
+      { role: "Entrée", dishId: "d93" },
       { role: "Plat", dishId: "d84" },
       { role: "Dessert", dishId: "d85" }
     ] },
     { key: "paques", label: "Pâques", desc: "Le déjeuner de Pâques.", menu: [
+      { role: "Entrée", dishId: "d101" },
       { role: "Plat", dishId: "d86" },
       { role: "Dessert", dishId: "d87" }
     ] },
     { key: "anniversaire", label: "Anniversaire", desc: "Le menu des anniversaires.", menu: [
+      { role: "Entrée", dishId: "d112" },
       { role: "Plat", dishId: "d88" },
       { role: "Dessert", dishId: "d89" }
     ] },
@@ -1521,6 +1995,7 @@
       { role: "Dessert", dishId: "d90" }
     ] },
     { key: "halloween", label: "Halloween", desc: "Le menu monstrueux.", menu: [
+      { role: "Entrée", dishId: "d127" },
       { role: "Plat", dishId: "d91" },
       { role: "Dessert", dishId: "d92" }
     ] }
@@ -1549,7 +2024,7 @@
     return week;
   }
 
-  const STATE_VERSION = 8;
+  const STATE_VERSION = 9;
 
   function cloneDish(d) {
     return {
