@@ -52,7 +52,7 @@
 
   // Illustrations (même style) pour les plats fournis et pour les rayons.
   const DISH_IMAGE_IDS = {};
-  for (let n = 1; n <= 174; n++) DISH_IMAGE_IDS["d" + String(n).padStart(2, "0")] = true;
+  for (let n = 1; n <= 184; n++) DISH_IMAGE_IDS["d" + String(n).padStart(2, "0")] = true;
   const PLACEHOLDER_IMAGE = "images/dishes/placeholder.webp";
   // Image de chaque ingrédient fourni (même ordre que /tmp/julu-img/ingredients.txt).
   const INGREDIENT_IMAGE_IDS = {
@@ -180,9 +180,14 @@
     "saucisses de strasbourg": "i122",
     "navets": "i123",
     "epaule de veau": "i124",
+    "cotes de porc": "i125",
+    "epaule d'agneau": "i126",
     "lentilles vertes": "i127",
     "vin rouge": "i128",
-    "vin blanc": "i129"
+    "vin blanc": "i129",
+    "biere brune": "i130",
+    "cassonade": "i131",
+    "pain d'epices": "i132"
   };
   const INGREDIENT_FALLBACK_IMAGE = "images/ingredients/i00.webp";
 
@@ -2460,6 +2465,115 @@
         "Ajouter la bière, la cassonade, le bouillon, le vinaigre et 200 ml d'eau, puis porter à frémissement.",
         "Tartiner les tranches de pain d'épices de moutarde et les poser sur la viande, côté moutarde vers le bas.",
         "Couvrir et laisser mijoter 2 heures à feu doux. Servir avec des frites ou des pommes de terre vapeur."
+      ] },
+    { id: "d175", name: "Omelette aux légumes", tags: ["zelda", "rapide", "vegetarien", "pas-cher"], minutes: 15,
+      ingredients: [
+        ing("Œufs", 6, "piece"), ing("Courgettes", 1, "piece"), ing("Poivrons", 1, "piece"), ing("Oignons", 1, "piece"),
+        ing("Huile d'olive", 20, "ml"), ing("Fromage râpé", 60, "g"), ing("Persil frais", 1, "bouquet")
+      ],
+      steps: [
+        "Battre les œufs avec le fromage râpé, le persil, du sel et du poivre.",
+        "Couper les courgettes, le poivron et l'oignon en petits dés, puis les faire revenir 5 minutes dans l'huile d'olive.",
+        "Verser les œufs battus sur les légumes et cuire 5 minutes à feu doux.",
+        "Plier l'omelette en deux et servir chaud."
+      ] },
+    { id: "d176", name: "Brochette de champignons", tags: ["zelda", "rapide", "vegetarien", "pas-cher"], minutes: 15,
+      ingredients: [
+        ing("Champignons de Paris", 500, "g"), ing("Ail", 2, "gousse"), ing("Persil frais", 1, "bouquet"),
+        ing("Huile d'olive", 30, "ml"), ing("Citron", 1, "piece")
+      ],
+      steps: [
+        "Laver les champignons et les enfiler sur des piques à brochette.",
+        "Mélanger l'huile d'olive, l'ail haché, le persil et le jus de citron.",
+        "Badigeonner les brochettes de marinade et les faire griller 10 minutes à la poêle en les retournant.",
+        "Servir chaud avec un peu de citron."
+      ] },
+    { id: "d177", name: "Soupe de poisson", tags: ["zelda", "soupe"], minutes: 30,
+      ingredients: [
+        ing("Filets de colin", 500, "g"), ing("Tomates concassées", 1, "boite400"), ing("Oignons", 2, "piece"),
+        ing("Ail", 2, "gousse"), ing("Bouillon cube", 1, "piece"), ing("Riz", 100, "g"), ing("Huile d'olive", 20, "ml"), ing("Persil frais", 1, "bouquet")
+      ],
+      steps: [
+        "Faire revenir les oignons et l'ail dans l'huile d'olive 3 minutes.",
+        "Ajouter les tomates concassées, le bouillon et 1 litre d'eau, puis porter à ébullition.",
+        "Ajouter le riz et les filets de colin coupés en morceaux, puis cuire 15 minutes à feu doux.",
+        "Parsemer de persil et servir bien chaud."
+      ] },
+    { id: "d178", name: "Poisson braisé au beurre citronné", tags: ["zelda", "rapide"], minutes: 20,
+      ingredients: [
+        ing("Filets de colin", 600, "g"), ing("Citron", 1, "piece"), ing("Beurre", 40, "g"),
+        ing("Ail", 1, "gousse"), ing("Persil frais", 1, "bouquet")
+      ],
+      steps: [
+        "Faire fondre le beurre dans une poêle avec l'ail haché.",
+        "Faire dorer les filets de colin 4 minutes de chaque côté.",
+        "Arroser du jus de citron et parsemer de persil.",
+        "Servir aussitôt avec du riz ou des pommes de terre."
+      ] },
+    { id: "d179", name: "Viande braisée au miel", tags: ["zelda", "avance"], minutes: 90,
+      ingredients: [
+        ing("Bœuf à braiser", 800, "g"), ing("Miel", 50, "g"), ing("Oignons", 2, "piece"), ing("Carottes", 3, "piece"),
+        ing("Moutarde", 20, "g"), ing("Bouillon cube", 1, "piece"), ing("Huile d'olive", 20, "ml"), ing("Herbes de Provence", 10, "g")
+      ],
+      steps: [
+        "Couper la viande en cubes et les carottes en rondelles.",
+        "Faire dorer la viande et les oignons dans l'huile d'olive 5 minutes.",
+        "Ajouter le miel, la moutarde, les carottes, le bouillon, les herbes et 300 ml d'eau.",
+        "Couvrir et laisser mijoter 1 heure 15 à feu doux, puis servir chaud."
+      ] },
+    { id: "d180", name: "Riz pilaf aux petits légumes", tags: ["zelda", "vegetarien", "pas-cher", "rapide"], minutes: 25,
+      ingredients: [
+        ing("Riz", 300, "g"), ing("Carottes", 2, "piece"), ing("Petits pois surgelés", 200, "g"),
+        ing("Oignons", 1, "piece"), ing("Bouillon cube", 2, "piece"), ing("Beurre", 30, "g")
+      ],
+      steps: [
+        "Faire revenir l'oignon émincé et les carottes en petits dés dans le beurre 3 minutes.",
+        "Ajouter le riz et mélanger 1 minute.",
+        "Ajouter les petits pois, les bouillons et 600 ml d'eau.",
+        "Couvrir et cuire 15 minutes à feu doux, puis servir."
+      ] },
+    { id: "d181", name: "Crêpe au sucre", tags: ["zelda", "dessert", "gouter", "rapide"], minutes: 20,
+      ingredients: [
+        ing("Farine", 200, "g"), ing("Œufs", 3, "piece"), ing("Lait", 400, "ml"), ing("Beurre", 30, "g"), ing("Sucre", 60, "g")
+      ],
+      steps: [
+        "Mélanger la farine, les œufs, le lait, le sucre et le beurre fondu pour obtenir une pâte lisse.",
+        "Laisser reposer la pâte 10 minutes.",
+        "Cuire les crêpes à la poêle chaude beurrée, 1 minute par face.",
+        "Saupoudrer de sucre et plier en triangle."
+      ] },
+    { id: "d182", name: "Gâteau pommes-miel", tags: ["zelda", "dessert", "gouter"], minutes: 55,
+      ingredients: [
+        ing("Pommes", 3, "piece"), ing("Farine", 250, "g"), ing("Miel", 120, "g"), ing("Œufs", 3, "piece"),
+        ing("Beurre", 120, "g"), ing("Levure chimique", 1, "sachet"), ing("Sucre vanillé", 1, "sachet")
+      ],
+      steps: [
+        "Préchauffer le four à 180 °C et beurrer un moule à gâteau.",
+        "Battre les œufs avec le miel et le sucre vanillé, puis ajouter le beurre fondu, la farine et la levure.",
+        "Éplucher les pommes, les couper en dés et les ajouter à la pâte.",
+        "Verser dans le moule et cuire 35 minutes au four à 180 °C."
+      ] },
+    { id: "d183", name: "Légumes sautés au beurre", tags: ["zelda", "rapide", "vegetarien", "pas-cher"], minutes: 20,
+      ingredients: [
+        ing("Carottes", 3, "piece"), ing("Courgettes", 2, "piece"), ing("Poivrons", 1, "piece"),
+        ing("Oignons", 1, "piece"), ing("Beurre", 30, "g"), ing("Herbes de Provence", 5, "g")
+      ],
+      steps: [
+        "Éplucher les carottes et couper tous les légumes en fines lamelles.",
+        "Faire fondre le beurre dans une grande poêle et ajouter les carottes et l'oignon.",
+        "Après 5 minutes, ajouter les courgettes et le poivron, puis cuire 8 minutes en remuant.",
+        "Ajouter les herbes de Provence, saler, poivrer et servir."
+      ] },
+    { id: "d184", name: "Poisson pané croustillant", tags: ["zelda", "rapide", "pas-cher"], minutes: 25,
+      ingredients: [
+        ing("Filets de colin", 600, "g"), ing("Œufs", 2, "piece"), ing("Farine", 100, "g"),
+        ing("Chapelure", 150, "g"), ing("Huile d'olive", 30, "ml"), ing("Citron", 1, "piece")
+      ],
+      steps: [
+        "Préchauffer le four à 200 °C et huiler une plaque.",
+        "Passer les filets de colin dans la farine, puis dans les œufs battus, puis dans la chapelure.",
+        "Poser les filets sur la plaque et arroser d'un filet d'huile d'olive.",
+        "Cuire 15 minutes au four à 200 °C et servir avec des quartiers de citron."
       ] }
   ];
 
@@ -2513,7 +2627,7 @@
     return week;
   }
 
-  const STATE_VERSION = 12;
+  const STATE_VERSION = 13;
 
   function cloneDish(d) {
     return {

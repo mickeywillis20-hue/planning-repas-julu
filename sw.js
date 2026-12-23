@@ -3,7 +3,7 @@
    Stratégie : le cache d'abord (démarrage immédiat, même sans réseau),
    puis mise à jour de la copie en arrière-plan quand le réseau répond. */
 
-const CACHE_NAME = "julu-repas-v21";
+const CACHE_NAME = "julu-repas-v22";
 
 const ASSETS = [
   "./",
@@ -109,7 +109,17 @@ const ASSETS = [
   "./images/dishes/d172.webp",
   "./images/dishes/d173.webp",
   "./images/dishes/d174.webp",
+  "./images/dishes/d175.webp",
+  "./images/dishes/d176.webp",
+  "./images/dishes/d177.webp",
+  "./images/dishes/d178.webp",
+  "./images/dishes/d179.webp",
   "./images/dishes/d18.webp",
+  "./images/dishes/d180.webp",
+  "./images/dishes/d181.webp",
+  "./images/dishes/d182.webp",
+  "./images/dishes/d183.webp",
+  "./images/dishes/d184.webp",
   "./images/dishes/d19.webp",
   "./images/dishes/d20.webp",
   "./images/dishes/d21.webp",
@@ -238,10 +248,15 @@ const ASSETS = [
   "./images/ingredients/i122.webp",
   "./images/ingredients/i123.webp",
   "./images/ingredients/i124.webp",
+  "./images/ingredients/i125.webp",
+  "./images/ingredients/i126.webp",
   "./images/ingredients/i127.webp",
   "./images/ingredients/i128.webp",
   "./images/ingredients/i129.webp",
   "./images/ingredients/i13.webp",
+  "./images/ingredients/i130.webp",
+  "./images/ingredients/i131.webp",
+  "./images/ingredients/i132.webp",
   "./images/ingredients/i14.webp",
   "./images/ingredients/i15.webp",
   "./images/ingredients/i16.webp",
