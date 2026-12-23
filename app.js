@@ -52,7 +52,7 @@
 
   // Illustrations (même style) pour les plats fournis et pour les rayons.
   const DISH_IMAGE_IDS = {};
-  for (let n = 1; n <= 173; n++) DISH_IMAGE_IDS["d" + String(n).padStart(2, "0")] = true;
+  for (let n = 1; n <= 174; n++) DISH_IMAGE_IDS["d" + String(n).padStart(2, "0")] = true;
   const PLACEHOLDER_IMAGE = "images/dishes/placeholder.webp";
   // Image de chaque ingrédient fourni (même ordre que /tmp/julu-img/ingredients.txt).
   const INGREDIENT_IMAGE_IDS = {
@@ -179,7 +179,10 @@
     "perles de sucre": "i121",
     "saucisses de strasbourg": "i122",
     "navets": "i123",
-    "epaule de veau": "i124"
+    "epaule de veau": "i124",
+    "lentilles vertes": "i127",
+    "vin rouge": "i128",
+    "vin blanc": "i129"
   };
   const INGREDIENT_FALLBACK_IMAGE = "images/ingredients/i00.webp";
 
@@ -361,6 +364,9 @@
     "Lentilles vertes": "Épicerie",
     "Vin rouge": "Épicerie",
     "Vin blanc": "Épicerie",
+    "Bière brune": "Épicerie",
+    "Cassonade": "Épicerie",
+    "Pain d'épices": "Épicerie",
     // Surgelés
     "Poisson pané": "Surgelés",
     "Petits pois surgelés": "Surgelés",
@@ -496,6 +502,9 @@
     "Lentilles vertes": 0.003,
     "Vin rouge": 0.004,
     "Vin blanc": 0.004,
+    "Bière brune": 0.003,
+    "Cassonade": 0.002,
+    "Pain d'épices": 0.20,
     "Poisson pané": 0.65,
     "Petits pois surgelés": 0.0028,
     "Haricots verts surgelés": 0.003,
@@ -2438,6 +2447,19 @@
         "Badigeonner les filets de colin avec cette marinade.",
         "Faire griller les filets 8 minutes à la poêle, en les retournant à mi-cuisson.",
         "Ajouter une noisette de beurre et servir avec le reste de citron."
+      ] },
+    { id: "d174", name: "Carbonade flamande", tags: ["avance", "pas-cher"], minutes: 165,
+      ingredients: [
+        ing("Bœuf à braiser", 1000, "g"), ing("Oignons", 4, "piece"), ing("Bière brune", 500, "ml"), ing("Cassonade", 30, "g"),
+        ing("Pain d'épices", 4, "tranche"), ing("Moutarde", 20, "g"), ing("Vinaigre balsamique", 20, "ml"),
+        ing("Farine", 30, "g"), ing("Beurre", 30, "g"), ing("Bouillon cube", 1, "piece")
+      ],
+      steps: [
+        "Éplucher et émincer les oignons. Couper le bœuf en gros cubes.",
+        "Faire revenir les oignons dans le beurre 10 minutes à feu doux, puis ajouter la viande et la farine et mélanger 2 minutes.",
+        "Ajouter la bière, la cassonade, le bouillon, le vinaigre et 200 ml d'eau, puis porter à frémissement.",
+        "Tartiner les tranches de pain d'épices de moutarde et les poser sur la viande, côté moutarde vers le bas.",
+        "Couvrir et laisser mijoter 2 heures à feu doux. Servir avec des frites ou des pommes de terre vapeur."
       ] }
   ];
 
@@ -2491,7 +2513,7 @@
     return week;
   }
 
-  const STATE_VERSION = 11;
+  const STATE_VERSION = 12;
 
   function cloneDish(d) {
     return {
