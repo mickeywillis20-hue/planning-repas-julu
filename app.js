@@ -52,7 +52,7 @@
 
   // Illustrations (même style) pour les plats fournis et pour les rayons.
   const DISH_IMAGE_IDS = {};
-  for (let n = 1; n <= 194; n++) DISH_IMAGE_IDS["d" + String(n).padStart(2, "0")] = true;
+  for (let n = 1; n <= 195; n++) DISH_IMAGE_IDS["d" + String(n).padStart(2, "0")] = true;
   const PLACEHOLDER_IMAGE = "images/dishes/placeholder.webp";
   // Image de chaque ingrédient fourni (même ordre que /tmp/julu-img/ingredients.txt).
   const INGREDIENT_IMAGE_IDS = {
@@ -2686,6 +2686,19 @@
         "Mettre les jaunes d'œufs dans un bol avec 1 cuillère à soupe d'eau et le jus d'un demi-citron.",
         "Placer le bol au-dessus d'une casserole d'eau frémissante et fouetter jusqu'à ce que le mélange épaississe.",
         "Ajouter le beurre fondu en filet en fouettant, saler, poivrer et servir avec du poisson ou des légumes."
+      ] },
+    { id: "d195", name: "Carbonade flamande au Cookeo", tags: ["cookeo"], minutes: 75,
+      ingredients: [
+        ing("Bœuf à braiser", 1000, "g"), ing("Oignons", 4, "piece"), ing("Bière brune", 500, "ml"), ing("Cassonade", 30, "g"),
+        ing("Pain d'épices", 4, "tranche"), ing("Moutarde", 20, "g"), ing("Vinaigre balsamique", 20, "ml"),
+        ing("Farine", 30, "g"), ing("Beurre", 30, "g"), ing("Bouillon cube", 1, "piece")
+      ],
+      steps: [
+        "Éplucher et émincer les oignons. Couper le bœuf en gros cubes.",
+        "Mode Dorer : faire revenir les oignons dans le beurre 5 minutes, puis ajouter la viande et la farine et mélanger 2 minutes.",
+        "Ajouter la bière, la cassonade, le bouillon, le vinaigre et 100 ml d'eau.",
+        "Tartiner les tranches de pain d'épices de moutarde et les poser sur la viande, côté moutarde vers le bas.",
+        "Cuisson sous pression 40 minutes, puis mélanger et servir avec des frites ou des pommes de terre vapeur."
       ] }
   ];
 
@@ -2739,7 +2752,7 @@
     return week;
   }
 
-  const STATE_VERSION = 14;
+  const STATE_VERSION = 15;
 
   function cloneDish(d) {
     return {
