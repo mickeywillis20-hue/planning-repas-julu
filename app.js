@@ -53,6 +53,7 @@
   // Illustrations (même style) pour les plats fournis et pour les rayons.
   const DISH_IMAGE_IDS = {};
   for (let n = 1; n <= 325; n++) DISH_IMAGE_IDS["d" + String(n).padStart(2, "0")] = true;
+  ["d02","d03","d05","d07","d10","d15","d16","d17","d24","d45","d50","d53","d68","d69","d70","d77","d103","d166","d174","d201","d203","d205","d210"].forEach(function (id) { delete DISH_IMAGE_IDS[id]; });
   const PLACEHOLDER_IMAGE = "images/dishes/placeholder.webp";
   // Image de chaque ingrédient fourni (même ordre que /tmp/julu-img/ingredients.txt).
   const INGREDIENT_IMAGE_IDS = {
@@ -191,7 +192,27 @@
     "roquefort": "i133",
     "cornichons": "i134",
     "echalote": "i135",
-    "comte": "i136"
+    "comte": "i136",
+    "endives": "i137",
+    "choucroute": "i138",
+    "pousses de soja": "i139",
+    "moules": "i140",
+    "calamars": "i141",
+    "filets de truite": "i142",
+    "morue": "i143",
+    "lapin": "i144",
+    "gnocchis": "i145",
+    "ricotta": "i146",
+    "mascarpone": "i147",
+    "vermicelles de riz": "i148",
+    "cumin": "i149",
+    "cacahuetes": "i150",
+    "cannelloni": "i151",
+    "polenta": "i152",
+    "boudoirs": "i153",
+    "cafe": "i154",
+    "flocons d'avoine": "i155",
+    "pains naan": "i156"
   };
   const INGREDIENT_FALLBACK_IMAGE = "images/ingredients/i00.webp";
 
@@ -3822,6 +3843,111 @@
         "Mélanger la farine, les œufs, le sucre et le sucre vanillé.",
         "Ajouter le lait petit à petit en fouettant, puis le beurre fondu.",
         "Cuire les crêpes 1 minute de chaque côté dans une poêle légèrement huilée."
+      ] },
+    { id: "d326", name: "Smoothie bowl aux fruits rouges", tags: ["petit-dejeuner", "rapide", "vegetarien", "pas-cher"], minutes: 10,
+      ingredients: [
+        ing("Bananes", 1, "piece"), ing("Fraises", 150, "g"), ing("Yaourt nature", 150, "g"), ing("Flocons d'avoine", 40, "g"), ing("Miel", 20, "g"), ing("Amandes effilées", 20, "g")
+      ],
+      steps: [
+        "Mixer la banane, les fraises et le yaourt nature jusqu'à consistance lisse.",
+        "Verser dans un bol et ajouter les flocons d'avoine, le miel et les amandes effilées."
+      ] },
+    { id: "d327", name: "Gaufres liégeoises", tags: ["petit-dejeuner", "gouter", "dessert"], minutes: 40,
+      ingredients: [
+        ing("Farine", 250, "g"), ing("Levure boulangère", 1, "sachet"), ing("Lait", 100, "ml"), ing("Œufs", 2, "piece"), ing("Beurre", 100, "g"), ing("Sucre", 30, "g"), ing("Sucre vanillé", 1, "sachet")
+      ],
+      steps: [
+        "Délayer la levure dans le lait tiède. Ajouter la farine, les œufs, le beurre fondu et les sucres.",
+        "Laisser reposer la pâte 30 minutes, puis cuire dans le gaufrier jusqu'à coloration."
+      ] },
+    { id: "d328", name: "Œufs brouillés au saumon", tags: ["petit-dejeuner", "rapide"], minutes: 15,
+      ingredients: [
+        ing("Œufs", 4, "piece"), ing("Saumon fumé", 100, "g"), ing("Beurre", 20, "g"), ing("Crème fraîche", 50, "ml"), ing("Pain de mie", 4, "tranche"), ing("Persil frais", 1, "bouquet")
+      ],
+      steps: [
+        "Faire fondre le beurre, ajouter les œufs battus et cuire à feu doux en remuant.",
+        "Ajouter la crème fraîche et le saumon fumé coupé en lanières, puis le persil.",
+        "Servir sur le pain de mie grillé."
+      ] },
+    { id: "d329", name: "Granola maison", tags: ["petit-dejeuner", "vegetarien"], minutes: 30,
+      ingredients: [
+        ing("Flocons d'avoine", 300, "g"), ing("Miel", 80, "g"), ing("Huile de tournesol", 40, "ml"), ing("Amandes effilées", 50, "g"), ing("Pépites de chocolat", 50, "g")
+      ],
+      steps: [
+        "Mélanger les flocons d'avoine, le miel et l'huile de tournesol.",
+        "Étaler sur une plaque et cuire 20 minutes à 160 °C en remuant à mi-cuisson.",
+        "Ajouter les amandes et les pépites de chocolat une fois refroidi."
+      ] },
+    { id: "d330", name: "Omelette aux champignons", tags: ["petit-dejeuner", "rapide", "vegetarien"], minutes: 20,
+      ingredients: [
+        ing("Œufs", 4, "piece"), ing("Champignons de Paris", 200, "g"), ing("Beurre", 20, "g"), ing("Fromage râpé", 50, "g"), ing("Persil frais", 1, "bouquet")
+      ],
+      steps: [
+        "Faire revenir les champignons émincés dans le beurre.",
+        "Verser les œufs battus, cuire à feu doux, ajouter le fromage râpé.",
+        "Plier l'omelette et parsemer de persil."
+      ] },
+    { id: "d331", name: "Crêpes au citron", tags: ["petit-dejeuner", "gouter", "dessert", "rapide", "vegetarien"], minutes: 30,
+      ingredients: [
+        ing("Farine", 250, "g"), ing("Œufs", 3, "piece"), ing("Lait", 500, "ml"), ing("Sucre", 40, "g"), ing("Citron", 1, "piece"), ing("Beurre", 30, "g"), ing("Huile de tournesol", 20, "ml")
+      ],
+      steps: [
+        "Mélanger la farine, les œufs et le sucre, puis ajouter le lait et le beurre fondu.",
+        "Cuire les crêpes dans une poêle huilée.",
+        "Servir avec le jus et le zeste du citron."
+      ] },
+    { id: "d332", name: "Curry de pois chiches", tags: ["vegetarien", "rapide"], minutes: 35,
+      ingredients: [
+        ing("Pois chiches", 400, "g"), ing("Oignons", 1, "piece"), ing("Ail", 2, "gousse"), ing("Tomates concassées", 400, "g"), ing("Lait de coco", 200, "ml"), ing("Curry", 10, "g"), ing("Huile de tournesol", 20, "ml")
+      ],
+      steps: [
+        "Faire revenir l'oignon et l'ail dans l'huile, ajouter le curry.",
+        "Ajouter les pois chiches égouttés et les tomates concassées, cuire 15 minutes.",
+        "Ajouter le lait de coco et cuire encore 10 minutes."
+      ] },
+    { id: "d333", name: "Tacos au poulet", tags: ["rapide"], minutes: 35,
+      ingredients: [
+        ing("Filets de poulet", 400, "g"), ing("Tortillas", 8, "piece"), ing("Poivrons", 2, "piece"), ing("Oignons", 1, "piece"), ing("Fromage râpé", 100, "g"), ing("Crème fraîche", 100, "ml"), ing("Salade verte", 1, "piece")
+      ],
+      steps: [
+        "Couper le poulet en lanières et le faire sauter avec l'oignon et les poivrons.",
+        "Réchauffer les tortillas, garnir de poulet, de fromage râpé, de crème et de salade."
+      ] },
+    { id: "d334", name: "Ratatouille", tags: ["vegetarien", "avance"], minutes: 50,
+      ingredients: [
+        ing("Aubergines", 1, "piece"), ing("Courgettes", 2, "piece"), ing("Poivrons", 2, "piece"), ing("Tomates", 4, "piece"), ing("Oignons", 1, "piece"), ing("Ail", 2, "gousse"), ing("Huile d'olive", 40, "ml"), ing("Herbes de Provence", 10, "g")
+      ],
+      steps: [
+        "Couper tous les légumes en dés.",
+        "Faire revenir l'oignon et l'ail, ajouter les légumes et les herbes de Provence.",
+        "Cuire à feu doux 40 minutes en remuant de temps en temps."
+      ] },
+    { id: "d335", name: "Gratin de courgettes", tags: ["vegetarien"], minutes: 45,
+      ingredients: [
+        ing("Courgettes", 800, "g"), ing("Crème fraîche", 200, "ml"), ing("Fromage râpé", 100, "g"), ing("Œufs", 2, "piece"), ing("Ail", 1, "gousse"), ing("Huile d'olive", 20, "ml")
+      ],
+      steps: [
+        "Couper les courgettes en rondelles et les faire revenir dans l'huile.",
+        "Mélanger la crème, les œufs, l'ail et le fromage râpé.",
+        "Disposer les courgettes dans un plat, verser la préparation et cuire 30 minutes à 180 °C."
+      ] },
+    { id: "d336", name: "Burger maison", tags: ["rapide"], minutes: 30,
+      ingredients: [
+        ing("Steak haché", 4, "piece"), ing("Pains burger", 4, "piece"), ing("Emmental en tranches", 4, "tranche"), ing("Salade verte", 1, "piece"), ing("Tomates", 2, "piece"), ing("Oignons", 1, "piece"), ing("Moutarde", 20, "g")
+      ],
+      steps: [
+        "Cuire les steaks hachés à la poêle selon la cuisson désirée.",
+        "Toaster les pains burger, tartiner de moutarde.",
+        "Assembler avec le steak, le fromage, la salade, la tomate et l'oignon."
+      ] },
+    { id: "d337", name: "Salade niçoise", tags: ["pas-cher"], minutes: 30,
+      ingredients: [
+        ing("Thon en conserve", 2, "boite"), ing("Œufs", 4, "piece"), ing("Tomates", 3, "piece"), ing("Concombre", 1, "piece"), ing("Olives noires dénoyautées", 100, "g"), ing("Pommes de terre", 300, "g"), ing("Huile d'olive", 40, "ml"), ing("Vinaigre balsamique", 20, "ml")
+      ],
+      steps: [
+        "Cuire les pommes de terre et les œufs, puis les laisser refroidir.",
+        "Couper les tomates, le concombre et les pommes de terre.",
+        "Assembler avec le thon et les olives, assaisonner d'huile et de vinaigre."
       ] }
 
   ];
@@ -3876,7 +4002,7 @@
     return week;
   }
 
-  const STATE_VERSION = 19;
+  const STATE_VERSION = 20;
 
   function cloneDish(d) {
     return {
@@ -3884,7 +4010,8 @@
       tip: typeof d.tip === "string" ? d.tip : "",
       favorite: d.favorite === true,
       steps: d.steps.slice(),
-      ingredients: d.ingredients.map(function (i) { return { name: i.name, qty: i.qty, unit: i.unit, rayon: i.rayon }; })
+      ingredients: d.ingredients.map(function (i) { return { name: i.name, qty: i.qty, unit: i.unit, rayon: i.rayon }; }),
+      customImage: typeof d.customImage === "string" ? d.customImage : ""
     };
   }
 
@@ -4001,7 +4128,8 @@
           ? raw.steps.filter(function (s) { return typeof s === "string" && s.trim(); }).map(function (s) { return s.trim().slice(0, 300); }).slice(0, 20)
           : [];
 
-        clean.dishes.push({ id: id, name: name.slice(0, 80), tags: tags, minutes: minutes, tip: (typeof raw.tip === "string" ? raw.tip.trim().slice(0, 300) : ""), favorite: raw.favorite === true, steps: steps, ingredients: ings, imageId: (typeof raw.imageId === "string" && DISH_IMAGE_IDS[raw.imageId]) ? raw.imageId : "" });
+        const customImage = (typeof raw.customImage === "string" && raw.customImage.startsWith("data:image/")) ? raw.customImage.slice(0, 500000) : "";
+        clean.dishes.push({ id: id, name: name.slice(0, 80), tags: tags, minutes: minutes, tip: (typeof raw.tip === "string" ? raw.tip.trim().slice(0, 300) : ""), favorite: raw.favorite === true, steps: steps, ingredients: ings, imageId: (typeof raw.imageId === "string" && DISH_IMAGE_IDS[raw.imageId]) ? raw.imageId : "", customImage: customImage });
       });
     }
 
@@ -4283,6 +4411,7 @@
 
   // Image d'un plat : illustration fournie pour les plats de base, image choisie, sinon visuel générique.
   function dishImage(dish) {
+    if (dish && typeof dish.customImage === "string" && dish.customImage) return dish.customImage;
     const id = dish && dish.id;
     const chosen = dish && DISH_IMAGE_IDS[dish.imageId] ? dish.imageId : null;
     const pick = chosen || (id && DISH_IMAGE_IDS[id] ? id : null);
@@ -5919,6 +6048,85 @@
       addImageChoice(id, "Image : " + (d ? d.name : id), "images/dishes/" + id + ".webp");
     });
 
+    // Photo du plat (optionnel) : import ou prise de vue, stockée en base64.
+    let customImageData = existing && typeof existing.customImage === "string" ? existing.customImage : "";
+    let lastPhotoFile = null;
+    const photoPreview = el("img", { class: "dish-pick-preview", src: customImageData || "images/dishes/placeholder.webp", alt: "", width: "64", height: "64" });
+    const photoInput = el("input", { type: "file", accept: "image/*", capture: "environment", class: "input" });
+    photoInput.addEventListener("change", function () {
+      const file = photoInput.files && photoInput.files[0];
+      if (!file) return;
+      lastPhotoFile = file;
+      const reader = new FileReader();
+      reader.onload = function (e) { customImageData = e.target.result; photoPreview.src = customImageData; };
+      reader.readAsDataURL(file);
+    });
+    const clearPhotoBtn = el("button", { type: "button", class: "btn" }, "Effacer la photo");
+    clearPhotoBtn.addEventListener("click", function () { customImageData = ""; photoPreview.src = "images/dishes/placeholder.webp"; });
+    const analyzeBtn = el("button", { type: "button", class: "btn" }, "Analyser la photo (IA)");
+    analyzeBtn.addEventListener("click", async function () {
+      const file = lastPhotoFile || (photoInput.files && photoInput.files[0]);
+      if (!file) { showToast("Choisissez d'abord une photo."); return; }
+      let key = "";
+      try { key = localStorage.getItem("julu-openai-key") || ""; } catch (e) { key = ""; }
+      if (!key) {
+        key = window.prompt("Clé API OpenAI (stockée sur cet appareil) :");
+        if (!key) return;
+        key = key.trim();
+        try { localStorage.setItem("julu-openai-key", key); } catch (e) { /* ignore */ }
+      }
+      analyzeBtn.disabled = true;
+      analyzeBtn.textContent = "Analyse...";
+      try {
+        const dataUrl = await new Promise(function (resolve, reject) {
+          const r = new FileReader();
+          r.onload = function () { resolve(r.result); };
+          r.onerror = reject;
+          r.readAsDataURL(file);
+        });
+        const resp = await fetch("https://api.openai.com/v1/chat/completions", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Authorization": "Bearer " + key },
+          body: JSON.stringify({
+            model: "gpt-4o-mini",
+            messages: [{ role: "user", content: [
+              { type: "text", text: "Analyse cette photo de plat et renvoie uniquement un JSON avec: name (string), minutes (number), tags (array parmi: rapide, vegetarien, dessert, soupe, cookeo, zelda, petit-dejeuner), ingredients (array d'objets {name, qty, unit} avec unit parmi g,ml,piece), steps (array de strings). Pas de markdown." },
+              { type: "image_url", image_url: { url: dataUrl } }
+            ]}],
+            max_tokens: 900
+          })
+        });
+        if (!resp.ok) throw new Error("HTTP " + resp.status);
+        const json = await resp.json();
+        const text = json && json.choices && json.choices[0] && json.choices[0].message && json.choices[0].message.content;
+        if (!text) throw new Error("réponse vide");
+        let parsed;
+        try { parsed = JSON.parse(String(text).replace(/```json/g, "").replace(/```/g, "").trim()); } catch (e) { throw new Error("JSON invalide"); }
+        if (parsed.name) nameInput.value = String(parsed.name).slice(0, 70);
+        if (parsed.minutes) minutesInput.value = String(parsed.minutes);
+        if (Array.isArray(parsed.steps)) stepsInput.value = parsed.steps.join("\n");
+        if (Array.isArray(parsed.ingredients)) {
+          while (rows.firstChild) rows.removeChild(rows.firstChild);
+          parsed.ingredients.forEach(function (i) {
+            addRow({ name: i && i.name, qty: i && i.qty, unit: i && i.unit });
+          });
+        }
+        showToast("Analyse terminée. Vérifiez puis enregistrez.");
+      } catch (err) {
+        showToast("Analyse impossible : " + (err && err.message ? err.message : "erreur"));
+      } finally {
+        analyzeBtn.disabled = false;
+        analyzeBtn.textContent = "Analyser la photo (IA)";
+      }
+    });
+    const photoField = el("div", { class: "field" },
+      el("span", { class: "field-label", text: "Photo du plat (optionnel)" }),
+      el("div", { class: "image-pick" }, photoPreview, el("p", { class: "muted small", text: "Importer ou prendre une photo ; elle reste sur cet appareil. Analyse IA optionnelle (clé OpenAI)." })),
+      photoInput,
+      clearPhotoBtn,
+      analyzeBtn
+    );
+
     const rows = el("div", { class: "ing-rows", id: "ing-rows" });
     const errorBox = el("p", { class: "form-error", role: "alert" });
     const datalist = el("datalist", { id: "ingredient-names" },
@@ -5994,6 +6202,7 @@
         ),
         imageGrid
       ),
+      photoField,
       el("div", { class: "field" },
         el("span", { class: "field-label", text: "Étiquettes (facultatif)" }),
         el("div", { class: "chips chips-wrap", role: "group", "aria-label": "Étiquettes du plat" }, tagButtons)
@@ -6094,9 +6303,10 @@
         existing.minutes = minutes;
         existing.steps = steps;
         existing.imageId = chosenImageId;
+        existing.customImage = customImageData;
         saved = existing;
       } else {
-        saved = { id: makeId(), name: name.slice(0, 70), tags: tags, minutes: minutes, favorite: false, steps: steps, ingredients: ings, imageId: chosenImageId };
+        saved = { id: makeId(), name: name.slice(0, 70), tags: tags, minutes: minutes, favorite: false, steps: steps, ingredients: ings, imageId: chosenImageId, customImage: customImageData };
         state.dishes.push(saved);
       }
       save();
