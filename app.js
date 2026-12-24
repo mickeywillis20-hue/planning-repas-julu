@@ -52,7 +52,7 @@
 
   // Illustrations (même style) pour les plats fournis et pour les rayons.
   const DISH_IMAGE_IDS = {};
-  for (let n = 1; n <= 210; n++) DISH_IMAGE_IDS["d" + String(n).padStart(2, "0")] = true;
+  for (let n = 1; n <= 260; n++) DISH_IMAGE_IDS["d" + String(n).padStart(2, "0")] = true;
   const PLACEHOLDER_IMAGE = "images/dishes/placeholder.webp";
   // Image de chaque ingrédient fourni (même ordre que /tmp/julu-img/ingredients.txt).
   const INGREDIENT_IMAGE_IDS = {
@@ -2859,6 +2859,506 @@
         "Le faire cuire 10 minutes à l'eau salée ou à la vapeur, puis l'égoutter.",
         "Faire une béchamel avec le beurre, la farine, le lait et la crème fraîche.",
         "Mettre le chou-fleur dans un plat, napper de béchamel, couvrir de fromage râpé et cuire 20 minutes au four."
+      ] },
+    { id: "d211", name: "Brochette de viande", tags: ["zelda", "rapide", "pas-cher"], minutes: 20,
+      ingredients: [
+        ing("Bœuf à griller", 600, "g"), ing("Oignons", 1, "piece"), ing("Poivrons", 1, "piece"), ing("Huile d'olive", 20, "ml"), ing("Herbes de Provence", 5, "g")
+      ],
+      steps: [
+        "Couper le bœuf, l'oignon et le poivron en morceaux de même taille.",
+        "Les enfiler en alternance sur des piques à brochette.",
+        "Badigeonner d'huile d'olive et parsemer d'herbes de Provence.",
+        "Faire griller 10 minutes à la poêle ou au barbecue en retournant."
+      ] },
+    { id: "d212", name: "Brochette de viande épicée", tags: ["zelda", "rapide"], minutes: 20,
+      ingredients: [
+        ing("Bœuf à griller", 600, "g"), ing("Poivrons", 1, "piece"), ing("Ail", 2, "gousse"), ing("Épices mexicaines", 10, "g"), ing("Huile d'olive", 20, "ml")
+      ],
+      steps: [
+        "Mélanger l'huile d'olive, l'ail haché et les épices mexicaines.",
+        "Couper le bœuf et le poivron en morceaux, puis les mélanger à la marinade.",
+        "Les enfiler sur des piques à brochette.",
+        "Faire griller 10 minutes en retournant, puis servir bien chaud."
+      ] },
+    { id: "d213", name: "Brochette de viande et de champignons", tags: ["zelda", "rapide"], minutes: 20,
+      ingredients: [
+        ing("Bœuf à griller", 500, "g"), ing("Champignons de Paris", 250, "g"), ing("Poivrons", 1, "piece"), ing("Ail", 1, "gousse"), ing("Huile d'olive", 20, "ml"), ing("Herbes de Provence", 5, "g")
+      ],
+      steps: [
+        "Couper le bœuf et le poivron en morceaux et laver les champignons.",
+        "Les enfiler en alternance sur des piques à brochette.",
+        "Badigeonner d'huile d'olive avec l'ail haché et les herbes.",
+        "Faire griller 10 minutes en retournant."
+      ] },
+    { id: "d214", name: "Viande grillée au sel", tags: ["zelda", "rapide", "pas-cher"], minutes: 15,
+      ingredients: [
+        ing("Bœuf à griller", 600, "g"), ing("Ail", 2, "gousse"), ing("Huile d'olive", 10, "ml"), ing("Herbes de Provence", 5, "g")
+      ],
+      steps: [
+        "Frotter la viande avec l'ail coupé en deux.",
+        "Parsemer de gros sel et d'herbes de Provence.",
+        "Saisir la viande 4 minutes de chaque côté dans une poêle chaude.",
+        "Laisser reposer 5 minutes avant de trancher."
+      ] },
+    { id: "d215", name: "Viande marinée", tags: ["zelda", "avance"], minutes: 30,
+      ingredients: [
+        ing("Bœuf à griller", 600, "g"), ing("Sauce soja", 50, "ml"), ing("Miel", 20, "g"), ing("Ail", 2, "gousse"), ing("Gingembre", 1, "piece"), ing("Huile d'olive", 20, "ml")
+      ],
+      steps: [
+        "Mélanger la sauce soja, le miel, l'ail et le gingembre hachés avec l'huile d'olive.",
+        "Couper le bœuf en lamelles et les laisser mariner au moins 15 minutes.",
+        "Égoutter la viande et la faire griller 8 minutes à la poêle.",
+        "Servir avec du riz ou des légumes sautés."
+      ] },
+    { id: "d216", name: "Grillade terre-mer", tags: ["zelda"], minutes: 25,
+      ingredients: [
+        ing("Bœuf à griller", 300, "g"), ing("Crevettes décortiquées", 250, "g"), ing("Ail", 2, "gousse"), ing("Beurre", 30, "g"), ing("Persil frais", 1, "bouquet"), ing("Citron", 1, "piece")
+      ],
+      steps: [
+        "Faire griller le bœuf coupé en morceaux 6 minutes dans le beurre avec l'ail haché.",
+        "Ajouter les crevettes et cuire 4 minutes en remuant.",
+        "Ajouter le persil ciselé et le jus de citron.",
+        "Saler, poivrer et servir aussitôt."
+      ] },
+    { id: "d217", name: "Citrouille farcie à la viande", tags: ["zelda", "avance"], minutes: 70,
+      ingredients: [
+        ing("Potiron", 1000, "g"), ing("Viande hachée de bœuf", 400, "g"), ing("Oignons", 1, "piece"), ing("Ail", 1, "gousse"), ing("Riz", 150, "g"), ing("Tomates concassées", 1, "boite400"), ing("Fromage râpé", 80, "g")
+      ],
+      steps: [
+        "Préchauffer le four à 200 °C. Couper le potiron en deux et retirer les graines.",
+        "Faire revenir la viande hachée avec l'oignon et l'ail, puis ajouter le riz et les tomates.",
+        "Garnir le potiron de cette préparation et parsemer de fromage râpé.",
+        "Cuire 45 minutes au four à 200 °C."
+      ] },
+    { id: "d218", name: "Steak de venaison", tags: ["zelda", "rapide"], minutes: 20,
+      ingredients: [
+        ing("Bœuf à griller", 600, "g"), ing("Beurre", 20, "g"), ing("Ail", 2, "gousse"), ing("Herbes de Provence", 5, "g"), ing("Huile d'olive", 15, "ml")
+      ],
+      steps: [
+        "Sortir la viande du frais 15 minutes avant. Si tu as de la venaison, remplace le bœuf.",
+        "Chauffer l'huile et le beurre dans une poêle avec l'ail et les herbes.",
+        "Saisir les steaks 3 à 4 minutes de chaque côté selon la cuisson voulue.",
+        "Saler, poivrer et laisser reposer 5 minutes avant de servir."
+      ] },
+    { id: "d219", name: "Steak au poivre", tags: ["zelda", "rapide"], minutes: 20,
+      ingredients: [
+        ing("Bœuf à griller", 600, "g"), ing("Échalote", 2, "piece"), ing("Beurre", 20, "g"), ing("Crème fraîche", 150, "ml"), ing("Bouillon cube", 1, "piece")
+      ],
+      steps: [
+        "Saisir les steaks 3 minutes de chaque côté dans le beurre, puis les réserver.",
+        "Faire revenir les échalotes émincées dans la même poêle.",
+        "Ajouter le bouillon et 100 ml d'eau, puis la crème fraîche et beaucoup de poivre.",
+        "Remettre les steaks 1 minute dans la sauce et servir."
+      ] },
+    { id: "d220", name: "Viande vapeur", tags: ["zelda", "rapide"], minutes: 25,
+      ingredients: [
+        ing("Filets de poulet", 600, "g"), ing("Carottes", 2, "piece"), ing("Brocoli", 1, "piece"), ing("Citron", 1, "piece"), ing("Huile d'olive", 20, "ml"), ing("Herbes de Provence", 5, "g")
+      ],
+      steps: [
+        "Couper les filets de poulet en morceaux et les carottes en rondelles.",
+        "Déposer le poulet, les carottes et le brocoli dans un cuit-vapeur.",
+        "Cuire 15 minutes à la vapeur.",
+        "Arroser d'huile d'olive et de jus de citron, parsemer d'herbes et servir."
+      ] },
+    { id: "d221", name: "Boulettes aux champignons", tags: ["zelda", "rapide"], minutes: 25,
+      ingredients: [
+        ing("Viande hachée de bœuf", 500, "g"), ing("Champignons de Paris", 200, "g"), ing("Oignons", 1, "piece"), ing("Œufs", 1, "piece"), ing("Chapelure", 40, "g"), ing("Persil frais", 1, "bouquet"), ing("Huile d'olive", 20, "ml")
+      ],
+      steps: [
+        "Émincer les champignons et l'oignon, puis les faire revenir 5 minutes à la poêle.",
+        "Mélanger la viande hachée avec les champignons, l'œuf, la chapelure et le persil.",
+        "Former des boulettes et les faire dorer 10 minutes dans l'huile d'olive.",
+        "Servir chaud."
+      ] },
+    { id: "d222", name: "Boulettes aux herbes", tags: ["zelda", "rapide", "pas-cher"], minutes: 25,
+      ingredients: [
+        ing("Viande hachée de bœuf", 500, "g"), ing("Oignons", 1, "piece"), ing("Ail", 1, "gousse"), ing("Œufs", 1, "piece"), ing("Chapelure", 40, "g"), ing("Herbes de Provence", 10, "g"), ing("Persil frais", 1, "bouquet"), ing("Huile d'olive", 20, "ml")
+      ],
+      steps: [
+        "Mélanger la viande hachée avec l'oignon et l'ail hachés, l'œuf, la chapelure, les herbes et le persil.",
+        "Former des boulettes régulières.",
+        "Les faire dorer 10 minutes dans l'huile d'olive en les retournant.",
+        "Servir avec du riz ou une salade."
+      ] },
+    { id: "d223", name: "Tourte à la viande", tags: ["zelda", "avance"], minutes: 60,
+      ingredients: [
+        ing("Pâte brisée", 2, "rouleau"), ing("Bœuf à braiser", 600, "g"), ing("Oignons", 2, "piece"), ing("Carottes", 2, "piece"), ing("Champignons de Paris", 200, "g"), ing("Bouillon cube", 1, "piece"), ing("Farine", 20, "g"), ing("Beurre", 20, "g")
+      ],
+      steps: [
+        "Couper le bœuf en petits dés et les légumes en morceaux.",
+        "Faire revenir la viande dans le beurre, ajouter la farine, puis les légumes, le bouillon et 200 ml d'eau.",
+        "Laisser mijoter 25 minutes à feu doux jusqu'à ce que la sauce épaississe.",
+        "Préchauffer le four à 200 °C, garnir un moule d'une pâte, ajouter la garniture, couvrir de la seconde pâte.",
+        "Cuire 25 minutes au four à 200 °C."
+      ] },
+    { id: "d224", name: "Curry de venaison", tags: ["zelda", "avance"], minutes: 60,
+      ingredients: [
+        ing("Bœuf à braiser", 700, "g"), ing("Oignons", 2, "piece"), ing("Carottes", 2, "piece"), ing("Curry", 15, "g"), ing("Lait de coco", 200, "ml"), ing("Tomates concassées", 1, "boite400"), ing("Riz", 300, "g"), ing("Huile d'olive", 20, "ml")
+      ],
+      steps: [
+        "Couper la viande en cubes (remplace-la par de la venaison si tu en as).",
+        "Faire revenir les oignons et le curry dans l'huile d'olive, puis ajouter la viande.",
+        "Ajouter les carottes, les tomates, le lait de coco et 150 ml d'eau, puis mijoter 40 minutes.",
+        "Servir avec le riz cuit à part."
+      ] },
+    { id: "d225", name: "Brochette de poisson", tags: ["zelda", "rapide"], minutes: 20,
+      ingredients: [
+        ing("Pavés de saumon", 500, "g"), ing("Citron", 1, "piece"), ing("Ail", 1, "gousse"), ing("Huile d'olive", 20, "ml"), ing("Persil frais", 1, "bouquet")
+      ],
+      steps: [
+        "Couper le saumon en cubes et les enfiler sur des piques.",
+        "Mélanger l'huile d'olive, l'ail haché, le persil et le jus d'un demi-citron.",
+        "Badigeonner les brochettes et les faire griller 8 minutes en retournant.",
+        "Servir avec le reste de citron."
+      ] },
+    { id: "d226", name: "Brochette de la mer", tags: ["zelda", "rapide"], minutes: 20,
+      ingredients: [
+        ing("Crevettes décortiquées", 300, "g"), ing("Noix de Saint-Jacques", 200, "g"), ing("Poivrons", 1, "piece"), ing("Citron", 1, "piece"), ing("Ail", 1, "gousse"), ing("Huile d'olive", 20, "ml")
+      ],
+      steps: [
+        "Couper le poivron en carrés et alterner avec les crevettes et les noix de Saint-Jacques sur des piques.",
+        "Badigeonner d'huile d'olive avec l'ail haché.",
+        "Faire griller 6 minutes en retournant.",
+        "Arroser de jus de citron et servir chaud."
+      ] },
+    { id: "d227", name: "Poisson vapeur", tags: ["zelda", "rapide", "pas-cher"], minutes: 25,
+      ingredients: [
+        ing("Filets de colin", 600, "g"), ing("Courgettes", 2, "piece"), ing("Carottes", 2, "piece"), ing("Citron", 1, "piece"), ing("Huile d'olive", 15, "ml"), ing("Persil frais", 1, "bouquet")
+      ],
+      steps: [
+        "Couper les courgettes et les carottes en rondelles.",
+        "Déposer les légumes et les filets de colin dans un cuit-vapeur.",
+        "Cuire 12 minutes à la vapeur.",
+        "Arroser de jus de citron, d'huile d'olive et de persil."
+      ] },
+    { id: "d228", name: "Poisson meunière", tags: ["zelda", "rapide"], minutes: 20,
+      ingredients: [
+        ing("Filets de colin", 600, "g"), ing("Farine", 80, "g"), ing("Beurre", 40, "g"), ing("Citron", 1, "piece"), ing("Persil frais", 1, "bouquet")
+      ],
+      steps: [
+        "Saler les filets et les passer dans la farine.",
+        "Les faire dorer 4 minutes de chaque côté dans le beurre.",
+        "Ajouter le jus de citron dans la poêle et parsemer de persil.",
+        "Servir aussitôt."
+      ] },
+    { id: "d229", name: "Tarte au poisson", tags: ["zelda", "avance"], minutes: 55,
+      ingredients: [
+        ing("Pâte brisée", 1, "rouleau"), ing("Filets de colin", 500, "g"), ing("Poireaux", 2, "piece"), ing("Crème fraîche", 200, "ml"), ing("Œufs", 3, "piece"), ing("Fromage râpé", 80, "g"), ing("Moutarde", 15, "g")
+      ],
+      steps: [
+        "Préchauffer le four à 200 °C et foncer un moule avec la pâte brisée.",
+        "Émincer les poireaux et les faire revenir 8 minutes à la poêle.",
+        "Couper les filets de colin en morceaux et les répartir sur le fond de tarte avec les poireaux.",
+        "Battre les œufs avec la crème et la moutarde, verser, parsemer de fromage et cuire 30 minutes."
+      ] },
+    { id: "d230", name: "Risotto au saumon", tags: ["zelda"], minutes: 35,
+      ingredients: [
+        ing("Riz", 350, "g"), ing("Pavés de saumon", 400, "g"), ing("Bouillon cube", 2, "piece"), ing("Oignons", 1, "piece"), ing("Parmesan râpé", 60, "g"), ing("Beurre", 30, "g"), ing("Citron", 1, "piece")
+      ],
+      steps: [
+        "Faire revenir l'oignon émincé dans le beurre, puis ajouter le riz et mélanger 1 minute.",
+        "Ajouter le bouillon et 800 ml d'eau petit à petit en remuant jusqu'à ce que le riz soit cuit.",
+        "Ajouter les pavés de saumon coupés en cubes et cuire 5 minutes.",
+        "Incorporer le parmesan et le jus de citron, puis servir."
+      ] },
+    { id: "d231", name: "Paella de la mer", tags: ["zelda", "avance"], minutes: 45,
+      ingredients: [
+        ing("Riz", 350, "g"), ing("Crevettes décortiquées", 250, "g"), ing("Noix de Saint-Jacques", 200, "g"), ing("Poivrons", 2, "piece"), ing("Tomates concassées", 1, "boite400"), ing("Petits pois surgelés", 150, "g"), ing("Oignons", 1, "piece"), ing("Ail", 2, "gousse"), ing("Huile d'olive", 30, "ml"), ing("Paprika", 5, "g")
+      ],
+      steps: [
+        "Faire revenir l'oignon, l'ail et les poivrons dans l'huile d'olive avec le paprika.",
+        "Ajouter les tomates, le riz, les petits pois et 700 ml d'eau, puis cuire 15 minutes à feu doux.",
+        "Ajouter les crevettes et les noix de Saint-Jacques et cuire 6 minutes.",
+        "Laisser reposer 5 minutes hors du feu avant de servir."
+      ] },
+    { id: "d232", name: "Soupe de coquillages", tags: ["zelda", "soupe"], minutes: 30,
+      ingredients: [
+        ing("Noix de Saint-Jacques", 300, "g"), ing("Crevettes décortiquées", 200, "g"), ing("Tomates concassées", 1, "boite400"), ing("Oignons", 1, "piece"), ing("Ail", 2, "gousse"), ing("Crème fraîche", 150, "ml"), ing("Persil frais", 1, "bouquet"), ing("Huile d'olive", 20, "ml")
+      ],
+      steps: [
+        "Faire revenir l'oignon et l'ail dans l'huile d'olive 3 minutes.",
+        "Ajouter les tomates et 800 ml d'eau, puis laisser frémir 10 minutes.",
+        "Ajouter les crevettes et les noix de Saint-Jacques, puis cuire 5 minutes.",
+        "Ajouter la crème fraîche, le persil, saler, poivrer et servir."
+      ] },
+    { id: "d233", name: "Champis salés", tags: ["zelda", "rapide", "vegetarien", "pas-cher"], minutes: 15,
+      ingredients: [
+        ing("Champignons de Paris", 500, "g"), ing("Beurre", 30, "g"), ing("Ail", 1, "gousse"), ing("Persil frais", 1, "bouquet")
+      ],
+      steps: [
+        "Laver rapidement les champignons et les couper en lamelles.",
+        "Les faire sauter dans le beurre 8 minutes à feu vif.",
+        "Ajouter l'ail haché et le persil, saler et poivrer.",
+        "Servir chaud."
+      ] },
+    { id: "d234", name: "Champis marinés", tags: ["zelda", "rapide", "vegetarien", "pas-cher"], minutes: 15,
+      ingredients: [
+        ing("Champignons de Paris", 500, "g"), ing("Huile d'olive", 50, "ml"), ing("Vinaigre balsamique", 30, "ml"), ing("Ail", 2, "gousse"), ing("Herbes de Provence", 10, "g")
+      ],
+      steps: [
+        "Nettoyer les champignons et les couper en deux si besoin.",
+        "Mélanger l'huile d'olive, le vinaigre, l'ail haché et les herbes.",
+        "Verser sur les champignons et laisser mariner 10 minutes.",
+        "Servir en salade ou à l'apéritif."
+      ] },
+    { id: "d235", name: "Champis vapeur", tags: ["zelda", "rapide", "vegetarien", "pas-cher"], minutes: 15,
+      ingredients: [
+        ing("Champignons de Paris", 500, "g"), ing("Beurre", 20, "g"), ing("Citron", 1, "piece"), ing("Persil frais", 1, "bouquet")
+      ],
+      steps: [
+        "Nettoyer les champignons et les déposer dans un cuit-vapeur.",
+        "Cuire 8 minutes à la vapeur.",
+        "Ajouter une noisette de beurre, du jus de citron et du persil.",
+        "Saler, poivrer et servir."
+      ] },
+    { id: "d236", name: "Champis grillés au sel", tags: ["zelda", "rapide", "vegetarien", "pas-cher"], minutes: 15,
+      ingredients: [
+        ing("Champignons de Paris", 600, "g"), ing("Huile d'olive", 20, "ml"), ing("Ail", 2, "gousse"), ing("Persil frais", 1, "bouquet")
+      ],
+      steps: [
+        "Nettoyer les champignons et retirer les pieds.",
+        "Les faire griller 4 minutes de chaque côté dans une poêle chaude avec l'huile.",
+        "Ajouter l'ail haché et le persil en fin de cuisson.",
+        "Saler avec du gros sel et servir."
+      ] },
+    { id: "d237", name: "Sauté parfumé de champignons", tags: ["zelda", "rapide", "vegetarien"], minutes: 20,
+      ingredients: [
+        ing("Champignons de Paris", 500, "g"), ing("Oignons", 1, "piece"), ing("Ail", 2, "gousse"), ing("Beurre", 30, "g"), ing("Herbes de Provence", 10, "g"), ing("Persil frais", 1, "bouquet")
+      ],
+      steps: [
+        "Émincer l'oignon, l'ail et les champignons.",
+        "Faire fondre le beurre et faire revenir l'oignon 3 minutes.",
+        "Ajouter les champignons, l'ail et les herbes, puis cuire 8 minutes.",
+        "Parsemer de persil et servir."
+      ] },
+    { id: "d238", name: "Assiette fruits et champignons", tags: ["zelda", "rapide", "vegetarien", "pas-cher"], minutes: 15,
+      ingredients: [
+        ing("Pommes", 2, "piece"), ing("Champignons de Paris", 300, "g"), ing("Beurre", 20, "g"), ing("Miel", 20, "g"), ing("Citron", 1, "piece")
+      ],
+      steps: [
+        "Couper les pommes en quartiers et les champignons en lamelles.",
+        "Faire revenir les champignons dans le beurre 5 minutes.",
+        "Ajouter les pommes, le miel et le jus de citron, puis cuire 5 minutes.",
+        "Servir tiède."
+      ] },
+    { id: "d239", name: "Poêlée végétale", tags: ["zelda", "rapide", "vegetarien", "pas-cher"], minutes: 20,
+      ingredients: [
+        ing("Carottes", 2, "piece"), ing("Courgettes", 2, "piece"), ing("Poivrons", 1, "piece"), ing("Brocoli", 1, "piece"), ing("Oignons", 1, "piece"), ing("Huile d'olive", 25, "ml"), ing("Herbes de Provence", 5, "g")
+      ],
+      steps: [
+        "Couper tous les légumes en petits morceaux.",
+        "Faire chauffer l'huile d'olive et faire revenir les carottes et l'oignon 4 minutes.",
+        "Ajouter le brocoli, les courgettes et le poivron, puis cuire 8 minutes.",
+        "Ajouter les herbes, saler, poivrer et servir."
+      ] },
+    { id: "d240", name: "Légumes grillés au sel", tags: ["zelda", "rapide", "vegetarien", "pas-cher"], minutes: 25,
+      ingredients: [
+        ing("Aubergines", 1, "piece"), ing("Courgettes", 2, "piece"), ing("Poivrons", 2, "piece"), ing("Tomates", 3, "piece"), ing("Huile d'olive", 30, "ml"), ing("Herbes de Provence", 10, "g")
+      ],
+      steps: [
+        "Couper les légumes en tranches épaisses.",
+        "Les badigeonner d'huile d'olive et les poser sur une plaque.",
+        "Griller 8 minutes de chaque côté au four en position gril.",
+        "Saler au gros sel, parsemer d'herbes et servir."
+      ] },
+    { id: "d241", name: "Légumes vapeur", tags: ["zelda", "rapide", "vegetarien", "pas-cher"], minutes: 25,
+      ingredients: [
+        ing("Carottes", 3, "piece"), ing("Pommes de terre", 500, "g"), ing("Brocoli", 1, "piece"), ing("Haricots verts surgelés", 200, "g"), ing("Beurre", 20, "g"), ing("Persil frais", 1, "bouquet")
+      ],
+      steps: [
+        "Couper les carottes et les pommes de terre en morceaux.",
+        "Mettre tous les légumes dans un cuit-vapeur.",
+        "Cuire 15 minutes à la vapeur.",
+        "Ajouter le beurre et le persil, saler et servir."
+      ] },
+    { id: "d242", name: "Sauté aux herbes", tags: ["zelda", "rapide", "vegetarien", "pas-cher"], minutes: 15,
+      ingredients: [
+        ing("Courgettes", 2, "piece"), ing("Poivrons", 1, "piece"), ing("Oignons", 1, "piece"), ing("Ail", 2, "gousse"), ing("Herbes de Provence", 10, "g"), ing("Huile d'olive", 20, "ml"), ing("Persil frais", 1, "bouquet")
+      ],
+      steps: [
+        "Couper les courgettes, le poivron et l'oignon en dés.",
+        "Les faire sauter 8 minutes dans l'huile d'olive.",
+        "Ajouter l'ail haché, les herbes et le persil.",
+        "Saler, poivrer et servir chaud."
+      ] },
+    { id: "d243", name: "Chutney de fruits", tags: ["zelda", "avance", "vegetarien", "pas-cher"], minutes: 40,
+      ingredients: [
+        ing("Pommes", 3, "piece"), ing("Poires", 3, "piece"), ing("Oignons", 1, "piece"), ing("Sucre", 100, "g"), ing("Vinaigre balsamique", 80, "ml"), ing("Gingembre", 1, "piece")
+      ],
+      steps: [
+        "Éplucher les fruits et l'oignon, puis les couper en petits dés.",
+        "Mettre tous les ingrédients dans une casserole avec le gingembre râpé.",
+        "Laisser mijoter 30 minutes à feu doux en remuant.",
+        "Verser dans un pot et laisser refroidir."
+      ] },
+    { id: "d244", name: "Bouillon de légumes", tags: ["zelda", "soupe", "vegetarien", "pas-cher", "rapide"], minutes: 25,
+      ingredients: [
+        ing("Carottes", 3, "piece"), ing("Poireaux", 2, "piece"), ing("Oignons", 1, "piece"), ing("Ail", 2, "gousse"), ing("Bouillon cube", 2, "piece"), ing("Herbes de Provence", 10, "g"), ing("Huile d'olive", 15, "ml")
+      ],
+      steps: [
+        "Éplucher et couper tous les légumes en morceaux.",
+        "Les faire revenir 5 minutes dans l'huile d'olive.",
+        "Ajouter 1,5 litre d'eau, les bouillons, l'ail et les herbes.",
+        "Laisser cuire 15 minutes, filtrer si tu veux un bouillon clair."
+      ] },
+    { id: "d245", name: "Velouté de légumes", tags: ["zelda", "soupe", "vegetarien", "pas-cher"], minutes: 35,
+      ingredients: [
+        ing("Carottes", 300, "g"), ing("Poireaux", 2, "piece"), ing("Pommes de terre", 400, "g"), ing("Courgettes", 2, "piece"), ing("Oignons", 1, "piece"), ing("Bouillon cube", 1, "piece"), ing("Crème fraîche", 100, "ml"), ing("Beurre", 20, "g")
+      ],
+      steps: [
+        "Éplucher et couper tous les légumes en morceaux.",
+        "Les faire revenir 5 minutes dans le beurre.",
+        "Ajouter le bouillon et 700 ml d'eau, puis cuire 20 minutes.",
+        "Ajouter la crème fraîche et mixer finement."
+      ] },
+    { id: "d246", name: "Ragoût de carotte", tags: ["zelda", "avance", "vegetarien", "pas-cher"], minutes: 35,
+      ingredients: [
+        ing("Carottes", 800, "g"), ing("Pommes de terre", 400, "g"), ing("Oignons", 1, "piece"), ing("Tomates concassées", 1, "boite400"), ing("Bouillon cube", 1, "piece"), ing("Herbes de Provence", 10, "g"), ing("Huile d'olive", 20, "ml")
+      ],
+      steps: [
+        "Éplucher les carottes et les pommes de terre, puis les couper en morceaux.",
+        "Faire revenir l'oignon dans l'huile d'olive 3 minutes.",
+        "Ajouter les légumes, les tomates, le bouillon, les herbes et 200 ml d'eau.",
+        "Laisser mijoter 25 minutes à couvert, puis servir."
+      ] },
+    { id: "d247", name: "Ragoût de citrouille", tags: ["zelda", "vegetarien", "pas-cher"], minutes: 40,
+      ingredients: [
+        ing("Potiron", 900, "g"), ing("Oignons", 2, "piece"), ing("Pommes de terre", 300, "g"), ing("Tomates concassées", 1, "boite400"), ing("Bouillon cube", 1, "piece"), ing("Ail", 2, "gousse"), ing("Huile d'olive", 20, "ml"), ing("Herbes de Provence", 10, "g")
+      ],
+      steps: [
+        "Couper le potiron et les pommes de terre en morceaux.",
+        "Faire revenir les oignons et l'ail dans l'huile d'olive.",
+        "Ajouter les légumes, les tomates, le bouillon, les herbes et 200 ml d'eau.",
+        "Couvrir et laisser mijoter 25 minutes à feu doux."
+      ] },
+    { id: "d248", name: "Curry végétarien", tags: ["zelda", "vegetarien", "pas-cher"], minutes: 35,
+      ingredients: [
+        ing("Pois chiches", 1, "boite"), ing("Potiron", 500, "g"), ing("Épinards frais", 200, "g"), ing("Lait de coco", 400, "ml"), ing("Curry", 15, "g"), ing("Oignons", 1, "piece"), ing("Riz", 300, "g"), ing("Huile d'olive", 20, "ml")
+      ],
+      steps: [
+        "Faire revenir l'oignon avec le curry dans l'huile d'olive.",
+        "Ajouter le potiron en cubes, les pois chiches et le lait de coco.",
+        "Laisser mijoter 20 minutes à couvert.",
+        "Ajouter les épinards 2 minutes, puis servir avec le riz."
+      ] },
+    { id: "d249", name: "Bananes frites", tags: ["zelda", "dessert", "gouter", "rapide", "vegetarien", "pas-cher"], minutes: 10,
+      ingredients: [
+        ing("Bananes", 4, "piece"), ing("Beurre", 30, "g"), ing("Miel", 20, "g"), ing("Citron", 1, "piece")
+      ],
+      steps: [
+        "Éplucher les bananes et les couper en rondelles épaisses.",
+        "Les faire dorer 2 minutes de chaque côté dans le beurre.",
+        "Ajouter le miel et quelques gouttes de citron.",
+        "Servir tiède."
+      ] },
+    { id: "d250", name: "Flan", tags: ["zelda", "dessert", "gouter"], minutes: 50,
+      ingredients: [
+        ing("Lait", 1000, "ml"), ing("Œufs", 5, "piece"), ing("Sucre", 120, "g"), ing("Farine", 80, "g"), ing("Sucre vanillé", 2, "sachet")
+      ],
+      steps: [
+        "Préchauffer le four à 180 °C et beurrer un moule.",
+        "Délayer la farine avec un peu de lait, puis ajouter le reste du lait, les œufs, le sucre et le sucre vanillé.",
+        "Verser dans le moule et cuire 35 minutes au four à 180 °C.",
+        "Laisser refroidir complètement avant de démouler."
+      ] },
+    { id: "d251", name: "Gâteau à la carotte", tags: ["zelda", "dessert", "gouter"], minutes: 55,
+      ingredients: [
+        ing("Carottes", 300, "g"), ing("Farine", 250, "g"), ing("Sucre", 150, "g"), ing("Œufs", 3, "piece"), ing("Huile de tournesol", 120, "ml"), ing("Levure chimique", 1, "sachet")
+      ],
+      steps: [
+        "Préchauffer le four à 180 °C et beurrer un moule.",
+        "Râper finement les carottes.",
+        "Battre les œufs avec le sucre, ajouter l'huile, la farine, la levure et les carottes.",
+        "Verser dans le moule et cuire 35 minutes au four à 180 °C."
+      ] },
+    { id: "d252", name: "Gâteau à la citrouille", tags: ["zelda", "dessert", "gouter"], minutes: 60,
+      ingredients: [
+        ing("Potiron", 400, "g"), ing("Farine", 250, "g"), ing("Sucre", 150, "g"), ing("Œufs", 3, "piece"), ing("Beurre", 100, "g"), ing("Levure chimique", 1, "sachet"), ing("Sucre vanillé", 1, "sachet")
+      ],
+      steps: [
+        "Préchauffer le four à 180 °C et beurrer un moule.",
+        "Faire cuire le potiron 15 minutes à la vapeur, puis l'écraser en purée.",
+        "Battre les œufs avec le sucre et le sucre vanillé, ajouter la purée, le beurre fondu, la farine et la levure.",
+        "Verser dans le moule et cuire 40 minutes au four à 180 °C."
+      ] },
+    { id: "d253", name: "Gâteau aux fruits", tags: ["zelda", "dessert", "gouter"], minutes: 55,
+      ingredients: [
+        ing("Farine", 250, "g"), ing("Œufs", 3, "piece"), ing("Sucre", 120, "g"), ing("Beurre", 120, "g"), ing("Levure chimique", 1, "sachet"), ing("Fruits confits", 100, "g"), ing("Pommes", 2, "piece")
+      ],
+      steps: [
+        "Préchauffer le four à 180 °C et beurrer un moule.",
+        "Battre les œufs avec le sucre, ajouter le beurre fondu, la farine et la levure.",
+        "Ajouter les fruits confits et les pommes coupées en dés.",
+        "Verser dans le moule et cuire 35 minutes au four à 180 °C."
+      ] },
+    { id: "d254", name: "Tarte aux fruits", tags: ["zelda", "dessert", "gouter"], minutes: 45,
+      ingredients: [
+        ing("Pâte brisée", 1, "rouleau"), ing("Pommes", 2, "piece"), ing("Poires", 2, "piece"), ing("Fraises", 200, "g"), ing("Sucre", 60, "g"), ing("Confiture de fraises", 60, "g")
+      ],
+      steps: [
+        "Préchauffer le four à 200 °C et foncer un moule avec la pâte brisée.",
+        "Éplucher les pommes et les poires, les couper en fines tranches et les ranger sur la pâte.",
+        "Saupoudrer de sucre et cuire 25 minutes au four à 200 °C.",
+        "À la sortie du four, ajouter les fraises coupées et napper de confiture tiède."
+      ] },
+    { id: "d255", name: "Tarte aux œufs", tags: ["zelda", "dessert", "gouter"], minutes: 45,
+      ingredients: [
+        ing("Pâte brisée", 1, "rouleau"), ing("Œufs", 4, "piece"), ing("Lait", 400, "ml"), ing("Crème fraîche", 150, "ml"), ing("Sucre", 100, "g"), ing("Sucre vanillé", 1, "sachet")
+      ],
+      steps: [
+        "Préchauffer le four à 200 °C et foncer un moule avec la pâte brisée.",
+        "Battre les œufs avec le sucre et le sucre vanillé, puis ajouter le lait et la crème.",
+        "Verser sur la pâte et cuire 30 minutes au four à 200 °C.",
+        "Servir tiède ou froid."
+      ] },
+    { id: "d256", name: "Pain au froment", tags: ["zelda", "gouter", "avance"], minutes: 120,
+      ingredients: [
+        ing("Farine", 500, "g"), ing("Levure boulangère", 1, "sachet"), ing("Lait", 300, "ml"), ing("Beurre", 40, "g"), ing("Sucre", 20, "g")
+      ],
+      steps: [
+        "Mélanger la farine, la levure, le sucre et le lait tiède, puis pétrir 10 minutes.",
+        "Ajouter le beurre fondu et pétrir encore 5 minutes.",
+        "Laisser lever la pâte 1 heure dans un endroit chaud.",
+        "Façonner un pain, laisser lever 20 minutes, puis cuire 35 minutes au four à 200 °C."
+      ] },
+    { id: "d257", name: "Œuf dur", tags: ["zelda", "rapide", "vegetarien", "pas-cher"], minutes: 10,
+      ingredients: [
+        ing("Œufs", 6, "piece")
+      ],
+      steps: [
+        "Mettre les œufs dans une casserole d'eau froide.",
+        "Porter à ébullition et cuire 9 minutes.",
+        "Refroidir aussitôt dans de l'eau froide et écaler."
+      ] },
+    { id: "d258", name: "Fruits au miel", tags: ["zelda", "dessert", "gouter", "rapide", "vegetarien", "pas-cher"], minutes: 10,
+      ingredients: [
+        ing("Pommes", 3, "piece"), ing("Poires", 2, "piece"), ing("Bananes", 2, "piece"), ing("Miel", 40, "g"), ing("Citron", 1, "piece"), ing("Beurre", 20, "g")
+      ],
+      steps: [
+        "Couper les pommes et les poires en morceaux, les bananes en rondelles.",
+        "Faire fondre le beurre dans une poêle et ajouter les fruits 5 minutes.",
+        "Ajouter le miel et le jus de citron, puis mélanger.",
+        "Servir tiède."
+      ] },
+    { id: "d259", name: "Tomates vapeur", tags: ["zelda", "rapide", "vegetarien", "pas-cher"], minutes: 15,
+      ingredients: [
+        ing("Tomates", 6, "piece"), ing("Huile d'olive", 20, "ml"), ing("Herbes de Provence", 10, "g"), ing("Ail", 2, "gousse")
+      ],
+      steps: [
+        "Couper les tomates en deux.",
+        "Les déposer dans un cuit-vapeur et cuire 8 minutes.",
+        "Arroser d'huile d'olive et parsemer d'ail haché et d'herbes.",
+        "Saler, poivrer et servir."
+      ] },
+    { id: "d260", name: "Fruits vapeur", tags: ["zelda", "dessert", "gouter", "rapide", "vegetarien", "pas-cher"], minutes: 15,
+      ingredients: [
+        ing("Pommes", 3, "piece"), ing("Poires", 2, "piece"), ing("Sucre vanillé", 1, "sachet"), ing("Citron", 1, "piece")
+      ],
+      steps: [
+        "Éplucher les pommes et les poires, puis les couper en morceaux.",
+        "Les mettre dans un cuit-vapeur avec le sucre vanillé et quelques gouttes de citron.",
+        "Cuire 10 minutes à la vapeur.",
+        "Servir tiède."
       ] }
   ];
 
@@ -2912,7 +3412,7 @@
     return week;
   }
 
-  const STATE_VERSION = 16;
+  const STATE_VERSION = 17;
 
   function cloneDish(d) {
     return {
