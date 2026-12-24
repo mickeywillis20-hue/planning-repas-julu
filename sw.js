@@ -3,7 +3,7 @@
    Stratégie : le cache d'abord (démarrage immédiat, même sans réseau),
    puis mise à jour de la copie en arrière-plan quand le réseau répond. */
 
-const CACHE_NAME = "julu-repas-v27";
+const CACHE_NAME = "julu-repas-v28";
 
 const ASSETS = [
   "./",
@@ -204,9 +204,39 @@ const ASSETS = [
   "./images/dishes/d259.webp",
   "./images/dishes/d26.webp",
   "./images/dishes/d260.webp",
+  "./images/dishes/d261.webp",
+  "./images/dishes/d262.webp",
+  "./images/dishes/d263.webp",
+  "./images/dishes/d264.webp",
+  "./images/dishes/d265.webp",
+  "./images/dishes/d266.webp",
+  "./images/dishes/d267.webp",
+  "./images/dishes/d268.webp",
+  "./images/dishes/d269.webp",
   "./images/dishes/d27.webp",
+  "./images/dishes/d270.webp",
+  "./images/dishes/d271.webp",
+  "./images/dishes/d272.webp",
+  "./images/dishes/d273.webp",
+  "./images/dishes/d274.webp",
+  "./images/dishes/d275.webp",
+  "./images/dishes/d276.webp",
+  "./images/dishes/d277.webp",
+  "./images/dishes/d278.webp",
+  "./images/dishes/d279.webp",
   "./images/dishes/d28.webp",
+  "./images/dishes/d280.webp",
+  "./images/dishes/d281.webp",
+  "./images/dishes/d282.webp",
+  "./images/dishes/d283.webp",
+  "./images/dishes/d284.webp",
+  "./images/dishes/d285.webp",
+  "./images/dishes/d286.webp",
+  "./images/dishes/d287.webp",
+  "./images/dishes/d288.webp",
+  "./images/dishes/d289.webp",
   "./images/dishes/d29.webp",
+  "./images/dishes/d290.webp",
   "./images/dishes/d30.webp",
   "./images/dishes/d31.webp",
   "./images/dishes/d32.webp",
@@ -423,6 +453,7 @@ const ASSETS = [
   "./images/ingredients/i97.webp",
   "./images/ingredients/i98.webp",
   "./images/ingredients/i99.webp"
+
 ];
 
 self.addEventListener("install", function (event) {
