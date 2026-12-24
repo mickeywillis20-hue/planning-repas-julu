@@ -52,7 +52,7 @@
 
   // Illustrations (même style) pour les plats fournis et pour les rayons.
   const DISH_IMAGE_IDS = {};
-  for (let n = 1; n <= 290; n++) DISH_IMAGE_IDS["d" + String(n).padStart(2, "0")] = true;
+  for (let n = 1; n <= 325; n++) DISH_IMAGE_IDS["d" + String(n).padStart(2, "0")] = true;
   const PLACEHOLDER_IMAGE = "images/dishes/placeholder.webp";
   // Image de chaque ingrédient fourni (même ordre que /tmp/julu-img/ingredients.txt).
   const INGREDIENT_IMAGE_IDS = {
@@ -215,6 +215,7 @@
     { key: "tartine", label: "Tartine" },
     { key: "dessert", label: "Dessert" },
     { key: "gouter", label: "Goûter" },
+    { key: "petit-dejeuner", label: "Petit-déjeuner" },
     { key: "noel", label: "Noël" },
     { key: "paques", label: "Pâques" },
     { key: "anniversaire", label: "Anniversaire" },
@@ -284,6 +285,9 @@
     "Poires": "Fruits et légumes",
     "Navets": "Fruits et légumes",
     "Échalote": "Fruits et légumes",
+    "Endives": "Fruits et légumes",
+    "Choucroute": "Fruits et légumes",
+    "Pousses de soja": "Fruits et légumes",
     // Viande et poisson
     "Viande hachée de bœuf": "Viande et poisson",
     "Poulet fermier": "Viande et poisson",
@@ -306,6 +310,11 @@
     "Épaule de veau": "Viande et poisson",
     "Côtes de porc": "Viande et poisson",
     "Épaule d'agneau": "Viande et poisson",
+    "Moules": "Viande et poisson",
+    "Calamars": "Viande et poisson",
+    "Filets de truite": "Viande et poisson",
+    "Morue": "Viande et poisson",
+    "Lapin": "Viande et poisson",
     // Crèmerie
     "Lait": "Crèmerie",
     "Beurre": "Crèmerie",
@@ -329,6 +338,9 @@
     "Yaourt nature": "Crèmerie",
     "Pâtes fraîches": "Crèmerie",
     "Saumon fumé": "Crèmerie",
+    "Gnocchis": "Crèmerie",
+    "Ricotta": "Crèmerie",
+    "Mascarpone": "Crèmerie",
     // Épicerie
     "Pâtes": "Épicerie",
     "Tomates concassées": "Épicerie",
@@ -382,6 +394,14 @@
     "Cassonade": "Épicerie",
     "Pain d'épices": "Épicerie",
     "Cornichons": "Épicerie",
+    "Vermicelles de riz": "Épicerie",
+    "Cumin": "Épicerie",
+    "Cacahuètes": "Épicerie",
+    "Cannelloni": "Épicerie",
+    "Polenta": "Épicerie",
+    "Boudoirs": "Épicerie",
+    "Café": "Épicerie",
+    "Flocons d'avoine": "Épicerie",
     // Surgelés
     "Poisson pané": "Surgelés",
     "Petits pois surgelés": "Surgelés",
@@ -392,7 +412,8 @@
     // Boulangerie
     "Pain de mie": "Boulangerie",
     "Pains burger": "Boulangerie",
-    "Baguettes": "Boulangerie"
+    "Baguettes": "Boulangerie",
+    "Pains naan": "Boulangerie"
   };
 
   // Prix indicatifs (marques distributeur) pour l'unité utilisée dans les plats.
@@ -532,7 +553,27 @@
     "Noix de Saint-Jacques": 0.022,
     "Pain de mie": 1.30,
     "Pains burger": 0.45,
-    "Baguettes": 1.00
+    "Baguettes": 1.00,
+    "Endives": 0.9,
+    "Choucroute": 0.004,
+    "Pousses de soja": 0.006,
+    "Moules": 0.0035,
+    "Calamars": 0.012,
+    "Filets de truite": 0.018,
+    "Morue": 0.016,
+    "Lapin": 0.013,
+    "Gnocchis": 0.004,
+    "Ricotta": 0.009,
+    "Mascarpone": 0.012,
+    "Vermicelles de riz": 0.003,
+    "Cumin": 0.02,
+    "Cacahuètes": 0.012,
+    "Cannelloni": 0.004,
+    "Polenta": 0.003,
+    "Boudoirs": 0.006,
+    "Café": 0.01,
+    "Flocons d'avoine": 0.003,
+    "Pains naan": 1
   };
 
   // Produits de base présents dans le placard au départ.
@@ -558,29 +599,6 @@
         "Ajouter les tomates concassées, saler, poivrer et laisser mijoter 20 minutes.",
         "Cuire les pâtes selon le paquet, les égoutter et les mélanger à la sauce."
       ] },
-    { id: "d02", name: "Hachis parmentier", tags: ["pas-cher", "avance"], minutes: 45,
-      ingredients: [
-        ing("Pommes de terre", 1000, "g"), ing("Viande hachée de bœuf", 500, "g"), ing("Oignons", 2, "piece"),
-        ing("Ail", 1, "gousse"), ing("Lait", 200, "ml"), ing("Beurre", 50, "g"), ing("Fromage râpé", 100, "g")
-      ],
-      steps: [
-        "Éplucher et couper les pommes de terre, puis les faire cuire 20 minutes dans l'eau salée.",
-        "Faire revenir les oignons et l'ail, ajouter la viande hachée et laisser cuire 10 minutes.",
-        "Écraser les pommes de terre avec le lait et le beurre.",
-        "Dans un plat, étaler la viande puis la purée, parsemer de fromage râpé.",
-        "Passer 20 minutes au four à 200 °C."
-      ] },
-    { id: "d03", name: "Poulet rôti et pommes de terre", tags: ["avance"], minutes: 75,
-      ingredients: [
-        ing("Poulet fermier", 1, "piece"), ing("Pommes de terre", 1000, "g"), ing("Ail", 3, "gousse"),
-        ing("Huile d'olive", 40, "ml"), ing("Herbes de Provence", 10, "g"), ing("Beurre", 30, "g")
-      ],
-      steps: [
-        "Préchauffer le four à 200 °C.",
-        "Déposer le poulet dans un plat, l'arroser d'huile d'olive, ajouter l'ail et les herbes.",
-        "Entourer de pommes de terre coupées en morceaux et de noisettes de beurre.",
-        "Enfourner 1 heure en arrosant toutes les 20 minutes."
-      ] },
     { id: "d04", name: "Gratin de courgettes", tags: ["vegetarien", "rapide"], minutes: 40,
       ingredients: [
         ing("Courgettes", 1000, "g"), ing("Crème fraîche", 200, "ml"), ing("Œufs", 3, "piece"),
@@ -592,17 +610,6 @@
         "Mélanger les courgettes, les œufs et le fromage râpé.",
         "Verser dans un plat et cuire 25 minutes au four à 200 °C."
       ] },
-    { id: "d05", name: "Soupe de légumes", tags: ["soupe", "pas-cher", "vegetarien"], minutes: 35,
-      ingredients: [
-        ing("Carottes", 500, "g"), ing("Pommes de terre", 400, "g"), ing("Poireaux", 2, "piece"),
-        ing("Oignons", 1, "piece"), ing("Bouillon cube", 2, "piece"), ing("Beurre", 20, "g")
-      ],
-      steps: [
-        "Éplucher et couper tous les légumes en morceaux.",
-        "Les mettre dans une grande casserole avec 1,5 litre d'eau et les bouillons cubes.",
-        "Faire cuire 25 minutes à petits bouillons.",
-        "Ajouter le beurre et mixer la soupe."
-      ] },
     { id: "d06", name: "Spaghetti carbonara", tags: ["rapide", "pas-cher"], minutes: 20,
       ingredients: [
         ing("Pâtes", 500, "g"), ing("Lardons", 200, "g"), ing("Crème fraîche", 200, "ml"),
@@ -613,19 +620,6 @@
         "Faire revenir les lardons à la poêle sans matière grasse.",
         "Battre les œufs avec le parmesan et la crème fraîche.",
         "Égoutter les pâtes, ajouter les lardons et la préparation aux œufs hors du feu, puis mélanger vite."
-      ] },
-    { id: "d07", name: "Lasagnes bolognaise", tags: ["avance"], minutes: 70,
-      ingredients: [
-        ing("Pâtes à lasagnes", 1, "boite"), ing("Viande hachée de bœuf", 500, "g"), ing("Tomates concassées", 2, "boite400"),
-        ing("Oignons", 2, "piece"), ing("Carottes", 200, "g"), ing("Lait", 500, "ml"), ing("Beurre", 50, "g"),
-        ing("Farine", 50, "g"), ing("Fromage râpé", 150, "g")
-      ],
-      steps: [
-        "Préparer la sauce bolognaise : faire revenir la viande avec les oignons et les carottes, ajouter les tomates et mijoter 20 minutes.",
-        "Préparer la béchamel : faire fondre le beurre, ajouter la farine, puis le lait petit à petit en fouettant.",
-        "Alterner dans un plat une couche de bolognaise, une couche de pâtes et un peu de béchamel.",
-        "Terminer par la béchamel et le fromage râpé.",
-        "Cuire 35 minutes au four à 200 °C."
       ] },
     { id: "d08", name: "Escalopes de dinde à la crème", tags: ["rapide", "pas-cher"], minutes: 25,
       ingredients: [
@@ -645,17 +639,6 @@
         "Faire cuire le riz et les petits pois dans l'eau bouillante salée.",
         "Cuire les filets de poisson pané au four ou à la poêle selon le paquet.",
         "Servir avec un quartier de citron."
-      ] },
-    { id: "d10", name: "Poulet basquaise", tags: ["pas-cher"], minutes: 50,
-      ingredients: [
-        ing("Cuisses de poulet", 6, "piece"), ing("Poivrons", 3, "piece"), ing("Tomates concassées", 2, "boite400"),
-        ing("Oignons", 2, "piece"), ing("Ail", 2, "gousse"), ing("Huile d'olive", 30, "ml"), ing("Riz", 300, "g")
-      ],
-      steps: [
-        "Faire dorer les cuisses de poulet dans l'huile d'olive, puis les réserver.",
-        "Faire revenir les oignons, les poivrons et l'ail 10 minutes.",
-        "Ajouter les tomates concassées et le poulet, puis laisser mijoter 30 minutes.",
-        "Cuire le riz pendant ce temps et servir."
       ] },
     { id: "d11", name: "Steak haché et purée maison", tags: ["rapide", "pas-cher"], minutes: 35,
       ingredients: [
@@ -698,40 +681,6 @@
         "Battre les œufs avec le persil, saler et poivrer.",
         "Verser les œufs sur les pommes de terre et cuire 5 minutes.",
         "Retourner l'omelette et cuire encore 3 minutes."
-      ] },
-    { id: "d15", name: "Couscous poulet merguez", tags: ["avance"], minutes: 50,
-      ingredients: [
-        ing("Semoule à couscous", 500, "g"), ing("Cuisses de poulet", 6, "piece"), ing("Merguez", 10, "piece"),
-        ing("Courgettes", 500, "g"), ing("Carottes", 500, "g"), ing("Pois chiches", 1, "boite"),
-        ing("Tomates concassées", 1, "boite400"), ing("Oignons", 2, "piece"), ing("Huile d'olive", 40, "ml")
-      ],
-      steps: [
-        "Faire dorer le poulet et les merguez dans l'huile d'olive.",
-        "Ajouter les oignons, les carottes et les courgettes coupées en morceaux.",
-        "Ajouter les tomates concassées et les pois chiches, couvrir d'eau et mijoter 30 minutes.",
-        "Préparer la semoule selon le paquet et servir avec les légumes et la viande."
-      ] },
-    { id: "d16", name: "Bœuf aux carottes", tags: ["pas-cher", "avance"], minutes: 120,
-      ingredients: [
-        ing("Bœuf à braiser", 1000, "g"), ing("Carottes", 800, "g"), ing("Oignons", 2, "piece"),
-        ing("Tomates concassées", 1, "boite400"), ing("Huile d'olive", 30, "ml"), ing("Herbes de Provence", 10, "g")
-      ],
-      steps: [
-        "Faire dorer le bœuf en morceaux dans l'huile d'olive.",
-        "Ajouter les oignons et les carottes en rondelles.",
-        "Ajouter les tomates concassées, les herbes et un verre d'eau.",
-        "Couvrir et laisser mijoter 1 heure 30 à feu doux."
-      ] },
-    { id: "d17", name: "Velouté de potiron", tags: ["soupe", "vegetarien", "pas-cher"], minutes: 35,
-      ingredients: [
-        ing("Potiron", 1000, "g"), ing("Pommes de terre", 300, "g"), ing("Oignons", 2, "piece"),
-        ing("Crème fraîche", 150, "ml"), ing("Bouillon cube", 2, "piece"), ing("Beurre", 20, "g")
-      ],
-      steps: [
-        "Éplucher et couper le potiron, les pommes de terre et les oignons.",
-        "Les faire revenir 5 minutes avec le beurre.",
-        "Ajouter les bouillons cubes et 80 cl d'eau, puis cuire 20 minutes.",
-        "Ajouter la crème fraîche et mixer."
       ] },
     { id: "d18", name: "Tarte au saumon et poireaux", tags: ["avance"], minutes: 45,
       ingredients: [
@@ -799,17 +748,6 @@
         "Napper de coulis de tomate.",
         "Répartir la mozzarella, le jambon, les champignons et les olives.",
         "Cuire 15 minutes au four à 220 °C."
-      ] },
-    { id: "d24", name: "Gratin de chou-fleur", tags: ["vegetarien", "pas-cher"], minutes: 45,
-      ingredients: [
-        ing("Chou-fleur", 1, "piece"), ing("Pommes de terre", 400, "g"), ing("Crème fraîche", 300, "ml"),
-        ing("Fromage râpé", 120, "g"), ing("Œufs", 2, "piece"), ing("Ail", 1, "gousse")
-      ],
-      steps: [
-        "Couper le chou-fleur en fleurettes et éplucher les pommes de terre en dés.",
-        "Faire cuire le chou-fleur et les pommes de terre 15 minutes dans l'eau salée, puis égoutter.",
-        "Mélanger la crème fraîche, les œufs et le fromage râpé avec l'ail émincé.",
-        "Verser la préparation dans un plat et cuire 25 minutes au four à 200 °C."
       ] },
     { id: "d25", name: "Colin rôti, riz et courgettes", tags: ["rapide"], minutes: 30,
       ingredients: [
@@ -1035,18 +973,6 @@
         "Réchauffer les tortillas à la poêle sèche.",
         "Garnir les tortillas de viande, de salade, de tomates et de cheddar râpé, puis refermer."
       ] },
-    { id: "d45", name: "Chili con carne", tags: ["avance"], minutes: 50,
-      ingredients: [
-        ing("Viande hachée de bœuf", 500, "g"), ing("Haricots rouges", 2, "boite"), ing("Tomates concassées", 2, "boite400"),
-        ing("Oignons", 2, "piece"), ing("Ail", 2, "gousse"), ing("Poivrons", 1, "piece"), ing("Maïs en conserve", 1, "boite"),
-        ing("Épices mexicaines", 20, "g"), ing("Riz", 300, "g"), ing("Huile d'olive", 20, "ml")
-      ],
-      steps: [
-        "Faire revenir les oignons, l'ail et le poivron dans l'huile d'olive.",
-        "Ajouter la viande hachée et les épices mexicaines, puis cuire 5 minutes.",
-        "Ajouter les tomates concassées, les haricots rouges et le maïs, puis mijoter 30 minutes à feu doux.",
-        "Cuire le riz et servir avec le chili."
-      ] },
     { id: "d46", name: "Fajitas de poulet", tags: ["rapide"], minutes: 30,
       ingredients: [
         ing("Filets de poulet", 600, "g"), ing("Poivrons", 3, "piece"), ing("Oignons", 2, "piece"), ing("Tortillas", 10, "piece"),
@@ -1093,19 +1019,6 @@
         "Couper les courgettes en rondelles et les griller 5 minutes de chaque côté à la poêle avec l'ail.",
         "Mélanger le quinoa avec le jus de citron et le persil ciselé, puis servir avec le saumon et les courgettes."
       ] },
-    { id: "d50", name: "Curry de pois chiches au lait de coco et riz basmati", tags: ["vegetarien", "rapide"], minutes: 30,
-      ingredients: [
-        ing("Pois chiches", 2, "boite"), ing("Lait de coco", 400, "ml"), ing("Riz", 300, "g"),
-        ing("Épinards frais", 200, "g"), ing("Oignons", 2, "piece"), ing("Ail", 2, "gousse"),
-        ing("Gingembre", 1, "piece"), ing("Curry", 20, "g"), ing("Huile d'olive", 20, "ml"), ing("Coriandre fraîche", 1, "bouquet")
-      ],
-      steps: [
-        "Cuire le riz selon le paquet.",
-        "Faire revenir les oignons émincés, l'ail et le gingembre dans l'huile d'olive, puis ajouter le curry et cuire 1 minute.",
-        "Ajouter les pois chiches égouttés et le lait de coco, puis laisser mijoter 10 minutes à feu doux.",
-        "Ajouter les épinards et cuire 2 minutes jusqu'à ce qu'ils soient fondants.",
-        "Servir le curry avec le riz et parsemer de coriandre ciselée."
-      ] },
     { id: "d51", name: "Wraps de poulet au paprika et sauce yaourt-citron", tags: ["rapide"], minutes: 25,
       ingredients: [
         ing("Filets de poulet", 500, "g"), ing("Tortillas", 10, "piece"), ing("Salade verte", 1, "piece"),
@@ -1130,18 +1043,6 @@
         "Couper les tomates en rondelles et la mozzarella en dés.",
         "Verser les pâtes dans un plat huilé, ajouter les tomates, la mozzarella et le parmesan, puis gratiner 20 minutes.",
         "Parsemer de basilic frais avant de servir."
-      ] },
-    { id: "d53", name: "Escalopes de dinde à la moutarde et purée maison", tags: [], minutes: 40,
-      ingredients: [
-        ing("Escalopes de dinde", 600, "g"), ing("Pommes de terre", 1000, "g"), ing("Lait", 200, "ml"),
-        ing("Beurre", 40, "g"), ing("Crème fraîche", 150, "ml"), ing("Moutarde", 30, "g"),
-        ing("Oignons", 1, "piece"), ing("Huile d'olive", 20, "ml")
-      ],
-      steps: [
-        "Éplucher les pommes de terre et les faire cuire 20 minutes dans l'eau salée, puis les écraser avec le lait et le beurre.",
-        "Faire dorer les escalopes de dinde 4 minutes de chaque côté dans l'huile d'olive, puis les réserver.",
-        "Dans la même poêle, faire revenir l'oignon émincé, ajouter la crème fraîche et la moutarde, et mélanger.",
-        "Remettre la dinde dans la sauce 2 minutes et servir avec la purée."
       ] },
     { id: "d54", name: "Buddha bowl de patates douces rôties, pois chiches et avocat", tags: ["bowl", "vegetarien"], minutes: 40,
       ingredients: [
@@ -1307,39 +1208,6 @@
         "Ajouter la crème fraîche et mélanger 2 minutes.",
         "Garnir les baguettes coupées en deux de cette préparation, couvrir de fromage râpé et gratiner 10 minutes."
       ] },
-    { id: "d68", name: "Soupe à l'oignon gratinée", tags: ["soupe", "pas-cher"], minutes: 50,
-      ingredients: [
-        ing("Oignons", 6, "piece"), ing("Beurre", 50, "g"), ing("Farine", 30, "g"), ing("Bouillon cube", 2, "piece"),
-        ing("Baguettes", 1, "piece"), ing("Fromage râpé", 150, "g"), ing("Herbes de Provence", 5, "g")
-      ],
-      steps: [
-        "Émincer les oignons et les faire fondre doucement 20 minutes dans le beurre jusqu'à ce qu'ils soient dorés.",
-        "Ajouter la farine, mélanger 1 minute, puis verser 1,5 litre d'eau avec les bouillons cubes et les herbes.",
-        "Laisser mijoter 15 minutes à petits bouillons.",
-        "Répartir la soupe dans des bols, ajouter des tranches de baguette et le fromage râpé, puis gratiner 8 minutes au four à 200 °C."
-      ] },
-    { id: "d69", name: "Soupe de carottes, lentilles corail et lait de coco", tags: ["soupe", "vegetarien", "pas-cher"], minutes: 35,
-      ingredients: [
-        ing("Carottes", 600, "g"), ing("Lentilles corail", 200, "g"), ing("Lait de coco", 400, "ml"), ing("Oignons", 2, "piece"),
-        ing("Ail", 1, "gousse"), ing("Bouillon cube", 2, "piece"), ing("Curry", 10, "g"), ing("Huile d'olive", 20, "ml"), ing("Coriandre fraîche", 1, "bouquet")
-      ],
-      steps: [
-        "Éplucher et couper les carottes en rondelles, puis émincer les oignons et l'ail.",
-        "Faire revenir les oignons dans l'huile d'olive avec le curry, puis ajouter les carottes et les lentilles.",
-        "Couvrir d'eau avec les bouillons cubes et cuire 20 minutes à petits bouillons.",
-        "Ajouter le lait de coco, mixer la soupe et servir avec la coriandre ciselée."
-      ] },
-    { id: "d70", name: "Soupe de poireaux et pommes de terre", tags: ["soupe", "vegetarien", "pas-cher"], minutes: 35,
-      ingredients: [
-        ing("Poireaux", 4, "piece"), ing("Pommes de terre", 600, "g"), ing("Oignons", 1, "piece"), ing("Bouillon cube", 2, "piece"),
-        ing("Crème fraîche", 150, "ml"), ing("Beurre", 20, "g"), ing("Persil frais", 1, "bouquet")
-      ],
-      steps: [
-        "Laver et émincer les poireaux, éplucher les pommes de terre et les couper en dés, émincer l'oignon.",
-        "Faire fondre les légumes 5 minutes dans le beurre.",
-        "Ajouter 1,2 litre d'eau et les bouillons cubes, puis cuire 20 minutes.",
-        "Ajouter la crème fraîche, mixer la soupe et parsemer de persil ciselé."
-      ] },
     { id: "d71", name: "Soupe de tomates et poivrons rôtis", tags: ["soupe", "vegetarien", "pas-cher"], minutes: 45,
       ingredients: [
         ing("Tomates", 8, "piece"), ing("Poivrons", 3, "piece"), ing("Oignons", 2, "piece"), ing("Ail", 2, "gousse"),
@@ -1404,16 +1272,6 @@
         "Séparer les blancs des jaunes. Ajouter les jaunes au chocolat et mélanger.",
         "Monter les blancs en neige avec le sucre, puis les incorporer délicatement au chocolat.",
         "Verser dans des ramequins et mettre au frais 2 heures avant de servir."
-      ] },
-    { id: "d77", name: "Riz au lait à la vanille", tags: ["dessert", "pas-cher"], minutes: 40,
-      ingredients: [
-        ing("Riz", 200, "g"), ing("Lait", 1500, "ml"), ing("Sucre", 120, "g"), ing("Sucre vanillé", 2, "sachet")
-      ],
-      steps: [
-        "Verser le lait dans une grande casserole avec le riz, le sucre et le sucre vanillé.",
-        "Porter à petits bouillons doucement en remuant régulièrement.",
-        "Faire cuire 30 minutes à feu doux jusqu'à ce que le riz soit tendre et le lait épaissi.",
-        "Verser dans des ramequins et laisser refroidir avant de mettre au frais."
       ] },
     { id: "d78", name: "Salade de fruits frais", tags: ["dessert", "rapide", "pas-cher"], minutes: 15,
       ingredients: [
@@ -1689,18 +1547,6 @@
         "Les déposer sur une plaque avec l'huile d'olive, l'ail émincé, du sel et du poivre.",
         "Rôtir 12 minutes, puis parsemer de parmesan et remettre 4 minutes au four.",
         "Arroser de jus de citron avant de servir."
-      ] },
-    { id: "d103", name: "Navarin d'agneau aux légumes", tags: ["paques", "avance"], minutes: 90,
-      ingredients: [
-        ing("Gigot d'agneau", 1000, "g"), ing("Carottes", 500, "g"), ing("Pommes de terre", 600, "g"), ing("Petits pois surgelés", 300, "g"),
-        ing("Oignons", 2, "piece"), ing("Tomates concassées", 1, "boite400"), ing("Ail", 2, "gousse"), ing("Huile d'olive", 30, "ml"),
-        ing("Bouillon cube", 1, "piece"), ing("Herbes de Provence", 10, "g")
-      ],
-      steps: [
-        "Couper le gigot d'agneau en gros morceaux et les faire dorer dans l'huile d'olive.",
-        "Ajouter les oignons, l'ail et les carottes en rondelles, puis cuire 5 minutes.",
-        "Ajouter les tomates concassées, le bouillon cube, les herbes et un verre d'eau, puis mijoter 45 minutes.",
-        "Ajouter les pommes de terre et les petits pois et poursuivre la cuisson 25 minutes."
       ] },
     { id: "d104", name: "Quiche aux asperges et au jambon", tags: ["paques"], minutes: 50,
       ingredients: [
@@ -2051,7 +1897,7 @@
         "Cuisson sous pression 35 minutes.",
         "Mélanger la crème fraîche avec le jaune d'œuf et le jus de citron, puis incorporer hors du feu."
       ] },
-    { id: "d136", name: "Poulet basquaise au Cookeo", tags: ["cookeo"], minutes: 45,
+    { id: "d136", name: "Poulet basquaise au Cookeo", tags: ["cookeo"], minutes: 45, tip: "Sans Cookeo : faire dorer le poulet à la poêle, ajouter les légumes et les tomates, puis mijoter 30 minutes à couvert à feu doux.",
       ingredients: [
         ing("Cuisses de poulet", 6, "piece"), ing("Poivrons", 3, "piece"), ing("Tomates concassées", 2, "boite400"),
         ing("Oignons", 2, "piece"), ing("Ail", 2, "gousse"), ing("Huile d'olive", 20, "ml"), ing("Paprika", 5, "g")
@@ -2073,7 +1919,7 @@
         "Ajouter les poivrons, les tomates et le lait de coco, puis cuire sous pression 15 minutes.",
         "Servir avec le riz cuit à part."
       ] },
-    { id: "d138", name: "Chili con carne au Cookeo", tags: ["cookeo", "pas-cher"], minutes: 40,
+    { id: "d138", name: "Chili con carne au Cookeo", tags: ["cookeo", "pas-cher"], minutes: 40, tip: "Sans Cookeo : faire revenir la viande et les oignons à la poêle, puis mijoter 30 minutes à feu doux avec les tomates et les haricots.",
       ingredients: [
         ing("Viande hachée de bœuf", 500, "g"), ing("Haricots rouges", 2, "boite"), ing("Maïs en conserve", 1, "boite"),
         ing("Tomates concassées", 2, "boite400"), ing("Oignons", 2, "piece"), ing("Ail", 2, "gousse"), ing("Épices mexicaines", 15, "g"), ing("Huile d'olive", 20, "ml")
@@ -2172,7 +2018,7 @@
         "Poser les noix de Saint-Jacques sur les poireaux et cuire sous pression 4 minutes.",
         "Ajouter le jus de citron et servir aussitôt."
       ] },
-    { id: "d147", name: "Soupe à l'oignon gratinée au Cookeo", tags: ["cookeo", "soupe"], minutes: 45,
+    { id: "d147", name: "Soupe à l'oignon gratinée au Cookeo", tags: ["cookeo", "soupe"], minutes: 45, tip: "Sans Cookeo : faire fondre les oignons 20 minutes dans le beurre, ajouter le bouillon et le pain, puis gratiner 5 minutes au four.",
       ingredients: [
         ing("Oignons", 5, "piece"), ing("Bouillon cube", 2, "piece"), ing("Beurre", 40, "g"),
         ing("Baguettes", 2, "piece"), ing("Fromage râpé", 150, "g"), ing("Farine", 20, "g")
@@ -2194,7 +2040,7 @@
         "Cuisson sous pression 10 minutes.",
         "Ajouter la crème fraîche et mixer finement."
       ] },
-    { id: "d149", name: "Velouté de potiron au Cookeo", tags: ["cookeo", "soupe", "vegetarien", "pas-cher"], minutes: 30,
+    { id: "d149", name: "Velouté de potiron au Cookeo", tags: ["cookeo", "soupe", "vegetarien", "pas-cher"], minutes: 30, tip: "Sans Cookeo : cuire le potiron et les pommes de terre 20 minutes à l'eau bouillante avec le bouillon, puis mixer avec la crème.",
       ingredients: [
         ing("Potiron", 900, "g"), ing("Pommes de terre", 300, "g"), ing("Oignons", 1, "piece"),
         ing("Crème fraîche", 100, "ml"), ing("Bouillon cube", 1, "piece"), ing("Beurre", 20, "g")
@@ -2205,7 +2051,7 @@
         "Cuisson sous pression 10 minutes.",
         "Ajouter la crème fraîche et mixer finement."
       ] },
-    { id: "d150", name: "Soupe d'hiver aux légumes au Cookeo", tags: ["cookeo", "soupe", "vegetarien", "pas-cher"], minutes: 35,
+    { id: "d150", name: "Soupe d'hiver aux légumes au Cookeo", tags: ["cookeo", "soupe", "vegetarien", "pas-cher"], minutes: 35, tip: "Sans Cookeo : cuire les légumes 25 minutes à l'eau bouillante avec le bouillon, puis mixer avec le beurre.",
       ingredients: [
         ing("Poireaux", 2, "piece"), ing("Carottes", 300, "g"), ing("Pommes de terre", 400, "g"),
         ing("Navets", 2, "piece"), ing("Oignons", 1, "piece"), ing("Bouillon cube", 2, "piece"), ing("Beurre", 20, "g")
@@ -2227,7 +2073,7 @@
         "Cuisson sous pression 15 minutes.",
         "Verser dans un plat, parsemer de fromage râpé et gratiner 10 minutes au four à 200 °C."
       ] },
-    { id: "d152", name: "Curry de légumes aux pois chiches au Cookeo", tags: ["cookeo", "vegetarien", "pas-cher"], minutes: 35,
+    { id: "d152", name: "Curry de légumes aux pois chiches au Cookeo", tags: ["cookeo", "vegetarien", "pas-cher"], minutes: 35, tip: "Sans Cookeo : faire revenir les oignons et le curry, ajouter les légumes et le lait de coco, puis mijoter 20 minutes à couvert.",
       ingredients: [
         ing("Pois chiches", 1, "boite"), ing("Patates douces", 500, "g"), ing("Poivrons", 2, "piece"),
         ing("Lait de coco", 400, "ml"), ing("Curry", 15, "g"), ing("Épinards frais", 200, "g"), ing("Oignons", 1, "piece"), ing("Riz", 300, "g")
@@ -2282,7 +2128,7 @@
         "Ajouter les tomates concassées et cuire sous pression 12 minutes.",
         "Servir avec des pâtes ou du riz."
       ] },
-    { id: "d157", name: "Riz au lait crémeux au Cookeo", tags: ["cookeo", "dessert", "gouter", "vegetarien", "pas-cher"], minutes: 40,
+    { id: "d157", name: "Riz au lait crémeux au Cookeo", tags: ["cookeo", "dessert", "gouter", "vegetarien", "pas-cher"], minutes: 40, tip: "Sans Cookeo : cuire le riz et le lait 30 minutes à feu doux en remuant, puis ajouter le sucre en fin de cuisson.",
       ingredients: [
         ing("Riz", 150, "g"), ing("Lait", 1000, "ml"), ing("Sucre", 100, "g"), ing("Sucre vanillé", 2, "sachet")
       ],
@@ -2312,7 +2158,7 @@
         "Cuisson sous pression 8 minutes.",
         "Mixer et servir tiède ou bien frais."
       ] },
-    { id: "d160", name: "Couscous de poulet et merguez au Cookeo", tags: ["cookeo"], minutes: 50,
+    { id: "d160", name: "Couscous de poulet et merguez au Cookeo", tags: ["cookeo"], minutes: 50, tip: "Sans Cookeo : faire dorer le poulet et les merguez à la poêle, puis mijoter 30 minutes avec les légumes. Préparer la semoule à part.",
       ingredients: [
         ing("Semoule à couscous", 500, "g"), ing("Cuisses de poulet", 4, "piece"), ing("Merguez", 6, "piece"),
         ing("Courgettes", 2, "piece"), ing("Carottes", 3, "piece"), ing("Pois chiches", 1, "boite"),
@@ -2324,7 +2170,7 @@
         "Cuisson sous pression 20 minutes.",
         "Préparer la semoule et servir avec le bouillon et les légumes."
       ] },
-    { id: "d161", name: "Navarin d'agneau au Cookeo", tags: ["cookeo", "avance"], minutes: 70,
+    { id: "d161", name: "Navarin d'agneau au Cookeo", tags: ["cookeo", "avance"], minutes: 70, tip: "Sans Cookeo : faire dorer l'agneau à la poêle, puis mijoter 1 heure à couvert avec les légumes.",
       ingredients: [
         ing("Épaule d'agneau", 900, "g"), ing("Carottes", 400, "g"), ing("Navets", 3, "piece"), ing("Pommes de terre", 600, "g"),
         ing("Petits pois surgelés", 300, "g"), ing("Oignons", 2, "piece"), ing("Tomates concassées", 1, "boite400"), ing("Herbes de Provence", 10, "g"), ing("Huile d'olive", 20, "ml")
@@ -2335,7 +2181,7 @@
         "Ajouter les carottes, les navets, les pommes de terre, les tomates, les herbes et 300 ml d'eau.",
         "Cuisson sous pression 30 minutes, puis ajouter les petits pois et laisser chauffer 5 minutes."
       ] },
-    { id: "d162", name: "Soupe de lentilles corail au lait de coco au Cookeo", tags: ["cookeo", "soupe", "vegetarien", "pas-cher", "rapide"], minutes: 30,
+    { id: "d162", name: "Soupe de lentilles corail au lait de coco au Cookeo", tags: ["cookeo", "soupe", "vegetarien", "pas-cher", "rapide"], minutes: 30, tip: "Sans Cookeo : cuire les lentilles 20 minutes avec les carottes et le bouillon, puis ajouter le lait de coco et mixer.",
       ingredients: [
         ing("Lentilles corail", 300, "g"), ing("Lait de coco", 400, "ml"), ing("Carottes", 200, "g"),
         ing("Oignons", 1, "piece"), ing("Curry", 10, "g"), ing("Bouillon cube", 1, "piece")
@@ -2378,17 +2224,6 @@
         "Laisser reposer la pâte 10 minutes.",
         "Cuire les crêpes à la poêle chaude beurrée, 1 minute par face.",
         "Napper chaque crêpe de miel tiède et plier en triangle."
-      ] },
-    { id: "d166", name: "Tarte aux pommes", tags: ["zelda", "dessert", "gouter"], minutes: 50,
-      ingredients: [
-        ing("Pâte brisée", 1, "rouleau"), ing("Pommes", 6, "piece"), ing("Sucre", 80, "g"),
-        ing("Beurre", 40, "g"), ing("Sucre vanillé", 1, "sachet")
-      ],
-      steps: [
-        "Préchauffer le four à 200 °C et foncer un moule avec la pâte brisée.",
-        "Éplucher les pommes, les couper en fines tranches et les ranger sur la pâte.",
-        "Saupoudrer de sucre et de sucre vanillé, puis parsemer de noisettes de beurre.",
-        "Cuire 30 minutes au four à 200 °C et servir tiède."
       ] },
     { id: "d167", name: "Curry de volaille", tags: ["zelda"], minutes: 35,
       ingredients: [
@@ -2466,19 +2301,6 @@
         "Badigeonner les filets de colin avec cette marinade.",
         "Faire griller les filets 8 minutes à la poêle, en les retournant à mi-cuisson.",
         "Ajouter une noisette de beurre et servir avec le reste de citron."
-      ] },
-    { id: "d174", name: "Carbonade flamande", tags: ["avance", "pas-cher"], minutes: 165,
-      ingredients: [
-        ing("Bœuf à braiser", 1000, "g"), ing("Oignons", 4, "piece"), ing("Bière brune", 500, "ml"), ing("Cassonade", 30, "g"),
-        ing("Pain d'épices", 4, "tranche"), ing("Moutarde", 20, "g"), ing("Vinaigre balsamique", 20, "ml"),
-        ing("Farine", 30, "g"), ing("Beurre", 30, "g"), ing("Bouillon cube", 1, "piece")
-      ],
-      steps: [
-        "Éplucher et émincer les oignons. Couper le bœuf en gros cubes.",
-        "Faire revenir les oignons dans le beurre 10 minutes à feu doux, puis ajouter la viande et la farine et mélanger 2 minutes.",
-        "Ajouter la bière, la cassonade, le bouillon, le vinaigre et 200 ml d'eau, puis porter à frémissement.",
-        "Tartiner les tranches de pain d'épices de moutarde et les poser sur la viande, côté moutarde vers le bas.",
-        "Couvrir et laisser mijoter 2 heures à feu doux. Servir avec des frites ou des pommes de terre vapeur."
       ] },
     { id: "d175", name: "Omelette aux légumes", tags: ["zelda", "rapide", "vegetarien", "pas-cher"], minutes: 15,
       ingredients: [
@@ -2691,7 +2513,7 @@
         "Placer le bol au-dessus d'une casserole d'eau frémissante et fouetter jusqu'à ce que le mélange épaississe.",
         "Ajouter le beurre fondu en filet en fouettant, saler, poivrer et servir avec du poisson ou des légumes."
       ] },
-    { id: "d195", name: "Carbonade flamande au Cookeo", tags: ["cookeo"], minutes: 75,
+    { id: "d195", name: "Carbonade flamande au Cookeo", tags: ["cookeo"], minutes: 75, tip: "Sans Cookeo : faire dorer la viande et les oignons, puis mijoter 2 heures à couvert à feu doux avec la bière et les épices.",
       ingredients: [
         ing("Bœuf à braiser", 1000, "g"), ing("Oignons", 4, "piece"), ing("Bière brune", 500, "ml"), ing("Cassonade", 30, "g"),
         ing("Pain d'épices", 4, "tranche"), ing("Moutarde", 20, "g"), ing("Vinaigre balsamique", 20, "ml"),
@@ -2752,17 +2574,6 @@
         "Ajouter l'ail haché et verser l'huile d'olive en filet en fouettant.",
         "Saler, poivrer et servir sur des pâtes, une salade ou des tomates."
       ] },
-    { id: "d201", name: "Croque-monsieur", tags: ["fromage", "rapide", "pas-cher"], minutes: 20,
-      ingredients: [
-        ing("Pain de mie", 1, "paquet"), ing("Jambon", 6, "tranche"), ing("Emmental en tranches", 6, "tranche"),
-        ing("Beurre", 30, "g"), ing("Lait", 100, "ml"), ing("Farine", 20, "g"), ing("Moutarde", 15, "g")
-      ],
-      steps: [
-        "Préchauffer le four à 200 °C.",
-        "Faire fondre le beurre, ajouter la farine puis le lait pour obtenir une béchamel épaisse.",
-        "Tartiner les tranches de pain de moutarde et de béchamel, puis garnir de jambon et d'emmental.",
-        "Fermer les sandwichs, ajouter un peu d'emmental dessus et cuire 10 minutes au four à 200 °C."
-      ] },
     { id: "d202", name: "Fondue savoyarde", tags: ["fromage", "vegetarien"], minutes: 25,
       ingredients: [
         ing("Comté", 400, "g"), ing("Beaufort", 400, "g"), ing("Vin blanc", 300, "ml"), ing("Ail", 2, "gousse"), ing("Baguettes", 2, "piece")
@@ -2772,18 +2583,6 @@
         "Râper le Comté et le Beaufort.",
         "Verser le vin blanc et laisser frémir, puis ajouter les fromages petit à petit en remuant.",
         "Couper les baguettes en cubes et servir la fondue bien chaude."
-      ] },
-    { id: "d203", name: "Tartiflette", tags: ["fromage", "avance"], minutes: 60,
-      ingredients: [
-        ing("Pommes de terre", 1000, "g"), ing("Reblochon", 1, "piece"), ing("Lardons", 200, "g"),
-        ing("Oignons", 2, "piece"), ing("Crème fraîche", 150, "ml"), ing("Vin blanc", 50, "ml")
-      ],
-      steps: [
-        "Préchauffer le four à 200 °C et couper les pommes de terre en rondelles.",
-        "Les faire cuire 20 minutes à l'eau salée ou à la vapeur.",
-        "Faire revenir les lardons et les oignons, puis ajouter le vin blanc et la crème fraîche.",
-        "Dans un plat, alterner pommes de terre et mélange lardons-oignons, poser le reblochon coupé en deux dessus.",
-        "Cuire 20 minutes au four à 200 °C."
       ] },
     { id: "d204", name: "Gratin de pâtes au fromage", tags: ["fromage", "rapide", "pas-cher", "vegetarien"], minutes: 35,
       ingredients: [
@@ -2795,17 +2594,6 @@
         "Faire fondre le beurre, ajouter la farine, le lait et la crème pour faire une béchamel.",
         "Ajouter la moutarde et la moitié du fromage râpé.",
         "Mélanger avec les pâtes, verser dans un plat, couvrir du reste de fromage et cuire 15 minutes au four."
-      ] },
-    { id: "d205", name: "Quiche lorraine", tags: ["fromage"], minutes: 50,
-      ingredients: [
-        ing("Pâte brisée", 1, "rouleau"), ing("Lardons", 200, "g"), ing("Œufs", 4, "piece"),
-        ing("Crème fraîche", 200, "ml"), ing("Lait", 100, "ml"), ing("Fromage râpé", 100, "g")
-      ],
-      steps: [
-        "Préchauffer le four à 200 °C et foncer un moule avec la pâte brisée.",
-        "Faire revenir les lardons à la poêle sans matière grasse.",
-        "Battre les œufs avec la crème fraîche, le lait et le fromage râpé.",
-        "Répartir les lardons sur la pâte, verser le mélange et cuire 30 minutes au four à 200 °C."
       ] },
     { id: "d206", name: "Gougères au comté", tags: ["fromage", "gouter"], minutes: 40,
       ingredients: [
@@ -2848,17 +2636,6 @@
         "Faire cuire les filets de poulet à la poêle 10 minutes, puis les couper en lamelles.",
         "Préparer la sauce : mélanger le jaune d'œuf, la moutarde, l'ail, le jus de citron et l'huile d'olive en fouettant.",
         "Mélanger la salade, le poulet, les croûtons et la sauce, puis parsemer de parmesan."
-      ] },
-    { id: "d210", name: "Gratin de chou-fleur", tags: ["fromage", "vegetarien", "pas-cher"], minutes: 45,
-      ingredients: [
-        ing("Chou-fleur", 1, "piece"), ing("Crème fraîche", 200, "ml"), ing("Fromage râpé", 150, "g"),
-        ing("Lait", 200, "ml"), ing("Beurre", 30, "g"), ing("Farine", 30, "g")
-      ],
-      steps: [
-        "Préchauffer le four à 200 °C et séparer le chou-fleur en bouquets.",
-        "Le faire cuire 10 minutes à l'eau salée ou à la vapeur, puis l'égoutter.",
-        "Faire une béchamel avec le beurre, la farine, le lait et la crème fraîche.",
-        "Mettre le chou-fleur dans un plat, napper de béchamel, couvrir de fromage râpé et cuire 20 minutes au four."
       ] },
     { id: "d211", name: "Brochette de viande", tags: ["zelda", "rapide", "pas-cher"], minutes: 20,
       ingredients: [
@@ -3360,7 +3137,7 @@
         "Cuire 10 minutes à la vapeur.",
         "Servir tiède."
       ] },
-    { id: "d261", name: "Hachis parmentier au Cookeo", tags: ["cookeo", "avance"], minutes: 60,
+    { id: "d261", name: "Hachis parmentier au Cookeo", tags: ["cookeo", "avance"], minutes: 60, tip: "Sans Cookeo : cuire les pommes de terre 20 minutes à l'eau, faire dorer la viande à la poêle, puis gratiner 20 minutes au four à 200 °C.",
       ingredients: [
         ing("Viande hachée de bœuf", 500, "g"), ing("Pommes de terre", 1000, "g"), ing("Oignons", 2, "piece"), ing("Tomates concassées", 1, "boite400"),
         ing("Fromage râpé", 100, "g"), ing("Lait", 150, "ml"), ing("Beurre", 40, "g"), ing("Ail", 2, "gousse"), ing("Huile d'olive", 20, "ml")
@@ -3371,7 +3148,7 @@
         "Cuire les pommes de terre coupées en morceaux 15 minutes à la vapeur, puis les écraser avec le lait et le beurre.",
         "Mettre la purée sur la viande, parsemer de fromage râpé et faire gratiner 5 minutes en mode Four."
       ] },
-    { id: "d262", name: "Lasagnes bolognaise au Cookeo", tags: ["cookeo", "avance"], minutes: 65,
+    { id: "d262", name: "Lasagnes bolognaise au Cookeo", tags: ["cookeo", "avance"], minutes: 65, tip: "Sans Cookeo : préparer la bolognaise à la poêle et la béchamel dans une casserole, puis cuire 35 minutes au four à 200 °C.",
       ingredients: [
         ing("Pâtes à lasagnes", 1, "boite"), ing("Viande hachée de bœuf", 600, "g"), ing("Tomates concassées", 2, "boite400"), ing("Oignons", 2, "piece"),
         ing("Carottes", 2, "piece"), ing("Ail", 2, "gousse"), ing("Fromage râpé", 150, "g"), ing("Crème fraîche", 150, "ml"), ing("Huile d'olive", 20, "ml")
@@ -3393,7 +3170,7 @@
         "Ajouter les légumes, la crème fraîche et 100 ml d'eau, puis cuire sous pression 15 minutes.",
         "Parsemer de fromage râpé et faire gratiner 5 minutes en mode Four."
       ] },
-    { id: "d264", name: "Poulet rôti aux herbes et aux pommes de terre au Cookeo", tags: ["cookeo", "avance"], minutes: 50,
+    { id: "d264", name: "Poulet rôti aux herbes et aux pommes de terre au Cookeo", tags: ["cookeo", "avance"], minutes: 50, tip: "Sans Cookeo : enfourner le poulet et les pommes de terre 1 heure à 200 °C en arrosant toutes les 20 minutes.",
       ingredients: [
         ing("Poulet fermier", 1, "piece"), ing("Pommes de terre", 900, "g"), ing("Oignons", 2, "piece"), ing("Ail", 3, "gousse"),
         ing("Huile d'olive", 30, "ml"), ing("Herbes de Provence", 15, "g"), ing("Bouillon cube", 1, "piece"), ing("Beurre", 30, "g")
@@ -3481,7 +3258,7 @@
         "Ajouter la crème, la moutarde, le bouillon et 100 ml d'eau, puis cuire sous pression 12 minutes.",
         "Servir avec du riz ou des pommes de terre."
       ] },
-    { id: "d272", name: "Bœuf aux carottes au Cookeo", tags: ["cookeo", "avance"], minutes: 75,
+    { id: "d272", name: "Bœuf aux carottes au Cookeo", tags: ["cookeo", "avance"], minutes: 75, tip: "Sans Cookeo : faire dorer la viande à la poêle, puis mijoter 1 heure 30 à couvert à feu doux.",
       ingredients: [
         ing("Bœuf à braiser", 800, "g"), ing("Carottes", 600, "g"), ing("Oignons", 2, "piece"), ing("Ail", 2, "gousse"),
         ing("Tomates concassées", 1, "boite400"), ing("Bouillon cube", 1, "piece"), ing("Farine", 30, "g"), ing("Huile d'olive", 20, "ml"), ing("Herbes de Provence", 10, "g")
@@ -3514,7 +3291,7 @@
         "Ajouter les poivrons, les tomates et 100 ml d'eau, puis cuire sous pression 20 minutes.",
         "Ajouter la crème fraîche, mélanger et servir avec du riz."
       ] },
-    { id: "d275", name: "Chou-fleur gratiné au Cookeo", tags: ["cookeo", "vegetarien", "pas-cher"], minutes: 35,
+    { id: "d275", name: "Chou-fleur gratiné au Cookeo", tags: ["cookeo", "vegetarien", "pas-cher"], minutes: 35, tip: "Sans Cookeo : cuire le chou-fleur et les pommes de terre 15 minutes à l'eau, puis gratiner 25 minutes au four à 200 °C.",
       ingredients: [
         ing("Chou-fleur", 1, "piece"), ing("Pommes de terre", 400, "g"), ing("Crème fraîche", 200, "ml"), ing("Fromage râpé", 100, "g"),
         ing("Bouillon cube", 1, "piece"), ing("Beurre", 20, "g"), ing("Ail", 1, "gousse")
@@ -3587,7 +3364,7 @@
         "Ajouter les légumes, le bouillon, les herbes et 800 ml d'eau, puis cuire sous pression 15 minutes.",
         "Ajouter la crème fraîche et mixer la soupe."
       ] },
-    { id: "d282", name: "Soupe de poireaux et pommes de terre au Cookeo", tags: ["cookeo", "soupe", "vegetarien", "pas-cher"], minutes: 35,
+    { id: "d282", name: "Soupe de poireaux et pommes de terre au Cookeo", tags: ["cookeo", "soupe", "vegetarien", "pas-cher"], minutes: 35, tip: "Sans Cookeo : cuire les légumes 25 minutes à l'eau bouillante avec le bouillon, puis mixer avec la crème.",
       ingredients: [
         ing("Poireaux", 4, "piece"), ing("Pommes de terre", 600, "g"), ing("Oignons", 1, "piece"), ing("Bouillon cube", 2, "piece"),
         ing("Beurre", 20, "g"), ing("Crème fraîche", 100, "ml")
@@ -3664,7 +3441,7 @@
         "Remettre la viande et cuire sous pression 12 minutes.",
         "Trancher la viande, napper de sauce et parsemer de persil."
       ] },
-    { id: "d289", name: "Escalopes de dinde à la moutarde au Cookeo", tags: ["cookeo", "rapide"], minutes: 30,
+    { id: "d289", name: "Escalopes de dinde à la moutarde au Cookeo", tags: ["cookeo", "rapide"], minutes: 30, tip: "Sans Cookeo : saisir les escalopes à la poêle, ajouter la crème et la moutarde, puis mijoter 10 minutes à feu doux.",
       ingredients: [
         ing("Escalopes de dinde", 600, "g"), ing("Moutarde", 40, "g"), ing("Crème fraîche", 200, "ml"), ing("Oignons", 1, "piece"),
         ing("Bouillon cube", 1, "piece"), ing("Huile d'olive", 20, "ml"), ing("Herbes de Provence", 5, "g")
@@ -3684,7 +3461,369 @@
         "Fouetter les œufs avec le sucre et la farine, puis incorporer le mélange au chocolat chaud.",
         "Répartir dans des ramequins et les poser dans le panier vapeur.",
         "Cuire sous pression 8 minutes, puis laisser refroidir au moins 1 heure."
+      ] },
+    { id: "d291", name: "Moules marinière et frites", tags: ["rapide"], minutes: 35,
+      ingredients: [
+        ing("Moules", 1500, "g"), ing("Pommes de terre", 1000, "g"), ing("Échalote", 2, "piece"), ing("Vin blanc", 150, "ml"), ing("Beurre", 40, "g"), ing("Persil frais", 1, "bouquet"), ing("Crème fraîche", 100, "ml"), ing("Ail", 1, "gousse"), ing("Huile de tournesol", 400, "ml")
+      ],
+      steps: [
+        "Laver les moules et gratter les coquilles. Éplucher les pommes de terre et les couper en frites.",
+        "Faire cuire les frites 15 à 20 minutes à la poêle dans l'huile de tournesol bien chaude, puis les égoutter et saler.",
+        "Faire suer l'échalote et l'ail dans le beurre, ajouter le vin blanc et les moules.",
+        "Couvrir et cuire 5 à 8 minutes jusqu'à ce que les moules soient ouvertes. Jeter celles qui restent fermées.",
+        "Ajouter la crème fraîche et le persil, mélanger et servir avec les frites."
+      ] },
+    { id: "d292", name: "Calamars à la provençale", tags: ["rapide"], minutes: 40,
+      ingredients: [
+        ing("Calamars", 800, "g"), ing("Tomates concassées", 2, "boite400"), ing("Oignons", 2, "piece"), ing("Ail", 2, "gousse"), ing("Persil frais", 1, "bouquet"), ing("Huile d'olive", 30, "ml"), ing("Vin blanc", 100, "ml"), ing("Riz", 300, "g")
+      ],
+      steps: [
+        "Nettoyer les calamars et les couper en anneaux. Émincer les oignons et l'ail.",
+        "Faire revenir les oignons et l'ail dans l'huile d'olive, ajouter les calamars et le vin blanc, puis cuire 5 minutes.",
+        "Ajouter les tomates concassées, saler, poivrer et laisser mijoter 20 minutes à couvert.",
+        "Cuire le riz pendant ce temps. Servir les calamars avec le riz et parsemer de persil."
+      ] },
+    { id: "d293", name: "Truite aux amandes", tags: ["rapide"], minutes: 30,
+      ingredients: [
+        ing("Filets de truite", 600, "g"), ing("Amandes effilées", 60, "g"), ing("Beurre", 40, "g"), ing("Citron", 1, "piece"), ing("Persil frais", 1, "bouquet"), ing("Haricots verts surgelés", 600, "g")
+      ],
+      steps: [
+        "Faire cuire les haricots verts 10 minutes dans l'eau bouillante salée, puis les égoutter.",
+        "Faire fondre le beurre dans une poêle et cuire les filets de truite 4 minutes de chaque côté. Saler et poivrer.",
+        "Faire griller les amandes effilées 2 minutes à sec dans une poêle.",
+        "Arroser la truite de jus de citron, parsemer d'amandes et de persil, puis servir avec les haricots verts."
+      ] },
+    { id: "d294", name: "Papillote de saumon aux légumes", tags: ["rapide"], minutes: 35,
+      ingredients: [
+        ing("Pavés de saumon", 600, "g"), ing("Courgettes", 2, "piece"), ing("Carottes", 2, "piece"), ing("Citron", 1, "piece"), ing("Huile d'olive", 20, "ml"), ing("Herbes de Provence", 8, "g"), ing("Riz", 300, "g"), ing("Oignons", 1, "piece")
+      ],
+      steps: [
+        "Préchauffer le four à 200 °C. Couper les courgettes, les carottes et l'oignon en fines lamelles.",
+        "Déposer chaque pavé de saumon sur une feuille de papier cuisson avec des légumes, une rondelle de citron, un filet d'huile d'olive et des herbes.",
+        "Fermer les papillotes et les poser sur une plaque. Cuire 20 minutes au four.",
+        "Cuire le riz pendant ce temps et servir avec les papillotes."
+      ] },
+    { id: "d295", name: "Brandade de morue", tags: ["avance"], minutes: 45,
+      ingredients: [
+        ing("Morue", 800, "g"), ing("Pommes de terre", 800, "g"), ing("Lait", 200, "ml"), ing("Crème fraîche", 150, "ml"), ing("Ail", 2, "gousse"), ing("Huile d'olive", 40, "ml"), ing("Chapelure", 40, "g"), ing("Persil frais", 1, "bouquet")
+      ],
+      steps: [
+        "Si la morue est salée, la faire dessaler 12 heures dans l'eau froide en changeant l'eau plusieurs fois.",
+        "Cuire la morue 10 minutes dans le lait frémissant, puis l'égoutter et l'émietter.",
+        "Faire cuire les pommes de terre 20 minutes à l'eau salée. Les écraser avec l'ail, l'huile d'olive et la crème fraîche.",
+        "Ajouter la morue et le persil, mélanger. Verser dans un plat, parsemer de chapelure.",
+        "Gratiner 15 minutes au four à 200 °C."
+      ] },
+    { id: "d296", name: "Parmentier de poisson", tags: ["pas-cher", "avance"], minutes: 45,
+      ingredients: [
+        ing("Filets de colin", 700, "g"), ing("Pommes de terre", 1000, "g"), ing("Lait", 200, "ml"), ing("Beurre", 40, "g"), ing("Oignons", 2, "piece"), ing("Fromage râpé", 100, "g"), ing("Persil frais", 1, "bouquet"), ing("Huile d'olive", 20, "ml")
+      ],
+      steps: [
+        "Éplucher et cuire les pommes de terre 20 minutes à l'eau salée, puis les écraser avec le lait et le beurre.",
+        "Faire revenir les oignons dans l'huile d'olive, ajouter les filets de colin en morceaux et cuire 8 minutes.",
+        "Émietter le poisson à la fourchette, ajouter le persil, saler et poivrer.",
+        "Dans un plat, étaler le poisson puis la purée. Parsemer de fromage râpé.",
+        "Cuire 20 minutes au four à 200 °C."
+      ] },
+    { id: "d297", name: "Pot-au-feu au Cookeo", tags: ["cookeo", "avance"], minutes: 90, tip: "Sans Cookeo : cuire la viande et les légumes 2 heures à petits bouillons dans une grande marmite.",
+      ingredients: [
+        ing("Bœuf à braiser", 1000, "g"), ing("Carottes", 500, "g"), ing("Poireaux", 3, "piece"), ing("Navets", 3, "piece"), ing("Pommes de terre", 600, "g"), ing("Oignons", 2, "piece"), ing("Bouillon cube", 2, "piece"), ing("Ail", 2, "gousse"), ing("Herbes de Provence", 10, "g")
+      ],
+      steps: [
+        "Mode Dorer : faire dorer la viande avec les oignons émincés.",
+        "Ajouter les carottes, les poireaux, les navets, l'ail, les bouillons et 1,5 litre d'eau.",
+        "Cuisson sous pression 40 minutes.",
+        "Ajouter les pommes de terre coupées en morceaux et cuire encore 15 minutes sous pression.",
+        "Servir la viande et les légumes avec un peu de bouillon."
+      ] },
+    { id: "d298", name: "Coq au vin au Cookeo", tags: ["cookeo", "avance"], minutes: 80, tip: "Sans Cookeo : faire dorer le poulet, puis mijoter 1 heure à couvert avec le vin et les légumes.",
+      ingredients: [
+        ing("Cuisses de poulet", 6, "piece"), ing("Lardons", 200, "g"), ing("Vin rouge", 400, "ml"), ing("Champignons de Paris", 300, "g"), ing("Oignons", 2, "piece"), ing("Ail", 2, "gousse"), ing("Farine", 30, "g"), ing("Bouillon cube", 1, "piece"), ing("Herbes de Provence", 10, "g"), ing("Beurre", 20, "g")
+      ],
+      steps: [
+        "Mode Dorer : faire revenir les lardons, puis le poulet et les oignons dans le beurre.",
+        "Ajouter la farine, mélanger, puis verser le vin rouge, le bouillon, l'ail, les herbes et les champignons.",
+        "Cuisson sous pression 35 minutes.",
+        "Servir avec des pommes de terre ou des pâtes."
+      ] },
+    { id: "d299", name: "Choucroute garnie au Cookeo", tags: ["cookeo", "avance"], minutes: 75, tip: "Sans Cookeo : faire mijoter la choucroute 1 heure à couvert avec le vin blanc, puis ajouter les viandes 20 minutes.",
+      ingredients: [
+        ing("Choucroute", 1000, "g"), ing("Lardons", 200, "g"), ing("Saucisses de Strasbourg", 8, "piece"), ing("Côtes de porc", 4, "piece"), ing("Pommes de terre", 800, "g"), ing("Oignons", 2, "piece"), ing("Vin blanc", 200, "ml"), ing("Ail", 2, "gousse"), ing("Huile d'olive", 20, "ml")
+      ],
+      steps: [
+        "Mode Dorer : faire dorer les côtes de porc et les oignons dans l'huile d'olive.",
+        "Ajouter la choucroute, le vin blanc, l'ail et les pommes de terre coupées en morceaux.",
+        "Déposer les lardons et les saucisses sur le dessus.",
+        "Cuisson sous pression 25 minutes, puis mélanger et servir."
+      ] },
+    { id: "d300", name: "Lapin à la moutarde", tags: ["avance"], minutes: 70,
+      ingredients: [
+        ing("Lapin", 1200, "g"), ing("Moutarde", 40, "g"), ing("Crème fraîche", 250, "ml"), ing("Oignons", 2, "piece"), ing("Ail", 2, "gousse"), ing("Vin blanc", 150, "ml"), ing("Herbes de Provence", 10, "g"), ing("Huile d'olive", 25, "ml"), ing("Beurre", 20, "g")
+      ],
+      steps: [
+        "Badigeonner les morceaux de lapin de moutarde.",
+        "Faire dorer le lapin dans l'huile d'olive et le beurre, puis ajouter les oignons, l'ail, le vin blanc et les herbes.",
+        "Couvrir et laisser mijoter 40 minutes à feu doux.",
+        "Ajouter la crème fraîche et cuire encore 5 minutes. Servir avec du riz ou une purée."
+      ] },
+    { id: "d301", name: "Endives au jambon gratinées", tags: ["avance"], minutes: 50,
+      ingredients: [
+        ing("Endives", 8, "piece"), ing("Jambon", 8, "tranche"), ing("Fromage râpé", 120, "g"), ing("Crème fraîche", 200, "ml"), ing("Lait", 200, "ml"), ing("Farine", 30, "g"), ing("Beurre", 30, "g"), ing("Moutarde", 15, "g")
+      ],
+      steps: [
+        "Laver les endives et les cuire 15 minutes à l'eau bouillante salée, puis bien les égoutter.",
+        "Préparer la béchamel : faire fondre le beurre, ajouter la farine, puis le lait petit à petit en fouettant.",
+        "Ajouter la crème fraîche et la moutarde à la béchamel, saler et poivrer.",
+        "Rouler chaque endive dans une tranche de jambon et les ranger dans un plat.",
+        "Napper de béchamel, parsemer de fromage râpé et gratiner 20 minutes au four à 200 °C."
+      ] },
+    { id: "d302", name: "Paella au Cookeo", tags: ["cookeo"], minutes: 55, tip: "Sans Cookeo : faire revenir le poulet et les légumes dans une grande poêle, ajouter le riz et le bouillon, puis cuire 20 minutes à couvert.",
+      ingredients: [
+        ing("Riz", 400, "g"), ing("Cuisses de poulet", 4, "piece"), ing("Merguez", 6, "piece"), ing("Crevettes décortiquées", 200, "g"), ing("Moules", 500, "g"), ing("Poivrons", 2, "piece"), ing("Tomates concassées", 1, "boite400"), ing("Oignons", 2, "piece"), ing("Ail", 2, "gousse"), ing("Petits pois surgelés", 150, "g"), ing("Citron", 1, "piece"), ing("Paprika", 8, "g"), ing("Huile d'olive", 30, "ml"), ing("Bouillon cube", 2, "piece")
+      ],
+      steps: [
+        "Mode Dorer : faire dorer le poulet et les merguez, puis ajouter les oignons, les poivrons, l'ail et le paprika.",
+        "Ajouter le riz, les tomates concassées, les bouillons et 700 ml d'eau.",
+        "Ajouter les moules, les crevettes et les petits pois.",
+        "Cuisson sous pression 8 minutes, puis mélanger et servir avec des quartiers de citron."
+      ] },
+    { id: "d303", name: "Pad thaï au poulet", tags: ["rapide"], minutes: 30,
+      ingredients: [
+        ing("Nouilles chinoises", 400, "g"), ing("Filets de poulet", 500, "g"), ing("Œufs", 3, "piece"), ing("Carottes", 2, "piece"), ing("Pousses de soja", 150, "g"), ing("Ail", 2, "gousse"), ing("Sauce soja", 50, "ml"), ing("Citron", 1, "piece"), ing("Cacahuètes", 80, "g"), ing("Huile de tournesol", 25, "ml"), ing("Sucre", 20, "g")
+      ],
+      steps: [
+        "Cuire les nouilles chinoises selon le paquet, puis les égoutter.",
+        "Couper le poulet en lamelles et le faire sauter 6 minutes dans l'huile de tournesol, puis le réserver.",
+        "Brouiller les œufs dans la poêle, ajouter les carottes râpées, l'ail et les pousses de soja.",
+        "Remettre le poulet et les nouilles, ajouter la sauce soja, le jus de citron et le sucre.",
+        "Mélanger et servir avec les cacahuètes concassées."
+      ] },
+    { id: "d304", name: "Bo bun au bœuf", tags: ["rapide"], minutes: 30,
+      ingredients: [
+        ing("Vermicelles de riz", 400, "g"), ing("Bœuf à griller", 500, "g"), ing("Carottes", 2, "piece"), ing("Concombre", 1, "piece"), ing("Salade verte", 1, "piece"), ing("Menthe fraîche", 1, "bouquet"), ing("Coriandre fraîche", 1, "bouquet"), ing("Sauce soja", 50, "ml"), ing("Citron", 1, "piece"), ing("Ail", 2, "gousse"), ing("Cacahuètes", 80, "g"), ing("Huile de tournesol", 20, "ml")
+      ],
+      steps: [
+        "Cuire les vermicelles de riz selon le paquet, puis les refroidir sous l'eau froide.",
+        "Couper le bœuf en lamelles et le faire mariner 10 minutes avec la sauce soja, l'ail et le jus de citron.",
+        "Saisir le bœuf 2 à 3 minutes à feu vif dans l'huile de tournesol.",
+        "Couper les carottes, le concombre et la salade en fines lamelles.",
+        "Répartir les vermicelles dans les bols, ajouter les crudités, les herbes et le bœuf. Parsemer de cacahuètes."
+      ] },
+    { id: "d305", name: "Falafels et sauce yaourt-citron", tags: ["vegetarien", "rapide", "pas-cher"], minutes: 35,
+      ingredients: [
+        ing("Pois chiches", 2, "boite"), ing("Oignons", 1, "piece"), ing("Ail", 2, "gousse"), ing("Persil frais", 1, "bouquet"), ing("Coriandre fraîche", 1, "bouquet"), ing("Farine", 50, "g"), ing("Cumin", 10, "g"), ing("Huile de tournesol", 300, "ml"), ing("Yaourt nature", 300, "g"), ing("Citron", 1, "piece"), ing("Huile d'olive", 10, "ml")
+      ],
+      steps: [
+        "Égoutter les pois chiches. Mixer avec l'oignon, l'ail, le persil, la coriandre, la farine et le cumin.",
+        "Former des petites boules avec la préparation.",
+        "Faire chauffer l'huile de tournesol et cuire les falafels 3 à 4 minutes jusqu'à ce qu'ils soient dorés, puis les égoutter.",
+        "Préparer la sauce : mélanger le yaourt, le jus de citron, un peu d'huile d'olive, saler et poivrer.",
+        "Servir les falafels chauds avec la sauce."
+      ] },
+    { id: "d306", name: "Poulet tikka masala et pain naan", tags: ["rapide"], minutes: 45,
+      ingredients: [
+        ing("Filets de poulet", 600, "g"), ing("Yaourt nature", 200, "g"), ing("Curry", 15, "g"), ing("Paprika", 8, "g"), ing("Tomates concassées", 2, "boite400"), ing("Crème fraîche", 200, "ml"), ing("Oignons", 2, "piece"), ing("Ail", 2, "gousse"), ing("Gingembre", 1, "piece"), ing("Riz", 300, "g"), ing("Pains naan", 5, "piece"), ing("Huile d'olive", 20, "ml"), ing("Citron", 1, "piece")
+      ],
+      steps: [
+        "Couper le poulet en morceaux et le faire mariner 15 minutes avec le yaourt, le curry, le paprika et le jus de citron.",
+        "Faire dorer le poulet dans l'huile d'olive, puis le réserver.",
+        "Faire revenir les oignons, l'ail et le gingembre, ajouter les tomates concassées et la crème fraîche.",
+        "Remettre le poulet et mijoter 10 minutes à feu doux.",
+        "Chauffer les pains naan et servir avec le riz."
+      ] },
+    { id: "d307", name: "Gnocchis à la sorrentina", tags: ["rapide", "vegetarien"], minutes: 25,
+      ingredients: [
+        ing("Gnocchis", 1000, "g"), ing("Tomates concassées", 2, "boite400"), ing("Mozzarella", 2, "piece"), ing("Ail", 2, "gousse"), ing("Basilic frais", 1, "bouquet"), ing("Huile d'olive", 20, "ml"), ing("Parmesan râpé", 60, "g"), ing("Oignons", 1, "piece")
+      ],
+      steps: [
+        "Préchauffer le four à 200 °C. Faire revenir l'oignon et l'ail dans l'huile d'olive.",
+        "Ajouter les tomates concassées et laisser mijoter 10 minutes.",
+        "Cuire les gnocchis selon le paquet, puis les égoutter.",
+        "Mélanger les gnocchis et la sauce dans un plat. Ajouter la mozzarella en morceaux et le parmesan.",
+        "Gratiner 10 minutes au four, puis parsemer de basilic."
+      ] },
+    { id: "d308", name: "Cannelloni ricotta et épinards", tags: ["avance", "vegetarien"], minutes: 55,
+      ingredients: [
+        ing("Cannelloni", 500, "g"), ing("Ricotta", 500, "g"), ing("Épinards surgelés", 800, "g"), ing("Tomates concassées", 2, "boite400"), ing("Oignons", 2, "piece"), ing("Ail", 2, "gousse"), ing("Fromage râpé", 120, "g"), ing("Huile d'olive", 20, "ml"), ing("Parmesan râpé", 60, "g")
+      ],
+      steps: [
+        "Faire décongeler les épinards, bien les égoutter, puis les mélanger avec la ricotta et l'ail écrasé. Saler et poivrer.",
+        "Faire revenir les oignons dans l'huile d'olive, ajouter les tomates concassées et mijoter 15 minutes.",
+        "Garnir les cannelloni avec la préparation aux épinards et les ranger dans un plat.",
+        "Napper de sauce tomate, parsemer de fromage râpé et de parmesan.",
+        "Cuire 30 minutes au four à 200 °C."
+      ] },
+    { id: "d309", name: "Polenta crémeuse au parmesan", tags: ["rapide", "vegetarien", "pas-cher"], minutes: 20,
+      ingredients: [
+        ing("Polenta", 300, "g"), ing("Lait", 800, "ml"), ing("Bouillon cube", 2, "piece"), ing("Parmesan râpé", 80, "g"), ing("Beurre", 40, "g")
+      ],
+      steps: [
+        "Porter le lait avec 500 ml d'eau et les bouillons cubes à ébullition.",
+        "Verser la polenta en pluie et remuer 5 à 8 minutes à feu doux.",
+        "Hors du feu, ajouter le beurre et le parmesan, puis mélanger.",
+        "Servir bien chaud avec une viande ou des légumes."
+      ] },
+    { id: "d310", name: "Croquettes de pommes de terre", tags: ["vegetarien", "pas-cher"], minutes: 45,
+      ingredients: [
+        ing("Pommes de terre", 1000, "g"), ing("Œufs", 2, "piece"), ing("Farine", 80, "g"), ing("Chapelure", 120, "g"), ing("Fromage râpé", 80, "g"), ing("Persil frais", 1, "bouquet"), ing("Huile de tournesol", 300, "ml")
+      ],
+      steps: [
+        "Éplucher et cuire les pommes de terre 20 minutes à l'eau salée, puis les écraser.",
+        "Ajouter les œufs, la farine, le fromage râpé et le persil ciselé. Saler et poivrer.",
+        "Former des boudins avec la purée, puis les rouler dans la chapelure.",
+        "Faire frire les croquettes 3 à 4 minutes dans l'huile chaude, puis les égoutter sur du papier absorbant."
+      ] },
+    { id: "d311", name: "Guacamole et tortillas", tags: ["rapide", "vegetarien", "pas-cher"], minutes: 15,
+      ingredients: [
+        ing("Avocat", 3, "piece"), ing("Citron", 1, "piece"), ing("Oignons", 1, "piece"), ing("Tomates", 2, "piece"), ing("Coriandre fraîche", 1, "bouquet"), ing("Ail", 1, "gousse"), ing("Tortillas", 8, "piece"), ing("Huile d'olive", 10, "ml")
+      ],
+      steps: [
+        "Écraser les avocats avec le jus de citron et l'ail.",
+        "Ajouter l'oignon, les tomates et la coriandre coupés en petits morceaux. Saler, poivrer et ajouter un filet d'huile d'olive.",
+        "Couper les tortillas en triangles et les griller 5 minutes au four à 200 °C.",
+        "Servir le guacamole avec les tortillas grillées."
+      ] },
+    { id: "d312", name: "Houmous", tags: ["rapide", "vegetarien", "pas-cher"], minutes: 10,
+      ingredients: [
+        ing("Pois chiches", 2, "boite"), ing("Citron", 1, "piece"), ing("Ail", 2, "gousse"), ing("Huile d'olive", 60, "ml"), ing("Cumin", 5, "g")
+      ],
+      steps: [
+        "Égoutter et rincer les pois chiches.",
+        "Mixer les pois chiches avec l'ail, le jus de citron, le cumin, l'huile d'olive et 3 cuillères à soupe d'eau.",
+        "Saler, poivrer et ajouter un peu d'eau si le mélange est trop épais.",
+        "Servir frais avec du pain ou des crudités."
+      ] },
+    { id: "d313", name: "Taboulé mentholé", tags: ["rapide", "vegetarien", "pas-cher"], minutes: 20,
+      ingredients: [
+        ing("Semoule à couscous", 400, "g"), ing("Tomates", 5, "piece"), ing("Concombre", 1, "piece"), ing("Menthe fraîche", 1, "bouquet"), ing("Persil frais", 1, "bouquet"), ing("Citron", 2, "piece"), ing("Huile d'olive", 50, "ml"), ing("Oignons", 1, "piece")
+      ],
+      steps: [
+        "Couvrir la semoule avec le même volume d'eau froide et laisser gonfler 15 minutes, puis l'égrainer à la fourchette.",
+        "Couper les tomates, le concombre et l'oignon en petits dés.",
+        "Hacher la menthe et le persil.",
+        "Mélanger la semoule, les légumes et les herbes avec le jus de citron et l'huile d'olive. Saler, poivrer et réserver au frais."
+      ] },
+    { id: "d314", name: "Crumble aux pommes", tags: ["dessert", "gouter", "vegetarien", "pas-cher"], minutes: 45,
+      ingredients: [
+        ing("Pommes", 6, "piece"), ing("Farine", 150, "g"), ing("Beurre", 100, "g"), ing("Cassonade", 100, "g"), ing("Poudre d'amandes", 50, "g"), ing("Sucre vanillé", 1, "sachet")
+      ],
+      steps: [
+        "Préchauffer le four à 180 °C.",
+        "Éplucher les pommes, les couper en morceaux et les mettre dans un plat avec le sucre vanillé.",
+        "Mélanger la farine, la cassonade, la poudre d'amandes et le beurre du bout des doigts.",
+        "Émietter cette pâte sur les pommes et cuire 30 minutes au four à 180 °C."
+      ] },
+    { id: "d315", name: "Tarte Tatin", tags: ["dessert", "gouter", "avance", "vegetarien"], minutes: 55,
+      ingredients: [
+        ing("Pommes", 8, "piece"), ing("Pâte feuilletée", 1, "rouleau"), ing("Sucre", 150, "g"), ing("Beurre", 80, "g")
+      ],
+      steps: [
+        "Préchauffer le four à 200 °C. Éplucher les pommes et les couper en quartiers.",
+        "Préparer un caramel avec le sucre et 2 cuillères à soupe d'eau dans un moule à tarte, puis ajouter le beurre.",
+        "Disposer les pommes bien serrées sur le caramel.",
+        "Cuire 15 minutes au four, puis recouvrir de pâte feuilletée en rentrant les bords.",
+        "Cuire encore 25 minutes au four à 200 °C, puis retourner la tarte encore chaude."
+      ] },
+    { id: "d316", name: "Clafoutis aux poires", tags: ["dessert", "gouter", "vegetarien", "pas-cher"], minutes: 45,
+      ingredients: [
+        ing("Poires", 5, "piece"), ing("Œufs", 4, "piece"), ing("Lait", 250, "ml"), ing("Farine", 100, "g"), ing("Sucre", 100, "g"), ing("Sucre vanillé", 1, "sachet"), ing("Beurre", 20, "g")
+      ],
+      steps: [
+        "Préchauffer le four à 180 °C et beurrer un plat.",
+        "Éplucher les poires et les couper en tranches, puis les disposer dans le plat.",
+        "Battre les œufs avec le sucre et le sucre vanillé, ajouter la farine puis le lait.",
+        "Verser la préparation sur les poires et cuire 35 minutes au four à 180 °C."
+      ] },
+    { id: "d317", name: "Crème brûlée", tags: ["dessert", "avance", "vegetarien"], minutes: 50,
+      ingredients: [
+        ing("Crème fraîche", 500, "ml"), ing("Œufs", 5, "piece"), ing("Sucre", 100, "g"), ing("Cassonade", 60, "g"), ing("Sucre vanillé", 1, "sachet")
+      ],
+      steps: [
+        "Préchauffer le four à 150 °C. Chauffer la crème fraîche avec le sucre vanillé.",
+        "Fouetter les œufs avec le sucre, puis ajouter la crème chaude petit à petit.",
+        "Verser dans des ramequins et cuire 35 minutes au four à 150 °C. Laisser refroidir puis réserver 2 heures au frais.",
+        "Saupoudrer de cassonade et caraméliser au chalumeau ou sous le gril du four."
+      ] },
+    { id: "d318", name: "Tiramisu", tags: ["dessert", "avance", "vegetarien"], minutes: 25,
+      ingredients: [
+        ing("Mascarpone", 500, "g"), ing("Œufs", 4, "piece"), ing("Sucre", 100, "g"), ing("Boudoirs", 300, "g"), ing("Café", 300, "ml"), ing("Chocolat pâtissier", 50, "g")
+      ],
+      steps: [
+        "Séparer les blancs des jaunes. Fouetter les jaunes avec le sucre, puis ajouter le mascarpone.",
+        "Monter les blancs en neige et les incorporer délicatement.",
+        "Préparer le café et y tremper rapidement les boudoirs.",
+        "Alterner dans un plat une couche de boudoirs et une couche de crème, puis réserver 4 heures au frais.",
+        "Râper le chocolat sur le dessus avant de servir."
+      ] },
+    { id: "d319", name: "Pain perdu", tags: ["dessert", "gouter", "petit-dejeuner", "rapide", "vegetarien", "pas-cher"], minutes: 25,
+      ingredients: [
+        ing("Baguettes", 2, "piece"), ing("Œufs", 4, "piece"), ing("Lait", 400, "ml"), ing("Sucre", 60, "g"), ing("Sucre vanillé", 1, "sachet"), ing("Beurre", 40, "g"), ing("Cassonade", 40, "g")
+      ],
+      steps: [
+        "Battre les œufs avec le lait, le sucre et le sucre vanillé.",
+        "Couper le pain en tranches et les tremper dans le mélange.",
+        "Faire cuire les tranches 2 minutes de chaque côté dans le beurre chaud.",
+        "Saupoudrer de cassonade et servir tiède."
+      ] },
+    { id: "d320", name: "Crème caramel au Cookeo", tags: ["cookeo", "dessert", "avance", "vegetarien", "pas-cher"], minutes: 40, tip: "Sans Cookeo : cuire le moule 30 minutes au bain-marie au four à 170 °C.",
+      ingredients: [
+        ing("Œufs", 4, "piece"), ing("Lait", 800, "ml"), ing("Sucre", 150, "g"), ing("Sucre vanillé", 2, "sachet")
+      ],
+      steps: [
+        "Mode Dorer : préparer un caramel avec la moitié du sucre et un peu d'eau, puis en napper le moule.",
+        "Fouetter les œufs avec le reste du sucre, le lait et le sucre vanillé, puis verser dans le moule.",
+        "Verser 500 ml d'eau dans la cuve, poser le moule dans le panier vapeur et cuire sous pression 15 minutes.",
+        "Laisser refroidir puis mettre au frais au moins 2 heures avant de démouler."
+      ] },
+    { id: "d321", name: "Pancakes moelleux", tags: ["petit-dejeuner", "rapide", "vegetarien", "pas-cher", "gouter"], minutes: 25,
+      ingredients: [
+        ing("Farine", 250, "g"), ing("Œufs", 2, "piece"), ing("Lait", 300, "ml"), ing("Levure chimique", 1, "sachet"), ing("Sucre", 40, "g"), ing("Beurre", 40, "g"), ing("Huile de tournesol", 20, "ml"), ing("Miel", 40, "g")
+      ],
+      steps: [
+        "Mélanger la farine, la levure et le sucre dans un saladier.",
+        "Ajouter les œufs, le lait et le beurre fondu, puis mélanger jusqu'à obtenir une pâte lisse.",
+        "Cuire de petites louches de pâte 2 minutes de chaque côté dans une poêle huilée.",
+        "Servir les pancakes chauds avec le miel."
+      ] },
+    { id: "d322", name: "Porridge à l'avoine et banane", tags: ["petit-dejeuner", "rapide", "vegetarien", "pas-cher"], minutes: 10,
+      ingredients: [
+        ing("Flocons d'avoine", 250, "g"), ing("Lait", 800, "ml"), ing("Bananes", 3, "piece"), ing("Miel", 40, "g")
+      ],
+      steps: [
+        "Chauffer le lait et les flocons d'avoine 5 minutes à feu doux en remuant.",
+        "Écraser les bananes à la fourchette et les ajouter dans la casserole.",
+        "Ajouter le miel, mélanger et servir bien chaud."
+      ] },
+    { id: "d323", name: "Bircher aux pommes et amandes", tags: ["petit-dejeuner", "vegetarien", "avance"], minutes: 15,
+      ingredients: [
+        ing("Flocons d'avoine", 200, "g"), ing("Yaourt nature", 400, "g"), ing("Lait", 200, "ml"), ing("Pommes", 3, "piece"), ing("Amandes effilées", 40, "g"), ing("Miel", 40, "g"), ing("Citron", 1, "piece")
+      ],
+      steps: [
+        "Mélanger les flocons d'avoine, le yaourt, le lait et le miel dans un saladier.",
+        "Râper les pommes et les ajouter avec le jus de citron.",
+        "Réserver au frais au moins 4 heures.",
+        "Parsemer d'amandes effilées grillées avant de servir."
+      ] },
+    { id: "d324", name: "Tartines à l'avocat et à l'œuf", tags: ["petit-dejeuner", "rapide", "vegetarien", "pas-cher"], minutes: 15,
+      ingredients: [
+        ing("Baguettes", 2, "piece"), ing("Avocat", 2, "piece"), ing("Œufs", 5, "piece"), ing("Citron", 1, "piece"), ing("Huile d'olive", 10, "ml")
+      ],
+      steps: [
+        "Cuire les œufs 9 minutes dans l'eau bouillante, puis les écaler et les couper en deux.",
+        "Écraser les avocats avec le jus de citron, saler et poivrer.",
+        "Couper la baguette en tranches et les toaster.",
+        "Étaler l'avocat sur les tartines, ajouter un demi-œuf et un filet d'huile d'olive."
+      ] },
+    { id: "d325", name: "Crêpes", tags: ["petit-dejeuner", "gouter", "dessert", "rapide", "vegetarien", "pas-cher"], minutes: 30,
+      ingredients: [
+        ing("Farine", 250, "g"), ing("Œufs", 3, "piece"), ing("Lait", 500, "ml"), ing("Sucre", 40, "g"), ing("Sucre vanillé", 1, "sachet"), ing("Beurre", 30, "g"), ing("Huile de tournesol", 20, "ml")
+      ],
+      steps: [
+        "Mélanger la farine, les œufs, le sucre et le sucre vanillé.",
+        "Ajouter le lait petit à petit en fouettant, puis le beurre fondu.",
+        "Cuire les crêpes 1 minute de chaque côté dans une poêle légèrement huilée."
       ] }
+
   ];
 
   // Menus de fêtes : les recettes de chaque fête, avec leur place dans le menu.
@@ -3737,11 +3876,12 @@
     return week;
   }
 
-  const STATE_VERSION = 18;
+  const STATE_VERSION = 19;
 
   function cloneDish(d) {
     return {
       id: d.id, name: d.name, tags: d.tags.slice(), minutes: d.minutes,
+      tip: typeof d.tip === "string" ? d.tip : "",
       favorite: d.favorite === true,
       steps: d.steps.slice(),
       ingredients: d.ingredients.map(function (i) { return { name: i.name, qty: i.qty, unit: i.unit, rayon: i.rayon }; })
@@ -3861,7 +4001,7 @@
           ? raw.steps.filter(function (s) { return typeof s === "string" && s.trim(); }).map(function (s) { return s.trim().slice(0, 300); }).slice(0, 20)
           : [];
 
-        clean.dishes.push({ id: id, name: name.slice(0, 80), tags: tags, minutes: minutes, favorite: raw.favorite === true, steps: steps, ingredients: ings, imageId: (typeof raw.imageId === "string" && DISH_IMAGE_IDS[raw.imageId]) ? raw.imageId : "" });
+        clean.dishes.push({ id: id, name: name.slice(0, 80), tags: tags, minutes: minutes, tip: (typeof raw.tip === "string" ? raw.tip.trim().slice(0, 300) : ""), favorite: raw.favorite === true, steps: steps, ingredients: ings, imageId: (typeof raw.imageId === "string" && DISH_IMAGE_IDS[raw.imageId]) ? raw.imageId : "" });
       });
     }
 
@@ -4030,14 +4170,59 @@
     });
   }
 
+  // Doublons fusionnés en v19 : l'ancien identifiant pointe vers le plat Cookeo conservé.
+  const DISH_MERGES = { d02: "d261", d03: "d264", d05: "d150", d07: "d262", d10: "d136", d15: "d160", d16: "d272", d17: "d149", d24: "d275", d45: "d138", d50: "d152", d53: "d289", d68: "d147", d69: "d162", d70: "d282", d77: "d157", d103: "d161", d166: "d28", d174: "d195", d201: "d12", d203: "d40", d205: "d30", d210: "d275" };
+
+  // Retire les anciens doublons et remplace leurs références par le plat conservé.
+  function mergeDuplicateDefaultDishes(stateObj) {
+    const removed = new Set(Object.keys(DISH_MERGES));
+    const keptFav = {};
+    stateObj.dishes.forEach(function (d) {
+      if (removed.has(d.id) && d.favorite === true && DISH_MERGES[d.id]) keptFav[DISH_MERGES[d.id]] = true;
+    });
+    stateObj.dishes = stateObj.dishes.filter(function (d) { return !removed.has(d.id); });
+    stateObj.dishes.forEach(function (d) { if (keptFav[d.id]) d.favorite = true; });
+    function mapSlot(slot) {
+      if (!slot) return;
+      if (slot.type === "dish" && DISH_MERGES[slot.dishId]) slot.dishId = DISH_MERGES[slot.dishId];
+      else if (slot.type === "menu" && Array.isArray(slot.items)) {
+        slot.items.forEach(function (it) { if (DISH_MERGES[it.dishId]) it.dishId = DISH_MERGES[it.dishId]; });
+      }
+    }
+    DAYS.forEach(function (d) { MEALS.forEach(function (m) { mapSlot(stateObj.week[d.key][m.key]); }); });
+    (stateObj.plans || []).forEach(function (p) {
+      DAYS.forEach(function (d) { MEALS.forEach(function (m) { mapSlot(p.week[d.key][m.key]); }); });
+    });
+    (stateObj.kids || []).forEach(function (k) {
+      const next = [];
+      k.dishIds.forEach(function (x) {
+        const mapped = DISH_MERGES[x] || x;
+        if (next.indexOf(mapped) === -1) next.push(mapped);
+      });
+      k.dishIds = next;
+    });
+    (stateObj.history || []).forEach(function (h) { if (DISH_MERGES[h.dishId]) h.dishId = DISH_MERGES[h.dishId]; });
+  }
+
+  // Ajoute les conseils des plats fournis (ex. : version sans Cookeo) aux sauvegardes existantes.
+  function syncDefaultDishTips(stateObj) {
+    const byId = new Map(DEFAULT_DISHES.map(function (d) { return [d.id, d]; }));
+    stateObj.dishes.forEach(function (d) {
+      const def = byId.get(d.id);
+      if (def && typeof def.tip === "string" && def.tip && !d.tip) d.tip = def.tip;
+    });
+  }
+
   // Convertit une sauvegarde de n'importe quelle ancienne version vers la version actuelle.
   function migrateState(data) {
     if (!data || typeof data !== "object" || !Number.isInteger(data.version)) return null;
     if (data.version < 1 || data.version > STATE_VERSION) return null;
     const clean = sanitizeState(data);
     if (data.version < STATE_VERSION) {
+      mergeDuplicateDefaultDishes(clean);
       addMissingDefaultDishes(clean);
       syncDefaultDishTags(clean);
+      syncDefaultDishTips(clean);
       clean.version = STATE_VERSION;
     }
     return clean;
@@ -5622,6 +5807,7 @@
       const content = el("div", { class: "recipe" },
         el("img", { class: "recipe-img", src: dishImage(dish), alt: "", width: "320", height: "320" }),
         metaParts.length ? el("p", { class: "recipe-meta", text: metaParts.join(" · ") }) : null,
+        dish.tip ? el("p", { class: "recipe-tip", text: "💡 " + dish.tip }) : null,
         el("h3", { text: "Ingrédients pour 5 personnes" }),
         dish.ingredients.length ? ingsList : el("p", { class: "muted", text: "Aucun ingrédient enregistré." }),
         el("h3", { text: "Préparation" }),
