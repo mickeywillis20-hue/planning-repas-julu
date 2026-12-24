@@ -3412,7 +3412,7 @@
     return week;
   }
 
-  const STATE_VERSION = 17;
+  const STATE_VERSION = 18;
 
   function cloneDish(d) {
     return {
@@ -3430,6 +3430,8 @@
       dishes: DEFAULT_DISHES.map(cloneDish),
       week: defaultWeek(),
       checked: {},
+      have: {},
+      kids: [],
       tab: "semaine",
       savedWeeks: [],
       plans: [{ id: "plan-main", name: "Ma semaine", week: defaultWeek() }],
@@ -3611,6 +3613,33 @@
     if (data.checked && typeof data.checked === "object") {
       Object.keys(data.checked).forEach(function (k) {
         if (data.checked[k] === true) clean.checked[k] = true;
+      });
+    }
+
+    clean.have = {};
+    if (data.have && typeof data.have === "object") {
+      Object.keys(data.have).forEach(function (k) {
+        if (data.have[k] === true) clean.have[k] = true;
+      });
+    }
+
+    clean.kids = [];
+    if (Array.isArray(data.kids)) {
+      const usedKidIds = new Set();
+      data.kids.forEach(function (raw, index) {
+        if (!raw || typeof raw !== "object" || clean.kids.length >= 12) return;
+        const kname = typeof raw.name === "string" ? raw.name.trim().slice(0, 30) : "";
+        if (!kname) return;
+        let kidId = typeof raw.id === "string" && raw.id ? raw.id : makeId() + "k" + index;
+        while (usedKidIds.has(kidId)) kidId = makeId() + "k" + index;
+        usedKidIds.add(kidId);
+        const dishIds = [];
+        if (Array.isArray(raw.dishIds)) {
+          raw.dishIds.forEach(function (x) {
+            if (typeof x === "string" && dishIds.indexOf(x) === -1 && clean.dishes.some(function (d) { return d.id === x; })) dishIds.push(x);
+          });
+        }
+        clean.kids.push({ id: kidId, name: kname, dishIds: dishIds });
       });
     }
 
@@ -3856,6 +3885,7 @@
     let hasBudget = false;
     ordered.forEach(function (item) {
       if (item.isExtra) return;
+      if (state.have[item.key]) return;
       const price = getPrice(item.name);
       if (typeof price !== "number") return;
       hasBudget = true;
@@ -4612,15 +4642,21 @@
 
   function updateProgress() {
     const items = currentList.items;
-    const total = items.length;
-    const done = items.filter(function (i) { return state.checked[i.key]; }).length;
-    if (total === 0) return;
-    if (done === total) {
+    if (items.length === 0) return;
+    // Les articles « déjà à la maison » ne comptent ni dans le total ni dans les achats.
+    const toBuy = items.filter(function (i) { return !state.have[i.key]; });
+    const total = toBuy.length;
+    const done = toBuy.filter(function (i) { return state.checked[i.key]; }).length;
+    if (total === 0) {
+      refs.progressText.textContent = "Tous les articles sont déjà à la maison.";
+      refs.progressBar.style.width = "100%";
+    } else if (done === total) {
       refs.progressText.textContent = "Tous les articles sont achetés.";
+      refs.progressBar.style.width = "100%";
     } else {
       refs.progressText.textContent = "Articles achetés : " + done + " sur " + total;
+      refs.progressBar.style.width = Math.round((done / total) * 100) + "%";
     }
-    refs.progressBar.style.width = Math.round((done / total) * 100) + "%";
     refs.btnUncheck.hidden = false;
     renderReminders();
   }
@@ -4629,12 +4665,14 @@
     const list = buildList();
     currentList = list;
     const items = list.items;
+    const toBuy = items.filter(function (i) { return !state.have[i.key]; });
+    const haveItems = items.filter(function (i) { return state.have[i.key]; });
 
-    refs.coursesSub.textContent = "Quantités calculées pour " + personLabel(state.persons) + ". Les articles cochés restent cochés la semaine suivante.";
-    refs.printMeta.textContent = personLabel(state.persons) + " · " + items.length + " article" + (items.length > 1 ? "s" : "") + " · le " + formatDate(new Date());
+    refs.coursesSub.textContent = "Quantités calculées pour " + personLabel(state.persons) + ". Les articles cochés restent cochés la semaine suivante. « J'ai déjà » range un article à part, pour ne pas le racheter.";
+    refs.printMeta.textContent = personLabel(state.persons) + " · " + toBuy.length + " article" + (toBuy.length > 1 ? "s" : "") + " · le " + formatDate(new Date());
 
-    refs.tabCoursesCount.hidden = items.length === 0;
-    refs.tabCoursesCount.textContent = String(items.length);
+    refs.tabCoursesCount.hidden = toBuy.length === 0;
+    refs.tabCoursesCount.textContent = String(toBuy.length);
 
     const hasItems = items.length > 0;
     refs.btnCopy.disabled = !hasItems;
@@ -4668,8 +4706,10 @@
     }
 
     list.groups.forEach(function (group) {
+      const remainingItems = group.items.filter(function (item) { return !state.have[item.key]; });
+      if (remainingItems.length === 0) return;
       const itemsEl = el("div", { class: "items" });
-      group.items.forEach(function (item) {
+      remainingItems.forEach(function (item) {
         const isChecked = !!state.checked[item.key];
         const input = el("input", { type: "checkbox", checked: isChecked });
         const row = el("div", { class: "item" + (isChecked ? " checked" : "") },
@@ -4681,6 +4721,10 @@
             el("span", { class: "item-qty", text: item.isExtra ? "" : formatQty(item.qty, item.unit) })
           )
         );
+        row.append(el("button", {
+          type: "button", class: "item-have-btn", "aria-label": "J'ai déjà " + item.name + " à la maison",
+          onclick: function () { markHave(item.key, true); }
+        }, "J'ai déjà"));
         if (item.isExtra) {
           row.append(el("button", {
             type: "button", class: "item-remove", "aria-label": "Supprimer " + item.name,
@@ -4708,7 +4752,42 @@
       );
     });
 
+    if (haveItems.length > 0) {
+      const haveList = el("div", { class: "items" });
+      haveItems.forEach(function (item) {
+        haveList.append(el("div", { class: "have-item" },
+          el("img", { class: "item-thumb", src: ingredientImage(item.name), alt: "", width: "32", height: "32", loading: "lazy" }),
+          el("span", { class: "have-name", text: item.name }),
+          el("span", { class: "have-qty", text: item.isExtra ? "" : formatQty(item.qty, item.unit) }),
+          el("button", { type: "button", class: "have-put", "aria-label": "Remettre " + item.name + " dans la liste", onclick: function () { markHave(item.key, false); } }, "Remettre")
+        ));
+      });
+      refs.coursesList.append(
+        el("section", { class: "have-section no-print", "aria-label": "Déjà à la maison" },
+          el("div", { class: "have-head" },
+            el("h3", { class: "have-title", text: "Déjà à la maison — ne pas racheter" }),
+            el("span", { class: "have-count", text: haveItems.length + (haveItems.length > 1 ? " articles" : " article") }),
+            el("button", { type: "button", class: "link-btn have-all", onclick: function () { state.have = {}; save(); renderCourses(); showToast("Articles remis dans la liste."); } }, "Tout remettre")
+          ),
+          haveList
+        )
+      );
+    }
+
     updateProgress();
+  }
+
+  // Marquage « j'ai déjà » : l'article passe dans la section « Déjà à la maison ».
+  function markHave(key, on) {
+    if (on) {
+      state.have[key] = true;
+      delete state.checked[key];
+    } else {
+      delete state.have[key];
+    }
+    save();
+    renderCourses();
+    showToast(on ? "Article noté « déjà à la maison »." : "Article remis dans la liste.");
   }
 
   function addExtra(name, rayon) {
@@ -4739,7 +4818,7 @@
     const lines = ["Liste de courses — " + personLabel(state.persons), ""];
     let count = 0;
     currentList.groups.forEach(function (group) {
-      const remaining = group.items.filter(function (item) { return !state.checked[item.key]; });
+      const remaining = group.items.filter(function (item) { return !state.checked[item.key] && !state.have[item.key]; });
       if (remaining.length === 0) return;
       lines.push(rayonLabel(group.rayon));
       remaining.forEach(function (item) {
@@ -5089,8 +5168,11 @@
       return (b.favorite ? 1 : 0) - (a.favorite ? 1 : 0);
     });
     let shown = 0;
+    const likedIds = kidDishIds();
     sorted.forEach(function (dish) {
-      if (dishesFilter.tag === "favoris") {
+      if (dishesFilter.tag === "enfants") {
+        if (!likedIds.has(dish.id)) return;
+      } else if (dishesFilter.tag === "favoris") {
         if (!dish.favorite) return;
       } else if (dishesFilter.tag !== "tous" && dish.tags.indexOf(dishesFilter.tag) === -1) return;
       const searchable = normalizeText(dish.name + " " + dish.ingredients.map(function (i) { return i.name; }).join(" "));
@@ -5579,6 +5661,136 @@
   }
 
   /* ------------------------------------------------------------------ *
+   *  Les plats que les enfants aiment
+   * ------------------------------------------------------------------ */
+
+  function kidDishIds() {
+    const ids = new Set();
+    state.kids.forEach(function (k) {
+      k.dishIds.forEach(function (id) { if (getDish(id)) ids.add(id); });
+    });
+    return ids;
+  }
+
+  function updateKidsUi() {
+    if (!refs.kidsHint) return;
+    const names = state.kids.map(function (k) { return k.name; });
+    if (names.length === 0) {
+      refs.kidsHint.textContent = "Note les plats préférés de chaque enfant. Ils sont proposés plus souvent quand tu génères une semaine.";
+      return;
+    }
+    const liked = kidDishIds().size;
+    refs.kidsHint.textContent = names.join(", ") + " : " + liked + " plat" + (liked > 1 ? "s" : "") + " aimé" + (liked > 1 ? "s" : "") + " enregistré" + (liked > 1 ? "s" : "") + ". Ces plats sont proposés plus souvent dans la semaine.";
+  }
+
+  function openKidsManager() {
+    const wrap = el("div", { class: "kids" });
+    openModal("Les plats que les enfants aiment", wrap);
+
+    function addKidDish(kidId, dishId) {
+      const kid = state.kids.find(function (k) { return k.id === kidId; });
+      if (!kid || kid.dishIds.indexOf(dishId) !== -1) return;
+      kid.dishIds.push(dishId);
+      save(); renderDishes(); updateKidsUi(); redraw();
+      showToast("Plat ajouté pour " + kid.name + ".");
+    }
+
+    function removeKidDish(kidId, dishId) {
+      const kid = state.kids.find(function (k) { return k.id === kidId; });
+      if (!kid) return;
+      kid.dishIds = kid.dishIds.filter(function (id) { return id !== dishId; });
+      save(); renderDishes(); updateKidsUi(); redraw();
+    }
+
+    function removeKid(kidId) {
+      const kid = state.kids.find(function (k) { return k.id === kidId; });
+      if (!kid) return;
+      if (!window.confirm("Supprimer " + kid.name + " et ses plats aimés ?")) return;
+      state.kids = state.kids.filter(function (k) { return k.id !== kidId; });
+      save(); renderDishes(); updateKidsUi(); redraw();
+    }
+
+    function redraw() {
+      wrap.innerHTML = "";
+      wrap.append(el("p", { class: "muted", text: "Ajoute un prénom, puis les plats que cet enfant aime. Ces plats sont proposés plus souvent quand tu génères la semaine." }));
+      if (state.kids.length === 0) {
+        wrap.append(el("p", { class: "empty-small", text: "Aucun enfant pour l'instant. Ajoute un prénom ci-dessous." }));
+      }
+      state.kids.forEach(function (kid) {
+        const dishIds = kid.dishIds.filter(function (id) { return !!getDish(id); });
+        const likedBox = el("div", { class: "kid-dishes" });
+        if (dishIds.length === 0) likedBox.append(el("span", { class: "muted small", text: "Aucun plat choisi pour l'instant." }));
+        dishIds.forEach(function (id) {
+          const dish = getDish(id);
+          likedBox.append(el("span", { class: "kid-dish-chip" }, dish.name,
+            el("button", { type: "button", class: "kid-chip-x", "aria-label": "Retirer " + dish.name + " pour " + kid.name, onclick: function () { removeKidDish(kid.id, id); } }, "✕")
+          ));
+        });
+
+        const search = el("input", { class: "input", type: "search", placeholder: "Chercher un plat à ajouter…", "aria-label": "Chercher un plat pour " + kid.name, autocomplete: "off" });
+        const addList = el("div", { class: "kid-add-list" });
+        function drawSuggestions() {
+          const q = normalizeText(search.value);
+          addList.innerHTML = "";
+          const options = state.dishes.filter(function (d) {
+            if (kid.dishIds.indexOf(d.id) !== -1) return false;
+            if (!q) return true;
+            return normalizeText(d.name).indexOf(q) !== -1;
+          }).slice(0, 12);
+          if (options.length === 0) {
+            addList.append(el("p", { class: "empty-small", text: state.dishes.length <= kid.dishIds.length ? "Tous les plats sont déjà dans sa liste." : "Aucun plat trouvé." }));
+            return;
+          }
+          options.forEach(function (d) {
+            addList.append(el("button", { type: "button", class: "kid-add-item", onclick: function () { addKidDish(kid.id, d.id); } },
+              el("img", { class: "item-thumb", src: dishImage(d), alt: "", width: "32", height: "32", loading: "lazy" }),
+              el("span", { class: "kid-add-name", text: d.name }),
+              el("span", { class: "kid-add-plus", text: "+ Ajouter" })
+            ));
+          });
+        }
+        search.addEventListener("input", drawSuggestions);
+        drawSuggestions();
+
+        wrap.append(el("div", { class: "kid-card" },
+          el("div", { class: "kid-head" },
+            el("strong", { class: "kid-name", text: kid.name }),
+            el("button", { type: "button", class: "btn btn-small", "aria-label": "Supprimer " + kid.name, onclick: function () { removeKid(kid.id); } }, "Supprimer")
+          ),
+          el("div", { class: "kid-sub", text: "Plats aimés" }),
+          likedBox,
+          el("div", { class: "kid-sub", text: "Ajouter un plat" }),
+          search,
+          addList
+        ));
+      });
+
+      const nameInput = el("input", { class: "input", id: "kid-new-name", type: "text", placeholder: "Prénom de l'enfant", "aria-label": "Prénom de l'enfant", maxlength: "30", autocomplete: "off" });
+      const form = el("form", { class: "inline-form kid-form", novalidate: true },
+        nameInput,
+        el("button", { type: "submit", class: "btn btn-blue" }, "Ajouter")
+      );
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const name = nameInput.value.trim().replace(/\s+/g, " ").slice(0, 30);
+        if (!name) return;
+        if (state.kids.length >= 12) { showToast("Douze enfants au maximum."); return; }
+        if (state.kids.some(function (k) { return normalizeText(k.name) === normalizeText(name); })) { showToast("Ce prénom est déjà dans la liste."); return; }
+        state.kids.push({ id: makeId(), name: name, dishIds: [] });
+        save();
+        renderDishes();
+        updateKidsUi();
+        redraw();
+        const again = wrap.querySelector("#kid-new-name");
+        if (again) again.focus();
+      });
+      wrap.append(el("div", { class: "kid-add-block" }, el("h3", { class: "kid-sub-title", text: "Ajouter un enfant" }), form));
+    }
+
+    redraw();
+  }
+
+  /* ------------------------------------------------------------------ *
    *  Sauvegarde : export et import d'un fichier
    * ------------------------------------------------------------------ */
 
@@ -5962,7 +6174,7 @@
    *  Proposition de semaine : équilibrée, économique ou libre
    * ------------------------------------------------------------------ */
 
-  function runProposeWeek(goal, avoidRecent) {
+  function runProposeWeek(goal, avoidRecent, boostKids) {
     if (state.dishes.length === 0) {
       showToast("Ajoute d'abord des plats dans l'onglet Plats.");
       return;
@@ -6018,6 +6230,20 @@
       }
     }
 
+    // Les plats que les enfants aiment sont glissés plus souvent dans la semaine.
+    if (boostKids) {
+      const likedIds = kidDishIds();
+      const liked = pool.filter(function (d) { return likedIds.has(d.id); });
+      const wanted = Math.min(liked.length, Math.min(5, Math.max(1, Math.round(selected.length / 3))));
+      shuffle(liked).slice(0, wanted).forEach(function (kd) {
+        if (selected.some(function (d) { return d.id === kd.id; })) return;
+        const freeIdx = [];
+        selected.forEach(function (d, i) { if (!likedIds.has(d.id)) freeIdx.push(i); });
+        if (freeIdx.length === 0) return;
+        selected[freeIdx[Math.floor(Math.random() * freeIdx.length)]] = kd;
+      });
+    }
+
     const week = defaultWeek();
     let idx = 0;
     DAYS.forEach(function (d) {
@@ -6060,13 +6286,18 @@
       return btn;
     });
     const avoid = el("input", { type: "checkbox", checked: true });
+    const boost = el("input", { type: "checkbox", checked: true });
+    const hasKids = kidDishIds().size > 0;
+    const kidsLine = el("label", { class: "check-line kids-boost" }, boost, el("span", { text: "Mettre en avant les plats que les enfants aiment" }));
     const content = el("div", { class: "propose-form" },
       el("p", { class: "muted", text: "Choisis le style de semaine. Tu pourras toujours échanger un plat en touchant un repas." }),
       el("div", { class: "choice-list", role: "group", "aria-label": "Style de semaine" }, optionButtons),
       el("label", { class: "check-line" }, avoid, el("span", { text: "Éviter les plats cuisinés ces 14 derniers jours" })),
+      kidsLine,
+      hasKids ? null : el("p", { class: "muted small kids-note", text: "Ajoute des plats aimés dans « Les plats que les enfants aiment » (onglet Plus) pour les retrouver plus souvent." }),
       el("div", { class: "form-actions" },
         el("button", { type: "button", class: "btn", onclick: closeModal }, "Annuler"),
-        el("button", { type: "button", class: "btn btn-primary", onclick: function () { closeModal(); runProposeWeek(goal, avoid.checked); } }, "Proposer la semaine")
+        el("button", { type: "button", class: "btn btn-primary", onclick: function () { closeModal(); runProposeWeek(goal, avoid.checked, boost.checked); } }, "Proposer la semaine")
       )
     );
     openModal("Proposer une semaine", content);
@@ -6447,7 +6678,7 @@
     const todayKey = DAYS[todayIdx].key;
     if (todayKey === "vendredi" || todayKey === "samedi") {
       const listData = buildList();
-      const remaining = listData.items.filter(function (i) { return !state.checked[i.key]; }).length;
+      const remaining = listData.items.filter(function (i) { return !state.checked[i.key] && !state.have[i.key]; }).length;
       if (remaining > 0 && listData.mealsPlanned > 0) {
         list.push("Courses : il reste " + remaining + " article" + (remaining > 1 ? "s" : "") + " à acheter.");
       }
@@ -6561,7 +6792,7 @@
   function buildDishesChips() {
     if (!refs.dishesChips) return;
     refs.dishesChips.innerHTML = "";
-    const defs = [{ key: "tous", label: "Tous" }, { key: "favoris", label: "★ Favoris" }].concat(TAGS);
+    const defs = [{ key: "tous", label: "Tous" }, { key: "favoris", label: "★ Favoris" }, { key: "enfants", label: "Les plats que les enfants aiment" }].concat(TAGS);
     defs.forEach(function (def) {
       const btn = el("button", {
         type: "button",
@@ -6701,6 +6932,8 @@
     refs.btnInstall = document.getElementById("btn-install");
     refs.installHint = document.getElementById("install-hint");
     refs.btnPantry = document.getElementById("btn-pantry");
+    refs.btnKids = document.getElementById("btn-kids");
+    refs.kidsHint = document.getElementById("kids-hint");
     refs.btnExport = document.getElementById("btn-export");
     refs.btnImport = document.getElementById("btn-import");
     refs.importFile = document.getElementById("import-file");
@@ -6747,6 +6980,7 @@
     refs.clearWeek.addEventListener("click", clearWeek);
 
     refs.btnUncheck.addEventListener("click", uncheckAll);
+    if (refs.btnKids) refs.btnKids.addEventListener("click", openKidsManager);
     refs.btnCopy.addEventListener("click", copyList);
     refs.btnShare.addEventListener("click", shareList);
     refs.btnPrint.addEventListener("click", function () { window.print(); });
@@ -6985,6 +7219,7 @@
     renderFestes();
     updateInstallUi();
     updateRemindersUi();
+    updateKidsUi();
     applyTab();
   }
 

@@ -1990,3 +1990,184 @@ h1, h2, h3, p { margin: 0; }
     color: #777;
   }
 }
+
+/* ------------------------------------------------------------------ *
+ *  Pastel bleu : articles « déjà à la maison » et plats des enfants
+ * ------------------------------------------------------------------ */
+.item-have-btn {
+  flex: none;
+  min-height: 38px;
+  padding: 5px 10px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #2b638c;
+  white-space: nowrap;
+  background: #e6f1fb;
+  border: 1.5px solid #c3dcf1;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.item-have-btn:hover, .item-have-btn:focus-visible { border-color: #8dbbe0; }
+.item-have-btn:focus-visible, .have-put:focus-visible, .kid-add-item:focus-visible, .kid-chip-x:focus-visible {
+  outline: 3px solid rgba(79, 143, 191, 0.35);
+  outline-offset: 2px;
+}
+
+.have-section {
+  margin-bottom: 12px;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid #c3dcf1;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.have-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 10px;
+  padding: 8px 10px 8px 12px;
+  background: #e6f1fb;
+  border-bottom: 1px solid #c3dcf1;
+}
+.have-title {
+  flex: 1 1 100%;
+  padding: 0;
+  font-family: var(--font-hand);
+  font-size: 1.02rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: #2b638c;
+}
+.have-count {
+  flex: 1;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #4a7fa6;
+}
+.have-all { min-height: 36px; padding: 4px 2px; color: #2b638c; font-size: 0.82rem; }
+.have-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px 8px 14px;
+  border-bottom: 1px dashed var(--row-line);
+  background: #f6fafe;
+}
+.have-item:last-child { border-bottom: none; }
+.have-name { flex: 1; min-width: 0; font-size: 0.93rem; overflow-wrap: anywhere; }
+.have-qty { flex: none; font-size: 0.86rem; font-weight: 600; color: var(--muted); white-space: nowrap; }
+.have-put {
+  flex: none;
+  min-height: 36px;
+  padding: 4px 10px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #2b638c;
+  white-space: nowrap;
+  background: #e6f1fb;
+  border: 1.5px solid #c3dcf1;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.have-put:hover { border-color: #8dbbe0; }
+
+.card-blue { background: #f4f9fe; border-color: #c3dcf1; }
+.btn-blue {
+  color: #23577d;
+  background: #e6f1fb;
+  border: 1.5px solid #b9d6ee;
+  box-shadow: none;
+}
+.btn-blue:hover, .btn-blue:focus-visible { background: #d8e9f8; }
+
+.kids { display: grid; gap: 12px; }
+.kid-card {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  background: #f4f9fe;
+  border: 1px solid #c3dcf1;
+  border-radius: 14px;
+}
+.kid-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.kid-name { font-size: 1.02rem; color: #23577d; }
+.kid-sub {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #4a7fa6;
+}
+.kid-sub-title { font-size: 0.94rem; color: #23577d; margin: 2px 0 6px; }
+.kid-dishes { display: flex; flex-wrap: wrap; gap: 6px; }
+.kid-dish-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 4px 4px 10px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #23577d;
+  background: #ffffff;
+  border: 1px solid #c3dcf1;
+  border-radius: 999px;
+}
+.kid-chip-x {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  font-size: 0.74rem;
+  color: #4a7fa6;
+  background: #e6f1fb;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.kid-add-list { display: grid; gap: 6px; max-height: 210px; overflow-y: auto; padding-right: 2px; }
+.kid-add-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 6px 10px 6px 6px;
+  text-align: left;
+  color: var(--text);
+  background: var(--surface);
+  border: 1.5px solid #c3dcf1;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.kid-add-item:hover { border-color: #8dbbe0; }
+.kid-add-name { flex: 1; min-width: 0; font-size: 0.88rem; font-weight: 600; }
+.kid-add-plus { flex: none; font-size: 0.76rem; font-weight: 700; color: #2b638c; white-space: nowrap; }
+.kid-add-block { padding-top: 4px; }
+.kid-form .btn { white-space: nowrap; }
+.kids-boost { margin-top: 6px; }
+.kids-note { margin-top: -2px; }
+
+[data-theme="dark"] .item-have-btn,
+[data-theme="dark"] .have-put,
+[data-theme="dark"] .btn-blue {
+  color: #a9d2f2;
+  background: #1c2c3a;
+  border-color: #2e4659;
+}
+[data-theme="dark"] .have-section,
+[data-theme="dark"] .kid-card,
+[data-theme="dark"] .kid-dish-chip,
+[data-theme="dark"] .kid-add-item { border-color: #2e4659; }
+[data-theme="dark"] .have-head { background: #1c2c3a; border-color: #2e4659; }
+[data-theme="dark"] .have-title,
+[data-theme="dark"] .have-count,
+[data-theme="dark"] .have-all,
+[data-theme="dark"] .kid-name,
+[data-theme="dark"] .kid-sub-title,
+[data-theme="dark"] .kid-add-plus { color: #a9d2f2; }
+[data-theme="dark"] .have-item { background: #18242e; }
+[data-theme="dark"] .card-blue,
+[data-theme="dark"] .kid-card { background: #16222c; }
+[data-theme="dark"] .kid-dish-chip { color: #cfe4f5; background: #1a2a36; }
+[data-theme="dark"] .kid-chip-x { color: #a9d2f2; background: #223547; }
+[data-theme="dark"] .kid-sub { color: #8fb6d4; }
