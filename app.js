@@ -52,7 +52,7 @@
 
   // Illustrations (même style) pour les plats fournis et pour les rayons.
   const DISH_IMAGE_IDS = {};
-  for (let n = 1; n <= 325; n++) DISH_IMAGE_IDS["d" + String(n).padStart(2, "0")] = true;
+  for (let n = 1; n <= 337; n++) DISH_IMAGE_IDS["d" + String(n).padStart(2, "0")] = true;
   ["d02","d03","d05","d07","d10","d15","d16","d17","d24","d45","d50","d53","d68","d69","d70","d77","d103","d166","d174","d201","d203","d205","d210"].forEach(function (id) { delete DISH_IMAGE_IDS[id]; });
   const PLACEHOLDER_IMAGE = "images/dishes/placeholder.webp";
   // Image de chaque ingrédient fourni (même ordre que /tmp/julu-img/ingredients.txt).
@@ -4128,7 +4128,8 @@
           ? raw.steps.filter(function (s) { return typeof s === "string" && s.trim(); }).map(function (s) { return s.trim().slice(0, 300); }).slice(0, 20)
           : [];
 
-        const customImage = (typeof raw.customImage === "string" && raw.customImage.startsWith("data:image/")) ? raw.customImage.slice(0, 500000) : "";
+        const rawImage = typeof raw.customImage === "string" ? raw.customImage : "";
+        const customImage = rawImage.indexOf("data:image/") === 0 && rawImage.length <= 600000 ? rawImage : "";
         clean.dishes.push({ id: id, name: name.slice(0, 80), tags: tags, minutes: minutes, tip: (typeof raw.tip === "string" ? raw.tip.trim().slice(0, 300) : ""), favorite: raw.favorite === true, steps: steps, ingredients: ings, imageId: (typeof raw.imageId === "string" && DISH_IMAGE_IDS[raw.imageId]) ? raw.imageId : "", customImage: customImage });
       });
     }
@@ -4384,11 +4385,13 @@
     checkWeekRollover(state);
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      return true;
     } catch (err) {
       if (!storageWarned) {
         storageWarned = true;
         showToast("Attention : la sauvegarde n'est pas possible sur ce navigateur.");
       }
+      return false;
     }
   }
 
@@ -4407,6 +4410,37 @@
   function getPrice(name) {
     if (state && state.prices && typeof state.prices[name] === "number" && state.prices[name] > 0) return state.prices[name];
     return PRICES[name];
+  }
+
+  // Reduit une photo (cote maxi) et la convertit en JPEG base64 pour la stocker sur l'appareil.
+  function fileToCompressedDataUrl(file, maxSize, quality) {
+    return new Promise(function (resolve, reject) {
+      const reader = new FileReader();
+      reader.onerror = function () { reject(new Error("lecture impossible")); };
+      reader.onload = function () {
+        const img = new Image();
+        img.onerror = function () { reject(new Error("image illisible")); };
+        img.onload = function () {
+          const w0 = img.naturalWidth || img.width;
+          const h0 = img.naturalHeight || img.height;
+          if (!w0 || !h0) { reject(new Error("image vide")); return; }
+          const scale = Math.min(1, maxSize / Math.max(w0, h0));
+          const w = Math.max(1, Math.round(w0 * scale));
+          const h = Math.max(1, Math.round(h0 * scale));
+          const canvas = document.createElement("canvas");
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext("2d");
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          try { resolve(canvas.toDataURL("image/jpeg", quality)); }
+          catch (e) { reject(new Error("conversion impossible")); }
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
   }
 
   // Image d'un plat : illustration fournie pour les plats de base, image choisie, sinon visuel générique.
@@ -6048,21 +6082,39 @@
       addImageChoice(id, "Image : " + (d ? d.name : id), "images/dishes/" + id + ".webp");
     });
 
-    // Photo du plat (optionnel) : import ou prise de vue, stockée en base64.
+    // Photo du plat (optionnel) : import ou prise de vue, reduite et stockee sur l'appareil.
     let customImageData = existing && typeof existing.customImage === "string" ? existing.customImage : "";
     let lastPhotoFile = null;
-    const photoPreview = el("img", { class: "dish-pick-preview", src: customImageData || "images/dishes/placeholder.webp", alt: "", width: "64", height: "64" });
-    const photoInput = el("input", { type: "file", accept: "image/*", capture: "environment", class: "input" });
+    const placeholderPhoto = "images/dishes/placeholder.webp";
+    const photoPreview = el("img", { class: "dish-pick-preview", src: customImageData || placeholderPhoto, alt: "", width: "64", height: "64" });
+    const photoInput = el("input", { type: "file", accept: "image/*", class: "input", "aria-label": "Choisir une photo du plat" });
     photoInput.addEventListener("change", function () {
       const file = photoInput.files && photoInput.files[0];
       if (!file) return;
       lastPhotoFile = file;
-      const reader = new FileReader();
-      reader.onload = function (e) { customImageData = e.target.result; photoPreview.src = customImageData; };
-      reader.readAsDataURL(file);
+      saveBtn.disabled = true;
+      photoInput.disabled = true;
+      showToast("Préparation de la photo...");
+      fileToCompressedDataUrl(file, 720, 0.72).then(function (url) {
+        customImageData = url;
+        photoPreview.src = url;
+      }).catch(function () {
+        lastPhotoFile = null;
+        customImageData = "";
+        photoPreview.src = placeholderPhoto;
+        showToast("Photo impossible à lire. Essayez une autre image.");
+      }).then(function () {
+        saveBtn.disabled = false;
+        photoInput.disabled = false;
+      });
     });
     const clearPhotoBtn = el("button", { type: "button", class: "btn" }, "Effacer la photo");
-    clearPhotoBtn.addEventListener("click", function () { customImageData = ""; photoPreview.src = "images/dishes/placeholder.webp"; });
+    clearPhotoBtn.addEventListener("click", function () {
+      customImageData = "";
+      lastPhotoFile = null;
+      try { photoInput.value = ""; } catch (e) { /* ignore */ }
+      photoPreview.src = placeholderPhoto;
+    });
     const analyzeBtn = el("button", { type: "button", class: "btn" }, "Analyser la photo (IA)");
     analyzeBtn.addEventListener("click", async function () {
       const file = lastPhotoFile || (photoInput.files && photoInput.files[0]);
@@ -6073,17 +6125,13 @@
         key = window.prompt("Clé API OpenAI (stockée sur cet appareil) :");
         if (!key) return;
         key = key.trim();
+        if (!key) return;
         try { localStorage.setItem("julu-openai-key", key); } catch (e) { /* ignore */ }
       }
       analyzeBtn.disabled = true;
       analyzeBtn.textContent = "Analyse...";
       try {
-        const dataUrl = await new Promise(function (resolve, reject) {
-          const r = new FileReader();
-          r.onload = function () { resolve(r.result); };
-          r.onerror = reject;
-          r.readAsDataURL(file);
-        });
+        const dataUrl = await fileToCompressedDataUrl(file, 900, 0.78);
         const resp = await fetch("https://api.openai.com/v1/chat/completions", {
           method: "POST",
           headers: { "Content-Type": "application/json", "Authorization": "Bearer " + key },
@@ -6096,6 +6144,10 @@
             max_tokens: 900
           })
         });
+        if (resp.status === 401 || resp.status === 403) {
+          try { localStorage.removeItem("julu-openai-key"); } catch (e) { /* ignore */ }
+          throw new Error("clé API refusée. Touche à nouveau le bouton pour saisir une clé valide.");
+        }
         if (!resp.ok) throw new Error("HTTP " + resp.status);
         const json = await resp.json();
         const text = json && json.choices && json.choices[0] && json.choices[0].message && json.choices[0].message.content;
@@ -6103,13 +6155,25 @@
         let parsed;
         try { parsed = JSON.parse(String(text).replace(/```json/g, "").replace(/```/g, "").trim()); } catch (e) { throw new Error("JSON invalide"); }
         if (parsed.name) nameInput.value = String(parsed.name).slice(0, 70);
-        if (parsed.minutes) minutesInput.value = String(parsed.minutes);
-        if (Array.isArray(parsed.steps)) stepsInput.value = parsed.steps.join("\n");
+        if (parsed.minutes && Number.isFinite(Number(parsed.minutes))) minutesInput.value = String(Math.min(600, Math.round(Number(parsed.minutes))));
+        if (Array.isArray(parsed.tags)) {
+          activeTags.clear();
+          parsed.tags.forEach(function (k) { if (TAGS.some(function (t) { return t.key === String(k); })) activeTags.add(String(k)); });
+          tagButtons.forEach(function (btn, index) {
+            const on = activeTags.has(TAGS[index].key);
+            btn.classList.toggle("active", on);
+            btn.setAttribute("aria-pressed", on ? "true" : "false");
+          });
+        }
+        if (Array.isArray(parsed.steps)) stepsInput.value = parsed.steps.map(function (s) { return String(s); }).join("\n");
         if (Array.isArray(parsed.ingredients)) {
           while (rows.firstChild) rows.removeChild(rows.firstChild);
           parsed.ingredients.forEach(function (i) {
-            addRow({ name: i && i.name, qty: i && i.qty, unit: i && i.unit });
+            if (!i || !i.name) return;
+            const qty = Number(i.qty);
+            addRow({ name: String(i.name).slice(0, 60), qty: Number.isFinite(qty) && qty > 0 ? qty : 1, unit: UNITS[i.unit] ? i.unit : "g" });
           });
+          if (!rows.children.length) addRow(null);
         }
         showToast("Analyse terminée. Vérifiez puis enregistrez.");
       } catch (err) {
@@ -6295,6 +6359,10 @@
       const minutes = minutesInput.value.trim() !== "" && Number.isFinite(minutesNum) && minutesNum > 0 ? Math.min(600, Math.round(minutesNum)) : null;
       const steps = stepsInput.value.split("\n").map(function (s) { return s.trim(); }).filter(function (s) { return s !== ""; }).slice(0, 20).map(function (s) { return s.slice(0, 300); });
 
+      const backup = existing ? {
+        name: existing.name, ingredients: existing.ingredients, tags: existing.tags,
+        minutes: existing.minutes, steps: existing.steps, imageId: existing.imageId, customImage: existing.customImage
+      } : null;
       let saved;
       if (existing) {
         existing.name = name.slice(0, 70);
@@ -6309,7 +6377,15 @@
         saved = { id: makeId(), name: name.slice(0, 70), tags: tags, minutes: minutes, favorite: false, steps: steps, ingredients: ings, imageId: chosenImageId, customImage: customImageData };
         state.dishes.push(saved);
       }
-      save();
+      if (!save()) {
+        if (existing && backup) Object.assign(existing, backup);
+        else {
+          const idx = state.dishes.indexOf(saved);
+          if (idx !== -1) state.dishes.splice(idx, 1);
+        }
+        errorBox.textContent = "La sauvegarde a échoué : la mémoire du navigateur est pleine. Efface une photo ou un plat, puis réessaie.";
+        return;
+      }
       closeModal();
       renderAll();
       if (typeof options.onCreated === "function") {
