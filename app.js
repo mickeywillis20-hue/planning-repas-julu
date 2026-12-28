@@ -52,7 +52,7 @@
 
   // Illustrations (même style) pour les plats fournis et pour les rayons.
   const DISH_IMAGE_IDS = {};
-  for (let n = 1; n <= 337; n++) DISH_IMAGE_IDS["d" + String(n).padStart(2, "0")] = true;
+  for (let n = 1; n <= 342; n++) DISH_IMAGE_IDS["d" + String(n).padStart(2, "0")] = true;
   ["d02","d03","d05","d07","d10","d15","d16","d17","d24","d45","d50","d53","d68","d69","d70","d77","d103","d166","d174","d201","d203","d205","d210"].forEach(function (id) { delete DISH_IMAGE_IDS[id]; });
   const PLACEHOLDER_IMAGE = "images/dishes/placeholder.webp";
   // Image de chaque ingrédient fourni (même ordre que /tmp/julu-img/ingredients.txt).
@@ -247,6 +247,7 @@
     { key: "sauce", label: "Sauce" },
     { key: "fromage", label: "Fromage" },
     { key: "rapide", label: "Rapide" },
+    { key: "boisson", label: "Boisson" },
     { key: "pas-cher", label: "Pas cher" },
     { key: "vegetarien", label: "Végétarien" },
     { key: "avance", label: "À préparer à l'avance" },
@@ -260,6 +261,7 @@
     g: { s: "g", p: "g" },
     ml: { s: "ml", p: "ml" },
     piece: { s: "pièce", p: "pièces" },
+    pincee: { s: "pincée", p: "pincées" },
     gousse: { s: "gousse", p: "gousses" },
     tranche: { s: "tranche", p: "tranches" },
     boite: { s: "boîte", p: "boîtes" },
@@ -286,6 +288,9 @@
     "Persil frais": "Fruits et légumes",
     "Poivrons": "Fruits et légumes",
     "Citron": "Fruits et légumes",
+    "Citron vert": "Fruits et légumes",
+    "Curcuma frais": "Fruits et légumes",
+    "Betterave": "Fruits et légumes",
     "Potiron": "Fruits et légumes",
     "Aubergines": "Fruits et légumes",
     "Basilic frais": "Fruits et légumes",
@@ -388,6 +393,8 @@
     "Épices mexicaines": "Épicerie",
     "Moutarde": "Épicerie",
     "Miel": "Épicerie",
+    "Poivre noir": "Épicerie",
+    "Cayenne": "Épicerie",
     "Pesto": "Épicerie",
     "Quinoa": "Épicerie",
     "Boulgour": "Épicerie",
@@ -451,6 +458,9 @@
     "Persil frais": 1.00,
     "Poivrons": 0.90,
     "Citron": 0.50,
+    "Citron vert": 0.40,
+    "Curcuma frais": 0.60,
+    "Betterave": 0.80,
     "Potiron": 0.002,
     "Aubergines": 1.00,
     "Basilic frais": 1.30,
@@ -539,6 +549,8 @@
     "Épices mexicaines": 0.015,
     "Moutarde": 0.004,
     "Miel": 0.012,
+    "Poivre noir": 0.03,
+    "Cayenne": 0.03,
     "Pesto": 0.014,
     "Quinoa": 0.006,
     "Boulgour": 0.003,
@@ -3947,9 +3959,58 @@
       steps: [
         "Cuire les pommes de terre et les œufs, puis les laisser refroidir.",
         "Couper les tomates, le concombre et les pommes de terre.",
-        "Assembler avec le thon et les olives, assaisonner d'huile et de vinaigre."
+                "Assembler avec le thon et les olives, assaisonner d'huile et de vinaigre."
+      ] },
+    { id: "d338", name: "Shot anti-inflammatoire", tags: ["boisson", "vegetarien", "rapide"], minutes: 10,
+      tip: "Se garde 2 à 3 jours au frigo, dans un bocal fermé.",
+      ingredients: [
+        ing("Gingembre", 5, "piece"), ing("Citron", 5, "piece"), ing("Curcuma frais", 2, "piece"), ing("Poivre noir", 1, "pincee")
+      ],
+      steps: [
+        "Laver et couper le gingembre, les citrons et le curcuma en morceaux.",
+        "Passer au presse-agrumes ou mixer puis filtrer au chinois.",
+        "Ajouter le poivre noir, mélanger et servir en petits verres (1 à 2 cuillères par personne)."
+      ] },
+    { id: "d339", name: "Shot vert", tags: ["boisson", "vegetarien", "rapide"], minutes: 10,
+      tip: "À boire dans les 24 h : le jus vert s'oxyde vite.",
+      ingredients: [
+        ing("Gingembre", 4, "piece"), ing("Épinards frais", 150, "g"), ing("Citron vert", 8, "piece"), ing("Coriandre fraîche", 1, "bouquet")
+      ],
+      steps: [
+        "Laver les épinards et la coriandre. Éplucher le gingembre et couper les citrons verts.",
+        "Passer au presse-agrumes ou mixer puis filtrer au chinois.",
+        "Mélanger et servir tout de suite, bien frais."
+      ] },
+    { id: "d340", name: "Shot betterave", tags: ["boisson", "vegetarien", "rapide"], minutes: 10,
+      tip: "La betterave peut être cuite à l'avance.",
+      ingredients: [
+        ing("Gingembre", 3, "piece"), ing("Betterave", 3, "piece"), ing("Citron", 5, "piece")
+      ],
+      steps: [
+        "Laver et frotter les betteraves. Éplucher le gingembre et les citrons si besoin.",
+        "Couper en morceaux et passer au presse-agrumes ou mixer puis filtrer.",
+        "Mélanger et servir en petits verres."
+      ] },
+    { id: "d341", name: "Shot énergisant", tags: ["boisson", "vegetarien", "rapide"], minutes: 10,
+      tip: "Le miel adoucit le piquant : en ajouter selon le goût.",
+      ingredients: [
+        ing("Citron", 5, "piece"), ing("Gingembre", 5, "piece"), ing("Cayenne", 1, "pincee"), ing("Miel", 150, "g")
+      ],
+      steps: [
+        "Presser les citrons et le gingembre, ou mixer puis filtrer.",
+        "Verser dans un bol, ajouter la cayenne et le miel.",
+        "Mélanger et servir en petits verres."
+      ] },
+    { id: "d342", name: "Shot immunité", tags: ["boisson", "vegetarien", "rapide"], minutes: 10,
+      tip: "Un shot ne remplace pas un repas ni un traitement. À boire bien frais.",
+      ingredients: [
+        ing("Gingembre", 3, "piece"), ing("Citron", 3, "piece"), ing("Oranges", 3, "piece")
+      ],
+      steps: [
+        "Éplucher le gingembre, les citrons et les oranges.",
+        "Passer au presse-agrumes, ou mixer puis filtrer en ajoutant un peu d'eau si besoin.",
+        "Mélanger et servir aussitôt."
       ] }
-
   ];
 
   // Menus de fêtes : les recettes de chaque fête, avec leur place dans le menu.
@@ -4002,7 +4063,7 @@
     return week;
   }
 
-  const STATE_VERSION = 20;
+  const STATE_VERSION = 21;
 
   function cloneDish(d) {
     return {
