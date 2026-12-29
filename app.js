@@ -419,6 +419,16 @@
     "Vin rouge": "Épicerie",
     "Vin blanc": "Épicerie",
     "Bière brune": "Épicerie",
+    "Rhum blanc": "Épicerie",
+    "Tequila": "Épicerie",
+    "Triple sec": "Épicerie",
+    "Prosecco": "Épicerie",
+    "Apérol": "Épicerie",
+    "Eau gazeuse": "Épicerie",
+    "Sucre de canne": "Épicerie",
+    "Jus d'ananas": "Épicerie",
+    "Jus d'orange": "Épicerie",
+    "Sirop de grenadine": "Épicerie",
     "Cassonade": "Épicerie",
     "Pain d'épices": "Épicerie",
     "Cornichons": "Épicerie",
@@ -575,6 +585,16 @@
     "Vin rouge": 0.004,
     "Vin blanc": 0.004,
     "Bière brune": 0.003,
+    "Rhum blanc": 0.022,
+    "Tequila": 0.03,
+    "Triple sec": 0.02,
+    "Prosecco": 0.013,
+    "Apérol": 0.02,
+    "Eau gazeuse": 0.0007,
+    "Sucre de canne": 0.004,
+    "Jus d'ananas": 0.002,
+    "Jus d'orange": 0.0025,
+    "Sirop de grenadine": 0.006,
     "Cassonade": 0.002,
     "Pain d'épices": 0.20,
     "Cornichons": 0.25,
@@ -4010,6 +4030,112 @@
         "Éplucher le gingembre, les citrons et les oranges.",
         "Passer au presse-agrumes, ou mixer puis filtrer en ajoutant un peu d'eau si besoin.",
         "Mélanger et servir aussitôt."
+      ] },
+    { id: "d343", name: "Mojito", tags: ["boisson", "rapide"], minutes: 10,
+      tip: "Avec alcool. À préparer juste avant de servir, avec des glaçons.",
+      ingredients: [
+        ing("Rhum blanc", 250, "ml"), ing("Citron vert", 5, "piece"), ing("Menthe fraîche", 2, "bouquet"), ing("Sucre de canne", 60, "g"), ing("Eau gazeuse", 750, "ml")
+      ],
+      steps: [
+        "Couper les citrons verts en quartiers et les répartir dans 5 grands verres.",
+        "Ajouter le sucre de canne et les feuilles de menthe, puis écraser légèrement avec une cuillère.",
+        "Verser le rhum blanc, mélanger et ajouter des glaçons.",
+        "Compléter avec l'eau gazeuse, remuer doucement et servir."
+      ] },
+    { id: "d344", name: "Piña colada", tags: ["boisson", "rapide"], minutes: 10,
+      tip: "Avec alcool. Bien mixer avec beaucoup de glaçons pour une texture mousseuse.",
+      ingredients: [
+        ing("Rhum blanc", 250, "ml"), ing("Lait de coco", 400, "ml"), ing("Jus d'ananas", 750, "ml")
+      ],
+      steps: [
+        "Mettre le rhum, le lait de coco et le jus d'ananas dans le blender.",
+        "Ajouter une grande poignée de glaçons et mixer jusqu'à obtenir un mélange mousseux.",
+        "Verser dans 5 grands verres et servir tout de suite."
+      ] },
+    { id: "d345", name: "Margarita", tags: ["boisson", "rapide"], minutes: 10,
+      tip: "Avec alcool. Pour un bord salé, tremper le bord du verre dans une assiette de sel.",
+      ingredients: [
+        ing("Tequila", 250, "ml"), ing("Triple sec", 150, "ml"), ing("Citron vert", 8, "piece")
+      ],
+      steps: [
+        "Presser les citrons verts et réserver le jus.",
+        "Mélanger la tequila, le triple sec et le jus de citron vert dans un pichet.",
+        "Ajouter des glaçons, remuer et verser dans 5 verres."
+      ] },
+    { id: "d346", name: "Sangria", tags: ["boisson", "avance"], minutes: 15,
+      tip: "Avec alcool. Se prépare à l'avance et se garde une nuit au frigo. Sans alcool : remplacer le vin par du jus de raisin.",
+      ingredients: [
+        ing("Vin rouge", 750, "ml"), ing("Oranges", 3, "piece"), ing("Citron", 2, "piece"), ing("Sucre", 50, "g"), ing("Eau gazeuse", 500, "ml")
+      ],
+      steps: [
+        "Laver les agrumes, les couper en rondelles et les mettre dans un grand pichet.",
+        "Ajouter le sucre et le vin rouge, mélanger et laisser au frigo au moins 1 heure.",
+        "Juste avant de servir, ajouter l'eau gazeuse bien fraîche et des glaçons.",
+        "Servir dans 5 verres avec des morceaux de fruits."
+      ] },
+    { id: "d347", name: "Spritz apéritif", tags: ["boisson", "rapide"], minutes: 5,
+      tip: "Avec alcool. Respecter 3 parts de prosecco pour 2 parts d'Apérol et 1 part d'eau gazeuse.",
+      ingredients: [
+        ing("Apérol", 300, "ml"), ing("Prosecco", 450, "ml"), ing("Eau gazeuse", 150, "ml"), ing("Oranges", 2, "piece")
+      ],
+      steps: [
+        "Remplir 5 grands verres à vin de glaçons.",
+        "Verser l'Apérol, puis le prosecco et l'eau gazeuse.",
+        "Mélanger doucement et ajouter une tranche d'orange dans chaque verre."
+      ] },
+    { id: "d348", name: "Mojito sans alcool", tags: ["boisson", "vegetarien", "rapide"], minutes: 10,
+      tip: "Sans alcool, pour toute la famille. À préparer juste avant de servir.",
+      ingredients: [
+        ing("Citron vert", 5, "piece"), ing("Menthe fraîche", 2, "bouquet"), ing("Sucre de canne", 60, "g"), ing("Eau gazeuse", 1000, "ml")
+      ],
+      steps: [
+        "Couper les citrons verts en quartiers et les répartir dans 5 grands verres.",
+        "Ajouter le sucre de canne et les feuilles de menthe, puis écraser légèrement avec une cuillère.",
+        "Ajouter des glaçons et compléter avec l'eau gazeuse.",
+        "Remuer doucement et servir."
+      ] },
+    { id: "d349", name: "Piña colada sans alcool", tags: ["boisson", "vegetarien", "rapide"], minutes: 10,
+      tip: "Sans alcool, pour toute la famille. La banane rend le mélange plus onctueux.",
+      ingredients: [
+        ing("Lait de coco", 400, "ml"), ing("Jus d'ananas", 800, "ml"), ing("Bananes", 2, "piece")
+      ],
+      steps: [
+        "Éplucher les bananes et les couper en morceaux.",
+        "Mettre le lait de coco, le jus d'ananas et les bananes dans le blender.",
+        "Ajouter des glaçons et mixer jusqu'à obtenir un mélange mousseux.",
+        "Verser dans 5 grands verres et servir tout de suite."
+      ] },
+    { id: "d350", name: "Punch aux fruits sans alcool", tags: ["boisson", "vegetarien", "rapide"], minutes: 10,
+      tip: "Sans alcool, pour toute la famille. Très frais, parfait pour un anniversaire.",
+      ingredients: [
+        ing("Jus d'orange", 500, "ml"), ing("Jus d'ananas", 500, "ml"), ing("Sirop de grenadine", 100, "ml"), ing("Oranges", 2, "piece")
+      ],
+      steps: [
+        "Couper les oranges en petites tranches.",
+        "Mélanger le jus d'orange, le jus d'ananas et le sirop de grenadine dans un grand pichet.",
+        "Ajouter les tranches d'orange et des glaçons, puis laisser au frigo 10 minutes.",
+        "Servir bien frais dans 5 verres."
+      ] },
+    { id: "d351", name: "Citronnade à la menthe", tags: ["boisson", "vegetarien", "rapide"], minutes: 10,
+      tip: "Sans alcool. Ajuster le sucre selon le goût des citrons.",
+      ingredients: [
+        ing("Citron", 6, "piece"), ing("Menthe fraîche", 1, "bouquet"), ing("Sucre", 120, "g"), ing("Eau gazeuse", 1000, "ml")
+      ],
+      steps: [
+        "Presser les citrons et mélanger le jus avec le sucre dans un pichet.",
+        "Ajouter les feuilles de menthe et l'eau gazeuse, puis remuer jusqu'à ce que le sucre soit dissous.",
+        "Ajouter des glaçons et servir dans 5 verres."
+      ] },
+    { id: "d352", name: "Sunrise sans alcool", tags: ["boisson", "vegetarien", "rapide"], minutes: 5,
+      tip: "Sans alcool, pour toute la famille. Verser la grenadine en dernier pour l'effet dégradé.",
+      ingredients: [
+        ing("Jus d'orange", 800, "ml"), ing("Sirop de grenadine", 100, "ml"), ing("Citron vert", 2, "piece")
+      ],
+      steps: [
+        "Verser le jus d'orange et quelques glaçons dans 5 grands verres.",
+        "Ajouter le jus d'un demi-citron vert et mélanger.",
+        "Verser doucement le sirop de grenadine sur le bord du verre sans mélanger.",
+        "Servir tout de suite, avec une rondelle de citron vert."
       ] }
   ];
 
@@ -4063,7 +4189,7 @@
     return week;
   }
 
-  const STATE_VERSION = 21;
+  const STATE_VERSION = 22;
 
   function cloneDish(d) {
     return {
