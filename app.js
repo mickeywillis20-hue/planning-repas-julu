@@ -424,6 +424,8 @@
     "Rhum blanc": "Épicerie",
     "Champagne": "Épicerie",
     "Gousse de vanille": "Épicerie",
+    "Poudre de protéine": "Épicerie",
+    "Beurre de cacahuète": "Épicerie",
     "Tequila": "Épicerie",
     "Triple sec": "Épicerie",
     "Prosecco": "Épicerie",
@@ -593,6 +595,8 @@
     "Rhum blanc": 0.022,
     "Champagne": 0.03,
     "Gousse de vanille": 2.50,
+    "Poudre de protéine": 0.025,
+    "Beurre de cacahuète": 0.012,
     "Tequila": 0.03,
     "Triple sec": 0.02,
     "Prosecco": 0.013,
@@ -4186,6 +4190,50 @@
         "Mettre l'ananas, la vanille et le sucre de canne dans un grand bocal en verre.",
         "Verser le rhum blanc, fermer le bocal et laisser macérer 2 à 3 semaines au frais et à l'abri de la lumière.",
         "Filtrer avant de servir, en petites quantités dans 5 verres à rhum arrangé."
+      ] },
+    { id: "d357", name: "Barres protéinées avoine-cacahuète", tags: ["gouter", "vegetarien", "avance"], minutes: 20,
+      tip: "Sans cuisson, pour environ 10 barres. Marche avec une poudre de protéine type Herbalife ou whey. Se gardent 5 jours au frigo ou 3 mois au congélateur.",
+      ingredients: [
+        ing("Flocons d'avoine", 150, "g"), ing("Poudre de protéine", 90, "g"), ing("Beurre de cacahuète", 120, "g"), ing("Miel", 80, "g"), ing("Lait", 80, "ml"), ing("Pépites de chocolat", 50, "g")
+      ],
+      steps: [
+        "Mélanger les flocons d'avoine et la poudre de protéine dans un saladier.",
+        "Ajouter le beurre de cacahuète, le miel et le lait, puis malaxer jusqu'à obtenir une pâte homogène.",
+        "Incorporer les pépites de chocolat, puis tasser la pâte dans un moule rectangulaire tapissé de papier cuisson.",
+        "Mettre au frigo au moins 2 heures, puis découper en 10 barres."
+      ] },
+    { id: "d358", name: "Barres protéinées chocolat-amande", tags: ["gouter", "vegetarien", "avance"], minutes: 25,
+      tip: "Sans cuisson, pour environ 10 barres. Marche avec une poudre de protéine type Herbalife ou whey. Se gardent 5 jours au frigo ou 3 mois au congélateur.",
+      ingredients: [
+        ing("Poudre de protéine", 80, "g"), ing("Poudre d'amandes", 80, "g"), ing("Flocons d'avoine", 100, "g"), ing("Miel", 60, "g"), ing("Lait", 100, "ml"), ing("Chocolat pâtissier", 100, "g")
+      ],
+      steps: [
+        "Mélanger la poudre de protéine, la poudre d'amandes et les flocons d'avoine.",
+        "Ajouter le miel et le lait, puis malaxer pour former une pâte compacte.",
+        "Tasser la pâte dans un moule rectangulaire tapissé de papier cuisson et mettre au frigo 1 heure.",
+        "Faire fondre le chocolat pâtissier, napper les barres découpées, puis remettre au frigo 1 heure pour que le chocolat durcisse."
+      ] },
+    { id: "d359", name: "Barres protéinées banane-avoine", tags: ["gouter", "petit-dejeuner", "vegetarien"], minutes: 35,
+      tip: "Au four, pour environ 10 barres. Marche avec une poudre de protéine type Herbalife ou whey. Se gardent 5 jours au frigo ou 3 mois au congélateur.",
+      ingredients: [
+        ing("Bananes", 3, "piece"), ing("Flocons d'avoine", 200, "g"), ing("Poudre de protéine", 80, "g"), ing("Œufs", 2, "piece"), ing("Miel", 40, "g"), ing("Pépites de chocolat", 50, "g")
+      ],
+      steps: [
+        "Préchauffer le four à 180 °C et écraser les bananes à la fourchette.",
+        "Mélanger la purée de bananes avec les œufs, le miel, les flocons d'avoine et la poudre de protéine.",
+        "Ajouter les pépites de chocolat, étaler la pâte dans un moule rectangulaire tapissé de papier cuisson.",
+        "Cuire 20 minutes, laisser refroidir, puis découper en 10 barres."
+      ] },
+    { id: "d360", name: "Barres protéinées façon brownie", tags: ["gouter", "vegetarien"], minutes: 35,
+      tip: "Au four, pour environ 10 barres. Marche avec une poudre de protéine type Herbalife ou whey. Se gardent 5 jours au frigo ou 3 mois au congélateur.",
+      ingredients: [
+        ing("Poudre de protéine", 80, "g"), ing("Poudre d'amandes", 60, "g"), ing("Œufs", 3, "piece"), ing("Bananes", 2, "piece"), ing("Sucre de canne", 40, "g"), ing("Chocolat pâtissier", 100, "g")
+      ],
+      steps: [
+        "Préchauffer le four à 170 °C et écraser les bananes à la fourchette.",
+        "Mélanger les bananes avec les œufs et le sucre de canne, puis ajouter la poudre de protéine et la poudre d'amandes.",
+        "Incorporer le chocolat pâtissier coupé en morceaux, puis verser dans un moule rectangulaire tapissé de papier cuisson.",
+        "Cuire 20 à 25 minutes, laisser refroidir, puis découper en 10 barres."
       ] }
   ];
 
@@ -4239,7 +4287,7 @@
     return week;
   }
 
-  const STATE_VERSION = 23;
+  const STATE_VERSION = 24;
 
   function cloneDish(d) {
     return {
