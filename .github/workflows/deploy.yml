@@ -35,7 +35,7 @@ jobs:
             unzip -q -o /tmp/app.zip -d site
           elif [ -f index.html ] && [ -f styles.css ] && [ -f app.js ] && [ -f sw.js ] && [ -f manifest.webmanifest ]; then
             echo "Fichiers deja dans le depot."
-            cp -r index.html styles.css app.js sw.js manifest.webmanifest icons site/
+            cp -r index.html styles.css app.js sw.js manifest.webmanifest sauvegarde-drive.js icons site/
           else
             echo "Fichiers de l'application introuvables."
             exit 1
@@ -55,7 +55,7 @@ jobs:
           if [ -n "$(git ls-files -- site)" ]; then
             git rm -r -q -f --cached -- site
           fi
-          git add index.html styles.css app.js sw.js manifest.webmanifest icons
+          git add index.html styles.css app.js sw.js manifest.webmanifest sauvegarde-drive.js icons
           for d in images fonts; do
             if [ -d "$d" ]; then git add "$d"; fi
           done
