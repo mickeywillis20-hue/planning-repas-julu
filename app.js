@@ -53,7 +53,7 @@
   // Illustrations (même style) pour les plats fournis et pour les rayons.
   const DISH_IMAGE_IDS = {};
   for (let n = 1; n <= 342; n++) DISH_IMAGE_IDS["d" + String(n).padStart(2, "0")] = true;
-  ["d343","d344","d345","d346","d347","d348","d349","d350","d351","d352","d353","d354","d355","d356","d357","d358","d359","d360"].forEach(function (id) { DISH_IMAGE_IDS[id] = true; });
+  ["d343","d344","d345","d346","d347","d348","d349","d350","d351","d352","d353","d354","d355","d356","d357","d358","d359","d360","d361","d362","d363","d364","d365","d366","d367","d368","d369","d370","d371","d372"].forEach(function (id) { DISH_IMAGE_IDS[id] = true; });
   ["d02","d03","d05","d07","d10","d15","d16","d17","d24","d45","d50","d53","d68","d69","d70","d77","d103","d166","d174","d201","d203","d205","d210"].forEach(function (id) { delete DISH_IMAGE_IDS[id]; });
   const PLACEHOLDER_IMAGE = "images/dishes/placeholder.webp";
   // Image de chaque ingrédient fourni (même ordre que /tmp/julu-img/ingredients.txt).
@@ -369,6 +369,8 @@
     "Gnocchis": "Crèmerie",
     "Ricotta": "Crèmerie",
     "Mascarpone": "Crèmerie",
+    "Fromage blanc": "Crèmerie",
+    "Yaourt grec": "Crèmerie",
     // Épicerie
     "Pâtes": "Épicerie",
     "Tomates concassées": "Épicerie",
@@ -446,6 +448,8 @@
     "Boudoirs": "Épicerie",
     "Café": "Épicerie",
     "Flocons d'avoine": "Épicerie",
+    "Graines de chia": "Épicerie",
+    "Poudre de cacao non sucrée": "Épicerie",
     // Surgelés
     "Poisson pané": "Surgelés",
     "Petits pois surgelés": "Surgelés",
@@ -629,6 +633,8 @@
     "Gnocchis": 0.004,
     "Ricotta": 0.009,
     "Mascarpone": 0.012,
+    "Fromage blanc": 0.0035,
+    "Yaourt grec": 0.006,
     "Vermicelles de riz": 0.003,
     "Cumin": 0.02,
     "Cacahuètes": 0.012,
@@ -637,6 +643,8 @@
     "Boudoirs": 0.006,
     "Café": 0.01,
     "Flocons d'avoine": 0.003,
+    "Graines de chia": 0.015,
+    "Poudre de cacao non sucrée": 0.01,
     "Pains naan": 1
   };
 
@@ -4234,6 +4242,137 @@
         "Mélanger les bananes avec les œufs et le sucre de canne, puis ajouter la poudre de protéine et la poudre d'amandes.",
         "Incorporer le chocolat pâtissier coupé en morceaux, puis verser dans un moule rectangulaire tapissé de papier cuisson.",
         "Cuire 20 à 25 minutes, laisser refroidir, puis découper en 10 barres."
+      ] },
+    { id: "d361", name: "Porridge protéiné à la banane", tags: ["petit-dejeuner", "vegetarien", "rapide"], minutes: 10,
+      tip: "Marche avec une poudre de protéine type Herbalife ou whey. Ajouter la poudre hors du feu pour éviter les grumeaux.",
+      ingredients: [
+        ing("Flocons d'avoine", 300, "g"), ing("Lait", 800, "ml"), ing("Poudre de protéine", 100, "g"), ing("Bananes", 3, "piece"), ing("Miel", 40, "g"), ing("Amandes effilées", 40, "g")
+      ],
+      steps: [
+        "Faire cuire les flocons d'avoine avec le lait 5 minutes à feu doux en remuant.",
+        "Laisser tiédir hors du feu, puis ajouter la poudre de protéine et le miel et mélanger jusqu'à obtenir une texture lisse.",
+        "Éplucher les bananes, les couper en rondelles et les ajouter dans les bols.",
+        "Parsemer d'amandes effilées, puis ajouter un filet de miel si besoin."
+      ] },
+    { id: "d362", name: "Pancakes protéinés au fromage blanc", tags: ["petit-dejeuner", "vegetarien"], minutes: 25,
+      tip: "Sans poudre de protéine : remplacer par 60 g de flocons d'avoine mixés. Cuire les pancakes à feu moyen pour qu'ils restent moelleux.",
+      ingredients: [
+        ing("Œufs", 4, "piece"), ing("Fromage blanc", 300, "g"), ing("Flocons d'avoine", 200, "g"), ing("Poudre de protéine", 60, "g"), ing("Levure chimique", 1, "sachet"), ing("Bananes", 2, "piece"), ing("Huile de tournesol", 20, "ml")
+      ],
+      steps: [
+        "Mixer les flocons d'avoine en poudre fine.",
+        "Fouetter les œufs avec le fromage blanc, puis ajouter la poudre d'avoine, la poudre de protéine, la levure et la banane écrasée.",
+        "Chauffer une poêle légèrement huilée et verser une petite louche de pâte.",
+        "Cuire 2 minutes de chaque côté, puis répéter jusqu'à la fin de la pâte et servir avec des rondelles de banane."
+      ] },
+    { id: "d363", name: "Bowl de yaourt grec aux fraises et amandes", tags: ["petit-dejeuner", "vegetarien", "rapide"], minutes: 10,
+      tip: "Prendre un yaourt grec nature, le plus épais possible. Remplacer les fraises par des fruits rouges surgelés si besoin.",
+      ingredients: [
+        ing("Yaourt grec", 600, "g"), ing("Fraises", 300, "g"), ing("Flocons d'avoine", 100, "g"), ing("Amandes effilées", 50, "g"), ing("Miel", 40, "g")
+      ],
+      steps: [
+        "Répartir le yaourt grec dans 5 bols.",
+        "Laver et équeuter les fraises, puis les couper en morceaux.",
+        "Ajouter les flocons d'avoine, les fraises et les amandes effilées.",
+        "Verser un filet de miel et servir tout de suite."
+      ] },
+    { id: "d364", name: "Overnight oats protéinés aux fraises", tags: ["petit-dejeuner", "vegetarien", "avance"], minutes: 10,
+      tip: "À préparer la veille, sans cuisson. Se garde 2 jours au frigo. Marche avec une poudre de protéine type Herbalife ou whey.",
+      ingredients: [
+        ing("Flocons d'avoine", 250, "g"), ing("Yaourt grec", 400, "g"), ing("Lait", 250, "ml"), ing("Poudre de protéine", 60, "g"), ing("Fraises", 250, "g"), ing("Graines de chia", 30, "g"), ing("Miel", 30, "g")
+      ],
+      steps: [
+        "Mélanger les flocons d'avoine, le yaourt grec, le lait, la poudre de protéine, les graines de chia et le miel dans un saladier.",
+        "Couvrir et mettre au frigo toute la nuit.",
+        "Le lendemain, répartir dans 5 bols.",
+        "Laver les fraises, les couper en morceaux et les ajouter sur le dessus."
+      ] },
+    { id: "d365", name: "Poulet grillé, quinoa et brocoli", tags: ["rapide"], minutes: 30,
+      tip: "Le quinoa se cuit 12 à 15 minutes dans deux fois son volume d'eau. Servir avec des quartiers de citron.",
+      ingredients: [
+        ing("Filets de poulet", 800, "g"), ing("Quinoa", 300, "g"), ing("Brocoli", 1, "piece"), ing("Huile d'olive", 30, "ml"), ing("Ail", 2, "gousse"), ing("Citron", 2, "piece")
+      ],
+      steps: [
+        "Rincer le quinoa et le cuire 12 minutes dans 600 ml d'eau salée, puis égoutter.",
+        "Couper le brocoli en fleurettes et le cuire à la vapeur 6 à 8 minutes.",
+        "Couper les filets de poulet en gros morceaux, puis les faire dorer 10 minutes dans l'huile d'olive avec l'ail haché.",
+        "Dresser dans les assiettes avec le quinoa et le brocoli, puis arroser de jus de citron."
+      ] },
+    { id: "d366", name: "Bowl de thon, œuf et pois chiches", tags: ["bowl", "rapide"], minutes: 20,
+      tip: "Égoutter le thon et les pois chiches. Pour aller plus vite, cuire les œufs durs à l'avance.",
+      ingredients: [
+        ing("Thon en conserve", 3, "boite"), ing("Œufs", 5, "piece"), ing("Pois chiches", 1, "boite"), ing("Quinoa", 250, "g"), ing("Concombre", 1, "piece"), ing("Tomates", 4, "piece"), ing("Avocat", 2, "piece"), ing("Huile d'olive", 30, "ml"), ing("Citron", 1, "piece")
+      ],
+      steps: [
+        "Cuire les œufs 9 minutes dans l'eau bouillante, puis les écaler et les couper en deux.",
+        "Cuire le quinoa 12 minutes dans 500 ml d'eau salée et égoutter.",
+        "Égoutter le thon et les pois chiches, puis couper le concombre, les tomates et les avocats en morceaux.",
+        "Répartir le quinoa dans 5 bols, ajouter le reste des ingrédients et assaisonner avec l'huile d'olive et le jus de citron."
+      ] },
+    { id: "d367", name: "Saumon et lentilles corail au lait de coco", tags: ["rapide"], minutes: 30,
+      tip: "Les lentilles corail cuisent vite et fondent presque : surveiller la cuisson pour garder un peu de mordant.",
+      ingredients: [
+        ing("Pavés de saumon", 750, "g"), ing("Lentilles corail", 300, "g"), ing("Lait de coco", 400, "ml"), ing("Épinards frais", 200, "g"), ing("Oignons", 2, "piece"), ing("Ail", 2, "gousse"), ing("Huile d'olive", 20, "ml")
+      ],
+      steps: [
+        "Émincer les oignons et l'ail, puis les faire revenir 3 minutes dans l'huile d'olive.",
+        "Ajouter les lentilles corail, le lait de coco et 500 ml d'eau, puis cuire 15 minutes à feu doux.",
+        "Ajouter les épinards et mélanger jusqu'à ce qu'ils soient fondus.",
+        "Poêler les pavés de saumon 3 minutes de chaque côté, puis servir avec les lentilles."
+      ] },
+    { id: "d368", name: "Œufs brouillés aux épinards et pois chiches", tags: ["vegetarien", "rapide", "pas-cher"], minutes: 20,
+      tip: "Retirer la poêle du feu avant la fin pour des œufs bien crémeux. Sans feta, remplacer par du fromage râpé.",
+      ingredients: [
+        ing("Œufs", 8, "piece"), ing("Épinards frais", 300, "g"), ing("Pois chiches", 1, "boite"), ing("Oignons", 1, "piece"), ing("Ail", 1, "gousse"), ing("Huile d'olive", 20, "ml"), ing("Feta", 100, "g")
+      ],
+      steps: [
+        "Émincer l'oignon et l'ail, puis les faire revenir 3 minutes dans l'huile d'olive.",
+        "Ajouter les épinards et les pois chiches égouttés, puis cuire 5 minutes.",
+        "Battre les œufs avec la feta émiettée et les verser dans la poêle.",
+        "Mélanger doucement jusqu'à ce que les œufs soient juste pris, puis servir."
+      ] },
+    { id: "d369", name: "Mousse protéinée chocolat-fromage blanc", tags: ["dessert", "vegetarien", "rapide"], minutes: 15,
+      tip: "Sans cuisson. La texture est plus ferme avec un fromage blanc à 3 %. Se garde 2 jours au frigo.",
+      ingredients: [
+        ing("Chocolat pâtissier", 200, "g"), ing("Fromage blanc", 500, "g"), ing("Poudre de protéine", 50, "g"), ing("Miel", 40, "g")
+      ],
+      steps: [
+        "Faire fondre le chocolat pâtissier doucement dans une casserole, puis le laisser tiédir.",
+        "Fouetter le fromage blanc avec la poudre de protéine et le miel.",
+        "Ajouter le chocolat fondu et mélanger jusqu'à obtenir une mousse lisse.",
+        "Répartir dans 5 ramequins et réserver au frigo au moins 1 heure."
+      ] },
+    { id: "d370", name: "Tarte au fromage blanc et aux fraises", tags: ["dessert", "vegetarien"], minutes: 50,
+      tip: "Sortir la tarte du four quand le centre tremble encore un peu : elle finit de prendre en refroidissant. À faire aussi avec des pêches ou des abricots.",
+      ingredients: [
+        ing("Pâte brisée", 1, "rouleau"), ing("Fromage blanc", 600, "g"), ing("Œufs", 3, "piece"), ing("Sucre de canne", 80, "g"), ing("Poudre d'amandes", 40, "g"), ing("Fraises", 300, "g")
+      ],
+      steps: [
+        "Préchauffer le four à 180 °C et foncer un moule à tarte avec la pâte brisée.",
+        "Fouetter le fromage blanc avec les œufs et le sucre de canne, puis ajouter la poudre d'amandes.",
+        "Verser la préparation sur la pâte et cuire 35 minutes.",
+        "Laisser refroidir et ajouter les fraises coupées en morceaux juste avant de servir."
+      ] },
+    { id: "d371", name: "Glace protéinée banane-cacao", tags: ["dessert", "vegetarien", "rapide", "avance"], minutes: 10,
+      tip: "À préparer à l'avance : les bananes doivent congeler au moins 4 heures. Marche avec une poudre de protéine type Herbalife ou whey.",
+      ingredients: [
+        ing("Bananes", 5, "piece"), ing("Yaourt grec", 300, "g"), ing("Poudre de protéine", 60, "g"), ing("Poudre de cacao non sucrée", 30, "g"), ing("Lait", 100, "ml"), ing("Miel", 30, "g")
+      ],
+      steps: [
+        "Éplucher les bananes, les couper en rondelles et les mettre au congélateur dans une boîte au moins 4 heures.",
+        "Mixer les bananes congelées avec le yaourt grec, la poudre de protéine, la poudre de cacao, le lait et le miel.",
+        "Mixer jusqu'à obtenir une texture crémeuse, puis servir tout de suite."
+      ] },
+    { id: "d372", name: "Crumble pommes-avoine protéiné", tags: ["dessert", "vegetarien"], minutes: 40,
+      tip: "Sans poudre de protéine : remplacer par de la poudre d'amandes. Servir tiède, avec un peu de fromage blanc si tu veux.",
+      ingredients: [
+        ing("Pommes", 5, "piece"), ing("Flocons d'avoine", 150, "g"), ing("Poudre d'amandes", 100, "g"), ing("Poudre de protéine", 60, "g"), ing("Beurre", 80, "g"), ing("Miel", 60, "g")
+      ],
+      steps: [
+        "Préchauffer le four à 180 °C, éplucher les pommes et les couper en morceaux.",
+        "Répartir les pommes dans un plat et arroser de la moitié du miel.",
+        "Mélanger les flocons d'avoine, la poudre d'amandes, la poudre de protéine, le beurre fondu et le reste du miel, puis émietter sur les pommes.",
+        "Cuire 30 minutes, jusqu'à ce que le dessus soit doré."
       ] }
   ];
 
@@ -4287,7 +4426,7 @@
     return week;
   }
 
-  const STATE_VERSION = 24;
+  const STATE_VERSION = 25;
 
   function cloneDish(d) {
     return {
