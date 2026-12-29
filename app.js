@@ -53,7 +53,7 @@
   // Illustrations (même style) pour les plats fournis et pour les rayons.
   const DISH_IMAGE_IDS = {};
   for (let n = 1; n <= 342; n++) DISH_IMAGE_IDS["d" + String(n).padStart(2, "0")] = true;
-  ["d343","d344","d345","d346","d347","d348","d349","d350","d351","d352","d353","d354","d355","d356","d357","d358","d359","d360","d361","d362","d363","d364","d365","d366","d367","d368","d369","d370","d371","d372"].forEach(function (id) { DISH_IMAGE_IDS[id] = true; });
+  ["d343","d344","d345","d346","d347","d348","d349","d350","d351","d352","d353","d354","d355","d356","d357","d358","d359","d360","d361","d362","d363","d364","d365","d366","d367","d368","d369","d370","d371","d372","d373","d374"].forEach(function (id) { DISH_IMAGE_IDS[id] = true; });
   ["d02","d03","d05","d07","d10","d15","d16","d17","d24","d45","d50","d53","d68","d69","d70","d77","d103","d166","d174","d201","d203","d205","d210"].forEach(function (id) { delete DISH_IMAGE_IDS[id]; });
   const PLACEHOLDER_IMAGE = "images/dishes/placeholder.webp";
   // Image de chaque ingrédient fourni (même ordre que /tmp/julu-img/ingredients.txt).
@@ -252,6 +252,7 @@
     { key: "pas-cher", label: "Pas cher" },
     { key: "vegetarien", label: "Végétarien" },
     { key: "proteines", label: "Protéines" },
+    { key: "chinoise", label: "Chinoise" },
     { key: "avance", label: "À préparer à l'avance" },
     { key: "surgele", label: "Surgelés" }
   ];
@@ -279,6 +280,7 @@
   const INGREDIENT_RAYONS = {
     // Fruits et légumes
     "Oignons": "Fruits et légumes",
+    "Oignons verts": "Fruits et légumes",
     "Ail": "Fruits et légumes",
     "Carottes": "Fruits et légumes",
     "Courgettes": "Fruits et légumes",
@@ -331,6 +333,7 @@
     "Filets de colin": "Viande et poisson",
     "Filets de poulet": "Viande et poisson",
     "Bœuf à griller": "Viande et poisson",
+    "Bœuf à émincer": "Viande et poisson",
     "Filet de bœuf": "Viande et poisson",
     "Gigot d'agneau": "Viande et poisson",
     "Dinde": "Viande et poisson",
@@ -390,6 +393,14 @@
     "Sucre": "Épicerie",
     "Curry": "Épicerie",
     "Sauce soja": "Épicerie",
+    "Sauce soja claire": "Épicerie",
+    "Sauce soja noire": "Épicerie",
+    "Sauce huître": "Épicerie",
+    "Vin de Shaoxing": "Épicerie",
+    "Huile de sésame": "Épicerie",
+    "Fécule de pomme de terre": "Épicerie",
+    "Bicarbonate alimentaire": "Épicerie",
+    "Poivre noir concassé": "Épicerie",
     "Nouilles chinoises": "Épicerie",
     "Crozets": "Épicerie",
     "Tortillas": "Épicerie",
@@ -468,6 +479,7 @@
   // Prix indicatifs (marques distributeur) pour l'unité utilisée dans les plats.
   const PRICES = {
     "Oignons": 0.30,
+    "Oignons verts": 0.40,
     "Ail": 0.12,
     "Carottes": 0.0018,
     "Courgettes": 0.0028,
@@ -516,6 +528,7 @@
     "Filets de colin": 0.014,
     "Filets de poulet": 0.010,
     "Bœuf à griller": 0.018,
+    "Bœuf à émincer": 0.018,
     "Filet de bœuf": 0.032,
     "Gigot d'agneau": 0.016,
     "Dinde": 0.009,
@@ -563,6 +576,14 @@
     "Sucre": 0.0012,
     "Curry": 0.015,
     "Sauce soja": 0.006,
+    "Sauce soja claire": 0.005,
+    "Sauce soja noire": 0.006,
+    "Sauce huître": 0.007,
+    "Vin de Shaoxing": 0.01,
+    "Huile de sésame": 0.015,
+    "Fécule de pomme de terre": 0.004,
+    "Bicarbonate alimentaire": 0.005,
+    "Poivre noir concassé": 0.025,
     "Nouilles chinoises": 0.003,
     "Crozets": 0.004,
     "Tortillas": 0.30,
@@ -946,7 +967,7 @@
         "Saler, poivrer et parsemer de persil ciselé.",
         "Servir bien chaud."
       ] },
-    { id: "d36", name: "Poulet sauté chinois aux légumes", tags: ["rapide"], minutes: 30,
+    { id: "d36", name: "Poulet sauté chinois aux légumes", tags: ["rapide", "chinoise"], minutes: 30,
       ingredients: [
         ing("Filets de poulet", 600, "g"), ing("Poivrons", 2, "piece"), ing("Carottes", 300, "g"), ing("Oignons", 2, "piece"),
         ing("Ail", 2, "gousse"), ing("Gingembre", 1, "piece"), ing("Sauce soja", 60, "ml"), ing("Huile d'olive", 30, "ml"), ing("Riz", 300, "g")
@@ -957,7 +978,7 @@
         "Faire sauter le poulet 5 minutes dans l'huile d'olive à feu vif, puis ajouter les légumes et cuire 8 minutes.",
         "Ajouter le reste de sauce soja, mélanger et servir avec le riz cuit."
       ] },
-    { id: "d37", name: "Nouilles chinoises aux crevettes", tags: ["rapide"], minutes: 25,
+    { id: "d37", name: "Nouilles chinoises aux crevettes", tags: ["rapide", "chinoise"], minutes: 25,
       ingredients: [
         ing("Nouilles chinoises", 500, "g"), ing("Crevettes décortiquées", 300, "g"), ing("Poivrons", 2, "piece"), ing("Carottes", 200, "g"),
         ing("Oignons", 1, "piece"), ing("Ail", 1, "gousse"), ing("Gingembre", 1, "piece"), ing("Sauce soja", 50, "ml"), ing("Huile d'olive", 20, "ml")
@@ -968,7 +989,7 @@
         "Ajouter les crevettes et cuire 4 minutes jusqu'à ce qu'elles soient roses.",
         "Ajouter les nouilles et la sauce soja, mélanger 2 minutes et servir."
       ] },
-    { id: "d38", name: "Bœuf sauté aux oignons et poivrons", tags: ["rapide"], minutes: 25,
+    { id: "d38", name: "Bœuf sauté aux oignons et poivrons", tags: ["rapide", "chinoise"], minutes: 25,
       ingredients: [
         ing("Bœuf à griller", 500, "g"), ing("Oignons", 2, "piece"), ing("Poivrons", 3, "piece"), ing("Ail", 1, "gousse"),
         ing("Gingembre", 1, "piece"), ing("Sauce soja", 50, "ml"), ing("Huile d'olive", 20, "ml"), ing("Riz", 300, "g")
@@ -979,7 +1000,7 @@
         "Faire revenir les oignons, les poivrons, l'ail et le gingembre 6 minutes.",
         "Remettre le bœuf, ajouter la sauce soja, mélanger et servir avec le riz."
       ] },
-    { id: "d39", name: "Soupe de nouilles chinoises au poulet", tags: ["soupe", "pas-cher"], minutes: 35,
+    { id: "d39", name: "Soupe de nouilles chinoises au poulet", tags: ["soupe", "pas-cher", "chinoise"], minutes: 35,
       ingredients: [
         ing("Filets de poulet", 400, "g"), ing("Nouilles chinoises", 250, "g"), ing("Bouillon cube", 2, "piece"), ing("Carottes", 200, "g"),
         ing("Champignons de Paris", 200, "g"), ing("Oignons", 1, "piece"), ing("Ail", 1, "gousse"), ing("Gingembre", 1, "piece"), ing("Sauce soja", 40, "ml")
@@ -1215,7 +1236,7 @@
         "Couper les tomates, le concombre, l'oignon et la feta en dés.",
         "Mélanger le jus de citron et le reste d'huile d'olive, puis répartir la semoule, les légumes, les pois chiches et la feta dans les bols."
       ] },
-    { id: "d62", name: "Bowl de nouilles sautées au bœuf et légumes croquants", tags: ["bowl", "rapide"], minutes: 25,
+    { id: "d62", name: "Bowl de nouilles sautées au bœuf et légumes croquants", tags: ["bowl", "rapide", "chinoise"], minutes: 25,
       ingredients: [
         ing("Nouilles chinoises", 400, "g"), ing("Bœuf à griller", 500, "g"), ing("Poivrons", 2, "piece"), ing("Carottes", 200, "g"),
         ing("Concombre", 1, "piece"), ing("Ail", 1, "gousse"), ing("Gingembre", 1, "piece"), ing("Sauce soja", 60, "ml"), ing("Huile d'olive", 25, "ml")
@@ -1381,7 +1402,7 @@
         "Faire griller les filets de poulet 6 minutes de chaque côté dans le reste d'huile d'olive et les couper en lamelles.",
         "Répartir le quinoa dans les bols, ajouter les légumes rôtis et le poulet, puis arroser de jus de citron et parsemer de persil."
       ] },
-    { id: "d81", name: "Bowl de riz aux crevettes sautées et légumes croquants", tags: ["bowl", "rapide"], minutes: 25,
+    { id: "d81", name: "Bowl de riz aux crevettes sautées et légumes croquants", tags: ["bowl", "rapide", "chinoise"], minutes: 25,
       ingredients: [
         ing("Riz", 300, "g"), ing("Crevettes décortiquées", 300, "g"), ing("Poivrons", 2, "piece"), ing("Carottes", 200, "g"),
         ing("Concombre", 1, "piece"), ing("Ail", 1, "gousse"), ing("Gingembre", 1, "piece"), ing("Sauce soja", 40, "ml"),
@@ -4374,6 +4395,33 @@
         "Répartir les pommes dans un plat et arroser de la moitié du miel.",
         "Mélanger les flocons d'avoine, la poudre d'amandes, la poudre de protéine, le beurre fondu et le reste du miel, puis émietter sur les pommes.",
         "Cuire 30 minutes, jusqu'à ce que le dessus soit doré."
+      ] },
+    { id: "d373", name: "Bœuf aux oignons bottes", tags: ["chinoise", "rapide"], minutes: 25,
+      tip: "Recette d'origine pour 2 personnes, quantités multipliées pour 5. Oignons bottes = oignons verts. Sans vin de Shaoxing : remplacer par du vin blanc sec ou du bouillon. Servir avec du riz jaune ou du riz blanc.",
+      ingredients: [
+        ing("Bœuf à émincer", 625, "g"), ing("Sauce soja claire", 150, "ml"), ing("Sauce huître", 40, "ml"), ing("Sauce soja noire", 15, "ml"), ing("Vin de Shaoxing", 40, "ml"), ing("Fécule de pomme de terre", 25, "g"), ing("Huile de sésame", 15, "ml"), ing("Oignons verts", 5, "piece"), ing("Ail", 3, "gousse"), ing("Huile de tournesol", 105, "ml"), ing("Poivre noir", 1, "pincee")
+      ],
+      steps: [
+        "Émincer le bœuf en fines lamelles. Le mélanger avec 75 ml de sauce soja claire, le vin de Shaoxing et la fécule, puis ajouter 75 ml d'huile neutre. Réserver.",
+        "Émincer les bulbes des oignons verts, couper le vert en tronçons de 3 cm et hacher l'ail.",
+        "Préparer la sauce : mélanger les 75 ml restants de sauce soja claire, la sauce soja noire, la sauce huître, 75 ml d'eau et du poivre.",
+        "À feu vif avec 30 ml d'huile, saisir la viande 1 à 2 minutes, puis la retirer.",
+        "À feu moyen, faire revenir les bulbes et l'ail 20 secondes. Remettre la viande, ajouter la sauce et le vert des oignons, mélanger 30 secondes.",
+        "Couper le feu, ajouter l'huile de sésame et servir avec du riz."
+      ] },
+    { id: "d374", name: "Bœuf tendre au poivre noir", tags: ["chinoise"], minutes: 45,
+      tip: "Recette d'origine pour 2 personnes, quantités multipliées pour 5. Le bicarbonate attendrit la viande : bien rincer et sécher après les 20 minutes. La Maïzena convient à la place de la fécule. Pas de sel en plus, les sauces suffisent. Servir avec du riz chaud.",
+      ingredients: [
+        ing("Bœuf à émincer", 1000, "g"), ing("Poivrons", 2, "piece"), ing("Oignons", 3, "piece"), ing("Ail", 8, "gousse"), ing("Bicarbonate alimentaire", 5, "g"), ing("Sauce soja claire", 50, "ml"), ing("Sauce huître", 50, "ml"), ing("Sauce soja noire", 15, "ml"), ing("Fécule de pomme de terre", 25, "g"), ing("Poivre noir concassé", 10, "g"), ing("Sucre", 5, "g"), ing("Huile de tournesol", 60, "ml")
+      ],
+      steps: [
+        "Couper le bœuf en tranches fines de 3 à 4 mm, perpendiculairement aux fibres.",
+        "Mélanger le bicarbonate avec 100 ml d'eau, ajouter le bœuf et laisser 20 minutes au frais. Rincer, égoutter et bien sécher.",
+        "Mélanger le bœuf avec 15 ml de sauce soja claire, 10 ml de sauce huître, 30 ml d'eau et 15 g de fécule, puis ajouter 30 ml d'huile. Laisser 10 à 15 minutes au frais.",
+        "Couper les poivrons et l'oignon en morceaux, hacher l'ail. Préparer la sauce : 35 ml de sauce soja claire, la sauce soja noire, 40 ml de sauce huître, le poivre noir concassé, le sucre, 10 g de fécule et 150 ml d'eau.",
+        "Saisir le bœuf 1 à 2 minutes à feu vif dans 30 ml d'huile, puis le réserver.",
+        "Faire revenir l'ail, l'oignon et les poivrons 1 à 2 minutes. Verser la sauce mélangée, puis remettre le bœuf dès qu'elle épaissit et enrobe bien le tout.",
+        "Servir aussitôt avec du riz chaud."
       ] }
   ];
 
@@ -4427,7 +4475,7 @@
     return week;
   }
 
-  const STATE_VERSION = 26;
+  const STATE_VERSION = 27;
 
   function cloneDish(d) {
     return {
