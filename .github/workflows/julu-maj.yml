@@ -32,15 +32,6 @@ jobs:
           assert s.count(old) == 1
           s = s.replace(old, old + '  "./sauvegarde-drive.js",\n')
           p.write_text(s, encoding="utf-8")
-          p = Path(".github/workflows/deploy.yml")
-          s = p.read_text(encoding="utf-8")
-          old1 = '            cp -r index.html styles.css app.js sw.js manifest.webmanifest icons site/'
-          new1 = '            cp -r index.html styles.css app.js sw.js manifest.webmanifest sauvegarde-drive.js icons site/'
-          old2 = '          git add index.html styles.css app.js sw.js manifest.webmanifest icons'
-          new2 = '          git add index.html styles.css app.js sw.js manifest.webmanifest sauvegarde-drive.js icons'
-          assert s.count(old1) == 1 and s.count(old2) == 1
-          s = s.replace(old1, new1).replace(old2, new2)
-          p.write_text(s, encoding="utf-8")
           PY
           git rm -q .github/workflows/julu-maj.yml
           git add -A
