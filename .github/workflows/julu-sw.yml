@@ -1,0 +1,23 @@
+name: Rafraichir le cache
+on:
+  push:
+    paths:
+      - '.github/workflows/julu-sw.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Changer la version du cache
+        run: |
+          set -e
+          sed -i 's/julu-repas-v36/julu-repas-v37/g' sw.js
+          grep -q 'julu-repas-v37' sw.js
+          node --check sw.js
+          git rm -q .github/workflows/julu-sw.yml
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Rafraichir le cache de l'application (nouvelle sauvegarde Drive)"
+          git push
