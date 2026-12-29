@@ -6199,7 +6199,7 @@
           body: JSON.stringify({
             model: "gpt-4o-mini",
             messages: [{ role: "user", content: [
-              { type: "text", text: "Analyse cette photo de plat et renvoie uniquement un JSON avec: name (string), minutes (number), tags (array parmi: rapide, vegetarien, dessert, soupe, cookeo, zelda, petit-dejeuner), ingredients (array d'objets {name, qty, unit} avec unit parmi g,ml,piece), steps (array de strings). Pas de markdown." },
+              { type: "text", text: "Analyse cette photo de plat et renvoie uniquement un JSON avec: name (string), minutes (number), tags (array parmi: rapide, vegetarien, dessert, soupe, cookeo, zelda, petit-dejeuner, boisson), ingredients (array d'objets {name, qty, unit} avec unit parmi g,ml,piece), steps (array de strings). Pas de markdown." },
               { type: "image_url", image_url: { url: dataUrl } }
             ]}],
             max_tokens: 900
@@ -7041,7 +7041,11 @@
     if (hadMeals && !window.confirm("Proposer une nouvelle semaine ? Les repas déjà choisis seront remplacés (l'ancienne semaine est enregistrée).")) return;
     if (hadMeals) storeWeekSnapshot();
 
-    let pool = state.dishes.filter(function (d) { return d.tags.indexOf("dessert") === -1 && d.tags.indexOf("gouter") === -1; });
+    let pool = state.dishes.filter(function (d) { return d.tags.indexOf("dessert") === -1 && d.tags.indexOf("gouter") === -1 && d.tags.indexOf("boisson") === -1; });
+    if (pool.length === 0) {
+      showToast("Aucun plat principal à proposer : les boissons, desserts et goûters sont mis de côté.");
+      return;
+    }
     if (avoidRecent) {
       const limit = new Date();
       limit.setDate(limit.getDate() - 14);
