@@ -53,6 +53,7 @@
   // Illustrations (même style) pour les plats fournis et pour les rayons.
   const DISH_IMAGE_IDS = {};
   for (let n = 1; n <= 342; n++) DISH_IMAGE_IDS["d" + String(n).padStart(2, "0")] = true;
+  ["d353","d354","d355","d356"].forEach(function (id) { DISH_IMAGE_IDS[id] = true; });
   ["d02","d03","d05","d07","d10","d15","d16","d17","d24","d45","d50","d53","d68","d69","d70","d77","d103","d166","d174","d201","d203","d205","d210"].forEach(function (id) { delete DISH_IMAGE_IDS[id]; });
   const PLACEHOLDER_IMAGE = "images/dishes/placeholder.webp";
   // Image de chaque ingrédient fourni (même ordre que /tmp/julu-img/ingredients.txt).
@@ -292,6 +293,7 @@
     "Curcuma frais": "Fruits et légumes",
     "Betterave": "Fruits et légumes",
     "Potiron": "Fruits et légumes",
+    "Ananas": "Fruits et légumes",
     "Aubergines": "Fruits et légumes",
     "Basilic frais": "Fruits et légumes",
     "Chou-fleur": "Fruits et légumes",
@@ -420,6 +422,8 @@
     "Vin blanc": "Épicerie",
     "Bière brune": "Épicerie",
     "Rhum blanc": "Épicerie",
+    "Champagne": "Épicerie",
+    "Gousse de vanille": "Épicerie",
     "Tequila": "Épicerie",
     "Triple sec": "Épicerie",
     "Prosecco": "Épicerie",
@@ -472,6 +476,7 @@
     "Curcuma frais": 0.60,
     "Betterave": 0.80,
     "Potiron": 0.002,
+    "Ananas": 2.00,
     "Aubergines": 1.00,
     "Basilic frais": 1.30,
     "Chou-fleur": 2.00,
@@ -586,6 +591,8 @@
     "Vin blanc": 0.004,
     "Bière brune": 0.003,
     "Rhum blanc": 0.022,
+    "Champagne": 0.03,
+    "Gousse de vanille": 2.50,
     "Tequila": 0.03,
     "Triple sec": 0.02,
     "Prosecco": 0.013,
@@ -4136,6 +4143,49 @@
         "Ajouter le jus d'un demi-citron vert et mélanger.",
         "Verser doucement le sirop de grenadine sur le bord du verre sans mélanger.",
         "Servir tout de suite, avec une rondelle de citron vert."
+      ] },
+    { id: "d353", name: "Soupe de champagne", tags: ["boisson", "rapide"], minutes: 10,
+      tip: "Avec alcool. Tout doit être bien froid : garde le champagne et l'eau gazeuse au frigo jusqu'au dernier moment.",
+      ingredients: [
+        ing("Champagne", 750, "ml"), ing("Triple sec", 100, "ml"), ing("Citron", 2, "piece"), ing("Sucre de canne", 40, "g"), ing("Eau gazeuse", 250, "ml")
+      ],
+      steps: [
+        "Presser les citrons et mélanger le jus avec le sucre de canne et le triple sec dans un pichet.",
+        "Ajouter le champagne et l'eau gazeuse bien froids, puis mélanger doucement.",
+        "Verser dans 5 flûtes et servir aussitôt."
+      ] },
+    { id: "d354", name: "Soupe de champagne aux fraises", tags: ["boisson", "rapide"], minutes: 15,
+      tip: "Avec alcool. À préparer juste avant de servir pour garder les bulles. Sans alcool : remplacer le champagne par de l'eau gazeuse et du sirop de fraise.",
+      ingredients: [
+        ing("Champagne", 750, "ml"), ing("Fraises", 250, "g"), ing("Citron", 1, "piece"), ing("Sucre de canne", 40, "g"), ing("Eau gazeuse", 200, "ml")
+      ],
+      steps: [
+        "Laver et équeuter les fraises, puis les mixer avec le sucre de canne et le jus du citron.",
+        "Passer la purée au chinois pour retirer les grains si tu préfères une texture lisse.",
+        "Verser la purée dans 5 flûtes, ajouter le champagne et l'eau gazeuse bien froids.",
+        "Mélanger doucement et servir tout de suite."
+      ] },
+    { id: "d355", name: "Rhum arrangé citron vert", tags: ["boisson", "avance"], minutes: 15,
+      tip: "Avec alcool. Se garde plusieurs mois au frigo dans un bocal fermé. Plus la macération dure, plus le goût est fort.",
+      ingredients: [
+        ing("Rhum blanc", 750, "ml"), ing("Citron vert", 6, "piece"), ing("Sucre de canne", 60, "g")
+      ],
+      steps: [
+        "Laver les citrons verts, les couper en quartiers et les mettre dans un bocal en verre.",
+        "Ajouter le sucre de canne et le rhum blanc, puis fermer le bocal.",
+        "Laisser macérer au moins 2 semaines au frais et à l'abri de la lumière, en secouant le bocal de temps en temps.",
+        "Filtrer avant de servir, en petites quantités dans 5 verres à rhum arrangé."
+      ] },
+    { id: "d356", name: "Rhum arrangé ananas-vanille", tags: ["boisson", "avance"], minutes: 20,
+      tip: "Avec alcool. Se garde plusieurs mois au frigo dans un bocal fermé. Pour un rhum arrangé prêt tout de suite, laisser macérer 1 semaine minimum.",
+      ingredients: [
+        ing("Rhum blanc", 750, "ml"), ing("Ananas", 1, "piece"), ing("Gousse de vanille", 2, "piece"), ing("Sucre de canne", 60, "g")
+      ],
+      steps: [
+        "Éplucher l'ananas et le couper en morceaux, puis fendre les gousses de vanille en deux.",
+        "Mettre l'ananas, la vanille et le sucre de canne dans un grand bocal en verre.",
+        "Verser le rhum blanc, fermer le bocal et laisser macérer 2 à 3 semaines au frais et à l'abri de la lumière.",
+        "Filtrer avant de servir, en petites quantités dans 5 verres à rhum arrangé."
       ] }
   ];
 
@@ -4189,7 +4239,7 @@
     return week;
   }
 
-  const STATE_VERSION = 22;
+  const STATE_VERSION = 23;
 
   function cloneDish(d) {
     return {
