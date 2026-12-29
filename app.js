@@ -251,6 +251,7 @@
     { key: "boisson", label: "Boisson" },
     { key: "pas-cher", label: "Pas cher" },
     { key: "vegetarien", label: "Végétarien" },
+    { key: "proteines", label: "Protéines" },
     { key: "avance", label: "À préparer à l'avance" },
     { key: "surgele", label: "Surgelés" }
   ];
@@ -4199,7 +4200,7 @@
         "Verser le rhum blanc, fermer le bocal et laisser macérer 2 à 3 semaines au frais et à l'abri de la lumière.",
         "Filtrer avant de servir, en petites quantités dans 5 verres à rhum arrangé."
       ] },
-    { id: "d357", name: "Barres protéinées avoine-cacahuète", tags: ["gouter", "vegetarien", "avance"], minutes: 20,
+    { id: "d357", name: "Barres protéinées avoine-cacahuète", tags: ["gouter", "vegetarien", "avance", "proteines"], minutes: 20,
       tip: "Sans cuisson, pour environ 10 barres. Marche avec une poudre de protéine type Herbalife ou whey. Se gardent 5 jours au frigo ou 3 mois au congélateur.",
       ingredients: [
         ing("Flocons d'avoine", 150, "g"), ing("Poudre de protéine", 90, "g"), ing("Beurre de cacahuète", 120, "g"), ing("Miel", 80, "g"), ing("Lait", 80, "ml"), ing("Pépites de chocolat", 50, "g")
@@ -4210,7 +4211,7 @@
         "Incorporer les pépites de chocolat, puis tasser la pâte dans un moule rectangulaire tapissé de papier cuisson.",
         "Mettre au frigo au moins 2 heures, puis découper en 10 barres."
       ] },
-    { id: "d358", name: "Barres protéinées chocolat-amande", tags: ["gouter", "vegetarien", "avance"], minutes: 25,
+    { id: "d358", name: "Barres protéinées chocolat-amande", tags: ["gouter", "vegetarien", "avance", "proteines"], minutes: 25,
       tip: "Sans cuisson, pour environ 10 barres. Marche avec une poudre de protéine type Herbalife ou whey. Se gardent 5 jours au frigo ou 3 mois au congélateur.",
       ingredients: [
         ing("Poudre de protéine", 80, "g"), ing("Poudre d'amandes", 80, "g"), ing("Flocons d'avoine", 100, "g"), ing("Miel", 60, "g"), ing("Lait", 100, "ml"), ing("Chocolat pâtissier", 100, "g")
@@ -4221,7 +4222,7 @@
         "Tasser la pâte dans un moule rectangulaire tapissé de papier cuisson et mettre au frigo 1 heure.",
         "Faire fondre le chocolat pâtissier, napper les barres découpées, puis remettre au frigo 1 heure pour que le chocolat durcisse."
       ] },
-    { id: "d359", name: "Barres protéinées banane-avoine", tags: ["gouter", "petit-dejeuner", "vegetarien"], minutes: 35,
+    { id: "d359", name: "Barres protéinées banane-avoine", tags: ["gouter", "petit-dejeuner", "vegetarien", "proteines"], minutes: 35,
       tip: "Au four, pour environ 10 barres. Marche avec une poudre de protéine type Herbalife ou whey. Se gardent 5 jours au frigo ou 3 mois au congélateur.",
       ingredients: [
         ing("Bananes", 3, "piece"), ing("Flocons d'avoine", 200, "g"), ing("Poudre de protéine", 80, "g"), ing("Œufs", 2, "piece"), ing("Miel", 40, "g"), ing("Pépites de chocolat", 50, "g")
@@ -4232,7 +4233,7 @@
         "Ajouter les pépites de chocolat, étaler la pâte dans un moule rectangulaire tapissé de papier cuisson.",
         "Cuire 20 minutes, laisser refroidir, puis découper en 10 barres."
       ] },
-    { id: "d360", name: "Barres protéinées façon brownie", tags: ["gouter", "vegetarien"], minutes: 35,
+    { id: "d360", name: "Barres protéinées façon brownie", tags: ["gouter", "vegetarien", "proteines"], minutes: 35,
       tip: "Au four, pour environ 10 barres. Marche avec une poudre de protéine type Herbalife ou whey. Se gardent 5 jours au frigo ou 3 mois au congélateur.",
       ingredients: [
         ing("Poudre de protéine", 80, "g"), ing("Poudre d'amandes", 60, "g"), ing("Œufs", 3, "piece"), ing("Bananes", 2, "piece"), ing("Sucre de canne", 40, "g"), ing("Chocolat pâtissier", 100, "g")
@@ -4243,7 +4244,7 @@
         "Incorporer le chocolat pâtissier coupé en morceaux, puis verser dans un moule rectangulaire tapissé de papier cuisson.",
         "Cuire 20 à 25 minutes, laisser refroidir, puis découper en 10 barres."
       ] },
-    { id: "d361", name: "Porridge protéiné à la banane", tags: ["petit-dejeuner", "vegetarien", "rapide"], minutes: 10,
+    { id: "d361", name: "Porridge protéiné à la banane", tags: ["petit-dejeuner", "vegetarien", "rapide", "proteines"], minutes: 10,
       tip: "Marche avec une poudre de protéine type Herbalife ou whey. Ajouter la poudre hors du feu pour éviter les grumeaux.",
       ingredients: [
         ing("Flocons d'avoine", 300, "g"), ing("Lait", 800, "ml"), ing("Poudre de protéine", 100, "g"), ing("Bananes", 3, "piece"), ing("Miel", 40, "g"), ing("Amandes effilées", 40, "g")
@@ -4254,7 +4255,7 @@
         "Éplucher les bananes, les couper en rondelles et les ajouter dans les bols.",
         "Parsemer d'amandes effilées, puis ajouter un filet de miel si besoin."
       ] },
-    { id: "d362", name: "Pancakes protéinés au fromage blanc", tags: ["petit-dejeuner", "vegetarien"], minutes: 25,
+    { id: "d362", name: "Pancakes protéinés au fromage blanc", tags: ["petit-dejeuner", "vegetarien", "proteines"], minutes: 25,
       tip: "Sans poudre de protéine : remplacer par 60 g de flocons d'avoine mixés. Cuire les pancakes à feu moyen pour qu'ils restent moelleux.",
       ingredients: [
         ing("Œufs", 4, "piece"), ing("Fromage blanc", 300, "g"), ing("Flocons d'avoine", 200, "g"), ing("Poudre de protéine", 60, "g"), ing("Levure chimique", 1, "sachet"), ing("Bananes", 2, "piece"), ing("Huile de tournesol", 20, "ml")
@@ -4265,7 +4266,7 @@
         "Chauffer une poêle légèrement huilée et verser une petite louche de pâte.",
         "Cuire 2 minutes de chaque côté, puis répéter jusqu'à la fin de la pâte et servir avec des rondelles de banane."
       ] },
-    { id: "d363", name: "Bowl de yaourt grec aux fraises et amandes", tags: ["petit-dejeuner", "vegetarien", "rapide"], minutes: 10,
+    { id: "d363", name: "Bowl de yaourt grec aux fraises et amandes", tags: ["petit-dejeuner", "vegetarien", "rapide", "proteines"], minutes: 10,
       tip: "Prendre un yaourt grec nature, le plus épais possible. Remplacer les fraises par des fruits rouges surgelés si besoin.",
       ingredients: [
         ing("Yaourt grec", 600, "g"), ing("Fraises", 300, "g"), ing("Flocons d'avoine", 100, "g"), ing("Amandes effilées", 50, "g"), ing("Miel", 40, "g")
@@ -4276,7 +4277,7 @@
         "Ajouter les flocons d'avoine, les fraises et les amandes effilées.",
         "Verser un filet de miel et servir tout de suite."
       ] },
-    { id: "d364", name: "Overnight oats protéinés aux fraises", tags: ["petit-dejeuner", "vegetarien", "avance"], minutes: 10,
+    { id: "d364", name: "Overnight oats protéinés aux fraises", tags: ["petit-dejeuner", "vegetarien", "avance", "proteines"], minutes: 10,
       tip: "À préparer la veille, sans cuisson. Se garde 2 jours au frigo. Marche avec une poudre de protéine type Herbalife ou whey.",
       ingredients: [
         ing("Flocons d'avoine", 250, "g"), ing("Yaourt grec", 400, "g"), ing("Lait", 250, "ml"), ing("Poudre de protéine", 60, "g"), ing("Fraises", 250, "g"), ing("Graines de chia", 30, "g"), ing("Miel", 30, "g")
@@ -4287,7 +4288,7 @@
         "Le lendemain, répartir dans 5 bols.",
         "Laver les fraises, les couper en morceaux et les ajouter sur le dessus."
       ] },
-    { id: "d365", name: "Poulet grillé, quinoa et brocoli", tags: ["rapide"], minutes: 30,
+    { id: "d365", name: "Poulet grillé, quinoa et brocoli", tags: ["rapide", "proteines"], minutes: 30,
       tip: "Le quinoa se cuit 12 à 15 minutes dans deux fois son volume d'eau. Servir avec des quartiers de citron.",
       ingredients: [
         ing("Filets de poulet", 800, "g"), ing("Quinoa", 300, "g"), ing("Brocoli", 1, "piece"), ing("Huile d'olive", 30, "ml"), ing("Ail", 2, "gousse"), ing("Citron", 2, "piece")
@@ -4298,7 +4299,7 @@
         "Couper les filets de poulet en gros morceaux, puis les faire dorer 10 minutes dans l'huile d'olive avec l'ail haché.",
         "Dresser dans les assiettes avec le quinoa et le brocoli, puis arroser de jus de citron."
       ] },
-    { id: "d366", name: "Bowl de thon, œuf et pois chiches", tags: ["bowl", "rapide"], minutes: 20,
+    { id: "d366", name: "Bowl de thon, œuf et pois chiches", tags: ["bowl", "rapide", "proteines"], minutes: 20,
       tip: "Égoutter le thon et les pois chiches. Pour aller plus vite, cuire les œufs durs à l'avance.",
       ingredients: [
         ing("Thon en conserve", 3, "boite"), ing("Œufs", 5, "piece"), ing("Pois chiches", 1, "boite"), ing("Quinoa", 250, "g"), ing("Concombre", 1, "piece"), ing("Tomates", 4, "piece"), ing("Avocat", 2, "piece"), ing("Huile d'olive", 30, "ml"), ing("Citron", 1, "piece")
@@ -4309,7 +4310,7 @@
         "Égoutter le thon et les pois chiches, puis couper le concombre, les tomates et les avocats en morceaux.",
         "Répartir le quinoa dans 5 bols, ajouter le reste des ingrédients et assaisonner avec l'huile d'olive et le jus de citron."
       ] },
-    { id: "d367", name: "Saumon et lentilles corail au lait de coco", tags: ["rapide"], minutes: 30,
+    { id: "d367", name: "Saumon et lentilles corail au lait de coco", tags: ["rapide", "proteines"], minutes: 30,
       tip: "Les lentilles corail cuisent vite et fondent presque : surveiller la cuisson pour garder un peu de mordant.",
       ingredients: [
         ing("Pavés de saumon", 750, "g"), ing("Lentilles corail", 300, "g"), ing("Lait de coco", 400, "ml"), ing("Épinards frais", 200, "g"), ing("Oignons", 2, "piece"), ing("Ail", 2, "gousse"), ing("Huile d'olive", 20, "ml")
@@ -4320,7 +4321,7 @@
         "Ajouter les épinards et mélanger jusqu'à ce qu'ils soient fondus.",
         "Poêler les pavés de saumon 3 minutes de chaque côté, puis servir avec les lentilles."
       ] },
-    { id: "d368", name: "Œufs brouillés aux épinards et pois chiches", tags: ["vegetarien", "rapide", "pas-cher"], minutes: 20,
+    { id: "d368", name: "Œufs brouillés aux épinards et pois chiches", tags: ["vegetarien", "rapide", "pas-cher", "proteines"], minutes: 20,
       tip: "Retirer la poêle du feu avant la fin pour des œufs bien crémeux. Sans feta, remplacer par du fromage râpé.",
       ingredients: [
         ing("Œufs", 8, "piece"), ing("Épinards frais", 300, "g"), ing("Pois chiches", 1, "boite"), ing("Oignons", 1, "piece"), ing("Ail", 1, "gousse"), ing("Huile d'olive", 20, "ml"), ing("Feta", 100, "g")
@@ -4331,7 +4332,7 @@
         "Battre les œufs avec la feta émiettée et les verser dans la poêle.",
         "Mélanger doucement jusqu'à ce que les œufs soient juste pris, puis servir."
       ] },
-    { id: "d369", name: "Mousse protéinée chocolat-fromage blanc", tags: ["dessert", "vegetarien", "rapide"], minutes: 15,
+    { id: "d369", name: "Mousse protéinée chocolat-fromage blanc", tags: ["dessert", "vegetarien", "rapide", "proteines"], minutes: 15,
       tip: "Sans cuisson. La texture est plus ferme avec un fromage blanc à 3 %. Se garde 2 jours au frigo.",
       ingredients: [
         ing("Chocolat pâtissier", 200, "g"), ing("Fromage blanc", 500, "g"), ing("Poudre de protéine", 50, "g"), ing("Miel", 40, "g")
@@ -4342,7 +4343,7 @@
         "Ajouter le chocolat fondu et mélanger jusqu'à obtenir une mousse lisse.",
         "Répartir dans 5 ramequins et réserver au frigo au moins 1 heure."
       ] },
-    { id: "d370", name: "Tarte au fromage blanc et aux fraises", tags: ["dessert", "vegetarien"], minutes: 50,
+    { id: "d370", name: "Tarte au fromage blanc et aux fraises", tags: ["dessert", "vegetarien", "proteines"], minutes: 50,
       tip: "Sortir la tarte du four quand le centre tremble encore un peu : elle finit de prendre en refroidissant. À faire aussi avec des pêches ou des abricots.",
       ingredients: [
         ing("Pâte brisée", 1, "rouleau"), ing("Fromage blanc", 600, "g"), ing("Œufs", 3, "piece"), ing("Sucre de canne", 80, "g"), ing("Poudre d'amandes", 40, "g"), ing("Fraises", 300, "g")
@@ -4353,7 +4354,7 @@
         "Verser la préparation sur la pâte et cuire 35 minutes.",
         "Laisser refroidir et ajouter les fraises coupées en morceaux juste avant de servir."
       ] },
-    { id: "d371", name: "Glace protéinée banane-cacao", tags: ["dessert", "vegetarien", "rapide", "avance"], minutes: 10,
+    { id: "d371", name: "Glace protéinée banane-cacao", tags: ["dessert", "vegetarien", "rapide", "avance", "proteines"], minutes: 10,
       tip: "À préparer à l'avance : les bananes doivent congeler au moins 4 heures. Marche avec une poudre de protéine type Herbalife ou whey.",
       ingredients: [
         ing("Bananes", 5, "piece"), ing("Yaourt grec", 300, "g"), ing("Poudre de protéine", 60, "g"), ing("Poudre de cacao non sucrée", 30, "g"), ing("Lait", 100, "ml"), ing("Miel", 30, "g")
@@ -4363,7 +4364,7 @@
         "Mixer les bananes congelées avec le yaourt grec, la poudre de protéine, la poudre de cacao, le lait et le miel.",
         "Mixer jusqu'à obtenir une texture crémeuse, puis servir tout de suite."
       ] },
-    { id: "d372", name: "Crumble pommes-avoine protéiné", tags: ["dessert", "vegetarien"], minutes: 40,
+    { id: "d372", name: "Crumble pommes-avoine protéiné", tags: ["dessert", "vegetarien", "proteines"], minutes: 40,
       tip: "Sans poudre de protéine : remplacer par de la poudre d'amandes. Servir tiède, avec un peu de fromage blanc si tu veux.",
       ingredients: [
         ing("Pommes", 5, "piece"), ing("Flocons d'avoine", 150, "g"), ing("Poudre d'amandes", 100, "g"), ing("Poudre de protéine", 60, "g"), ing("Beurre", 80, "g"), ing("Miel", 60, "g")
@@ -4426,7 +4427,7 @@
     return week;
   }
 
-  const STATE_VERSION = 25;
+  const STATE_VERSION = 26;
 
   function cloneDish(d) {
     return {
