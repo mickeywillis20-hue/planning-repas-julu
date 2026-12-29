@@ -1,0 +1,48 @@
+name: Mise a jour outils maison
+on:
+  push:
+    paths:
+      - '.github/workflows/julu-maj.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  maj:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Appliquer la mise a jour
+        run: |
+          set -e
+          BASE="https://raw.githubusercontent.com/mickeywillis20-hue/mes-applis/main/_outils"
+          curl -fsSL "$BASE/sauvegarde-drive.js" | sed 's/box-sizing:border-box} eagle"/box-sizing:border-box}"/' > sauvegarde-drive.js
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("index.html")
+          s = p.read_text(encoding="utf-8")
+          old = '  <script src="app.js"></script>\n</body>'
+          new = '  <script src="app.js"></script>\n  <script src="sauvegarde-drive.js" data-app="planning-repas-julu" data-nom="Planning repas" data-cles="planning-repas-julu-" defer></script>\n</body>'
+          assert s.count(old) == 1
+          p.write_text(s.replace(old, new), encoding="utf-8")
+          p = Path("sw.js")
+          s = p.read_text(encoding="utf-8")
+          assert 'julu-repas-v35' in s
+          s = s.replace('julu-repas-v35', 'julu-repas-v36')
+          old = '  "./manifest.webmanifest",\n'
+          assert s.count(old) == 1
+          s = s.replace(old, old + '  "./sauvegarde-drive.js",\n')
+          p.write_text(s, encoding="utf-8")
+          p = Path(".github/workflows/deploy.yml")
+          s = p.read_text(encoding="utf-8")
+          old1 = '            cp -r index.html styles.css app.js sw.js manifest.webmanifest icons site/'
+          new1 = '            cp -r index.html styles.css app.js sw.js manifest.webmanifest sauvegarde-drive.js icons site/'
+          old2 = '          git add index.html styles.css app.js sw.js manifest.webmanifest icons'
+          new2 = '          git add index.html styles.css app.js sw.js manifest.webmanifest sauvegarde-drive.js icons'
+          assert s.count(old1) == 1 and s.count(old2) == 1
+          s = s.replace(old1, new1).replace(old2, new2)
+          p.write_text(s, encoding="utf-8")
+          PY
+          git rm -q .github/workflows/julu-maj.yml
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Ajouter la sauvegarde Google Drive"
+          git push
