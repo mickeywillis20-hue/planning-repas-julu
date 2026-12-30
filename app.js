@@ -53,7 +53,7 @@
   // Illustrations (même style) pour les plats fournis et pour les rayons.
   const DISH_IMAGE_IDS = {};
   for (let n = 1; n <= 342; n++) DISH_IMAGE_IDS["d" + String(n).padStart(2, "0")] = true;
-  ["d343","d344","d345","d346","d347","d348","d349","d350","d351","d352","d353","d354","d355","d356","d357","d358","d359","d360","d361","d362","d363","d364","d365","d366","d367","d368","d369","d370","d371","d372","d373","d374","d375","d376","d377","d378","d379","d380","d381"].forEach(function (id) { DISH_IMAGE_IDS[id] = true; });
+  ["d343","d344","d345","d346","d347","d348","d349","d350","d351","d352","d353","d354","d355","d356","d357","d358","d359","d360","d361","d362","d363","d364","d365","d366","d367","d368","d369","d370","d371","d372","d373","d374","d375","d376","d377","d378","d379","d380","d381","d382","d383","d384","d385","d386"].forEach(function (id) { DISH_IMAGE_IDS[id] = true; });
   ["d02","d03","d05","d07","d10","d15","d16","d17","d24","d45","d50","d53","d68","d69","d70","d77","d103","d166","d174","d201","d203","d205","d210"].forEach(function (id) { delete DISH_IMAGE_IDS[id]; });
   const PLACEHOLDER_IMAGE = "images/dishes/placeholder.webp";
   // Image de chaque ingrédient fourni (même ordre que /tmp/julu-img/ingredients.txt).
@@ -319,6 +319,7 @@
     "Endives": "Fruits et légumes",
     "Choucroute": "Fruits et légumes",
     "Pousses de soja": "Fruits et légumes",
+    "Chou chinois": "Fruits et légumes",
     // Viande et poisson
     "Viande hachée de bœuf": "Viande et poisson",
     "Poulet fermier": "Viande et poisson",
@@ -347,6 +348,8 @@
     "Filets de truite": "Viande et poisson",
     "Morue": "Viande et poisson",
     "Lapin": "Viande et poisson",
+    "Poulet rôti": "Viande et poisson",
+    "Viande hachée de porc": "Viande et poisson",
     // Crèmerie
     "Lait": "Crèmerie",
     "Beurre": "Crèmerie",
@@ -456,6 +459,8 @@
     "Pain d'épices": "Épicerie",
     "Cornichons": "Épicerie",
     "Vermicelles de riz": "Épicerie",
+    "Sauce poisson": "Épicerie",
+    "Champignons noirs déshydratés": "Épicerie",
     "Cumin": "Épicerie",
     "Cacahuètes": "Épicerie",
     "Cannelloni": "Épicerie",
@@ -654,17 +659,22 @@
     "Endives": 0.9,
     "Choucroute": 0.004,
     "Pousses de soja": 0.006,
+    "Chou chinois": 2.50,
     "Moules": 0.0035,
     "Calamars": 0.012,
     "Filets de truite": 0.018,
     "Morue": 0.016,
     "Lapin": 0.013,
+    "Poulet rôti": 8.50,
+    "Viande hachée de porc": 0.011,
     "Gnocchis": 0.004,
     "Ricotta": 0.009,
     "Mascarpone": 0.012,
     "Fromage blanc": 0.0035,
     "Yaourt grec": 0.006,
     "Vermicelles de riz": 0.003,
+    "Sauce poisson": 0.007,
+    "Champignons noirs déshydratés": 0.03,
     "Cumin": 0.02,
     "Cacahuètes": 0.012,
     "Cannelloni": 0.004,
@@ -4509,6 +4519,70 @@
         "Monter la crème en chantilly et l'incorporer délicatement.",
         "Tremper rapidement les biscuits dans le café et monter deux couches de biscuits et de crème.",
         "Saupoudrer de cacao et réserver 6 heures minimum au frigo."
+      ] },
+    { id: "d382", name: "Soupe de riz au poulet rôti", tags: ["chinoise"], minutes: 50,
+      tip: "Recette du Riz jaune, pour 4 bols, quantités multipliées pour 5. Riz parfumé cuit : 625 g, soit environ 250 g de riz cru. La carcasse et la peau du poulet rôti parfument le bouillon. Piment en poudre si tu veux.",
+      ingredients: [
+        ing("Riz", 625, "g"), ing("Poulet rôti", 1, "piece"), ing("Ail", 2, "gousse"), ing("Échalote", 1, "piece"), ing("Huile de tournesol", 75, "ml"), ing("Sauce poisson", 55, "ml"), ing("Sauce soja", 20, "ml"), ing("Huile de sésame", 25, "ml"), ing("Coriandre fraîche", 1, "bouquet"), ing("Poivre noir", 1, "pincee")
+      ],
+      steps: [
+        "Faire cuire le riz parfumé et le laisser refroidir. Mettre la carcasse et la peau du poulet rôti dans une casserole avec le riz cuit et environ 1,5 L d'eau.",
+        "Couvrir et laisser mijoter doucement jusqu'à obtenir une soupe épaisse type congee, en remuant de temps en temps.",
+        "Pendant ce temps, effilocher la chair du poulet et ciseler la coriandre.",
+        "Émincer l'ail et l'échalote, puis les faire frire dans l'huile jusqu'à ce qu'ils soient dorés et croustillants.",
+        "Retirer les os de la soupe, remettre le poulet effiloché et assaisonner avec la sauce poisson, la sauce soja et le poivre.",
+        "Servir avec l'ail et l'échalote frits, la coriandre, un filet d'huile de sésame par bol et du piment si tu veux."
+      ] },
+    { id: "d383", name: "Riz cantonais", tags: ["chinoise", "rapide"], minutes: 25,
+      tip: "Recette du Riz jaune, pour 4 portions, quantités multipliées pour 5. Riz parfumé cuit : 625 g, soit environ 250 g de riz cru. Le riz doit être bien froid pour ne pas coller. Ajouter sel et poivre à ta convenance.",
+      ingredients: [
+        ing("Riz", 625, "g"), ing("Jambon", 6, "tranche"), ing("Œufs", 4, "piece"), ing("Carottes", 2, "piece"), ing("Petits pois surgelés", 60, "g"), ing("Huile de tournesol", 50, "ml"), ing("Sauce soja claire", 20, "ml"), ing("Huile de sésame", 10, "ml")
+      ],
+      steps: [
+        "Couper la carotte en petits dés et les blanchir 3 minutes à l'eau bouillante, puis égoutter. Couper le jambon en dés.",
+        "Battre les œufs. Dans un wok à feu moyen avec l'huile, les brouiller légèrement.",
+        "Ajouter le riz cuit en l'égrenant et mélanger.",
+        "Incorporer les petits pois, la carotte et le jambon, saler, poivrer et faire sauter le tout.",
+        "Terminer avec un trait de sauce soja claire et d'huile de sésame, puis servir bien chaud."
+      ] },
+    { id: "d384", name: "Chou chinois farci", tags: ["chinoise"], minutes: 45,
+      tip: "Recette du Riz jaune, pour 10 farcis, quantités passées pour 5 (environ 12 farcis). 1 chou chinois fournit une douzaine de belles feuilles. Sans panier vapeur : dans une passoire posée sur une casserole d'eau bouillante, couverte.",
+      ingredients: [
+        ing("Chou chinois", 1, "piece"), ing("Viande hachée de porc", 310, "g"), ing("Champignons noirs déshydratés", 5, "g"), ing("Carottes", 1, "piece"), ing("Gingembre", 1, "piece"), ing("Oignons verts", 2, "piece"), ing("Sauce soja", 75, "ml"), ing("Sauce huître", 20, "ml"), ing("Huile de sésame", 30, "ml"), ing("Sucre", 6, "g"), ing("Fécule de pomme de terre", 6, "g"), ing("Poivre noir", 1, "pincee")
+      ],
+      steps: [
+        "Détacher les feuilles de chou, les blanchir 1 à 2 minutes à l'eau bouillante, puis les refroidir et les éponger.",
+        "Réhydrater les champignons noirs et les émincer. Émincer la carotte en brunoise, le gingembre et un oignon vert.",
+        "Mélanger la viande hachée avec les champignons, la carotte, le gingembre, l'oignon vert et la farce : 55 ml de sauce soja, la sauce huître, 20 ml d'huile de sésame et le poivre.",
+        "Déposer une cuillerée de farce sur chaque feuille, replier les côtés et rouler serré.",
+        "Cuire à la vapeur environ 12 à 15 minutes, jusqu'à cuisson complète.",
+        "Préparer la sauce : mélanger le reste de sauce soja (20 ml), le sucre, la fécule délayée dans 60 ml d'eau et le reste d'huile de sésame (10 ml), puis faire épaissir à feu doux.",
+        "Napper les farcis de sauce et servir avec le second oignon vert émincé."
+      ] },
+    { id: "d385", name: "Soupe aux tomates et œuf battu", tags: ["chinoise", "rapide", "pas-cher"], minutes: 20,
+      tip: "Recette du Riz jaune, pour 4 petits bols, quantités multipliées pour 5. Ciboule chinoise = oignon vert. Prévoir 95 cl d'eau (75 cl pour 4 bols) et du sel à ta convenance.",
+      ingredients: [
+        ing("Tomates", 3, "piece"), ing("Œufs", 2, "piece"), ing("Fécule de pomme de terre", 25, "g"), ing("Sauce soja claire", 55, "ml"), ing("Huile de sésame", 20, "ml"), ing("Oignons verts", 3, "piece"), ing("Huile de tournesol", 15, "ml"), ing("Poivre noir", 1, "pincee")
+      ],
+      steps: [
+        "Couper les tomates en dés. Faire chauffer un peu d'huile dans une casserole et les faire revenir quelques minutes.",
+        "Ajouter l'eau, le sel, le poivre et la sauce soja, puis porter à ébullition.",
+        "Délayer la fécule dans un peu d'eau et la verser en remuant pour lier légèrement la soupe.",
+        "Verser l'œuf battu en filet dans la soupe frémissante pour former des rubans.",
+        "Ajouter la ciboule émincée et l'huile de sésame, puis servir aussitôt."
+      ] },
+    { id: "d386", name: "Nouilles sautées au bœuf", tags: ["chinoise", "rapide"], minutes: 25,
+      tip: "Recette du Riz jaune, pour 2 personnes, quantités multipliées pour 5. Bœuf : pièce à fondue ou rumsteck. 190 ml de sauce soja claire, c'est environ 12 cuillères à soupe et demie : il y en a pour la sauce et pour la finition.",
+      ingredients: [
+        ing("Nouilles chinoises", 450, "g"), ing("Bœuf à émincer", 625, "g"), ing("Ail", 3, "gousse"), ing("Oignons", 2, "piece"), ing("Oignons verts", 3, "piece"), ing("Sauce soja claire", 190, "ml"), ing("Sauce soja noire", 40, "ml"), ing("Huile de sésame", 40, "ml"), ing("Fécule de pomme de terre", 6, "g"), ing("Poivre noir", 1, "pincee")
+      ],
+      steps: [
+        "Cuire les nouilles chinoises selon le paquet, les égoutter et les rincer à l'eau froide.",
+        "Émincer le bœuf, hacher l'ail et couper l'oignon et la cébette en fines lamelles.",
+        "Mélanger dans un bol la sauce soja claire (en gardant un trait pour la fin), la sauce soja noire, l'huile de sésame (en gardant un filet pour la fin), la fécule, 190 ml d'eau et le poivre.",
+        "À feu vif, faire sauter l'ail, l'oignon et le bœuf quelques minutes.",
+        "Ajouter les nouilles et la sauce, mélanger jusqu'à ce que tout soit bien enrobé et brillant.",
+        "Terminer avec la cébette émincée, le trait de sauce soja claire et le filet d'huile de sésame."
       ] }
   ];
 
@@ -4562,7 +4636,7 @@
     return week;
   }
 
-  const STATE_VERSION = 29;
+  const STATE_VERSION = 30;
 
   function cloneDish(d) {
     return {
