@@ -6450,7 +6450,7 @@
     if (shown === 0) {
       refs.dishesList.append(el("div", { class: "empty" },
         el("p", { text: "Aucun plat ne correspond à cette recherche." }),
-        el("button", { type: "button", class: "btn btn-small", onclick: function () { dishesFilter = { q: "", tag: "tous" }; if (refs.dishesSearch) refs.dishesSearch.value = ""; buildDishesChips(); renderDishes(); } }, "Effacer les filtres")
+        el("button", { type: "button", class: "btn btn-small", onclick: function () { dishesFilter = { q: "", tag: "tous" }; if (refs.dishesSearch) refs.dishesSearch.value = ""; buildDishesFilter(); renderDishes(); } }, "Effacer les filtres")
       ));
     }
     if (refs.dishesCount) refs.dishesCount.textContent = shown + " plat" + (shown > 1 ? "s" : "") + " sur " + state.dishes.length;
@@ -8150,28 +8150,14 @@
 
   let dishesFilter = { q: "", tag: "tous" };
 
-  function buildDishesChips() {
-    if (!refs.dishesChips) return;
-    refs.dishesChips.innerHTML = "";
-    const defs = [{ key: "tous", label: "Tous" }, { key: "favoris", label: "★ Favoris" }, { key: "enfants", label: "Les plats que les enfants aiment" }].concat(TAGS);
+  function buildDishesFilter() {
+    if (!refs.dishesFilter) return;
+    refs.dishesFilter.innerHTML = "";
+    const defs = [{ key: "tous", label: "Tous les plats" }, { key: "favoris", label: "★ Favoris" }, { key: "enfants", label: "Les plats que les enfants aiment" }].concat(TAGS);
     defs.forEach(function (def) {
-      const btn = el("button", {
-        type: "button",
-        class: "chip" + (def.key === dishesFilter.tag ? " active" : ""),
-        "aria-pressed": def.key === dishesFilter.tag ? "true" : "false",
-        dataset: { tag: def.key }
-      }, def.label);
-      btn.addEventListener("click", function () {
-        dishesFilter.tag = def.key;
-        Array.from(refs.dishesChips.children).forEach(function (b) {
-          const on = b.dataset.tag === dishesFilter.tag;
-          b.classList.toggle("active", on);
-          b.setAttribute("aria-pressed", on ? "true" : "false");
-        });
-        renderDishes();
-      });
-      refs.dishesChips.append(btn);
+      refs.dishesFilter.append(el("option", { value: def.key, text: def.label }));
     });
+    refs.dishesFilter.value = dishesFilter.tag;
   }
 
   /* ------------------------------------------------------------------ *
@@ -8282,7 +8268,7 @@
     refs.btnAddDish = document.getElementById("btn-add-dish");
     refs.dishesList = document.getElementById("dishes-list");
     refs.dishesSearch = document.getElementById("dishes-search");
-    refs.dishesChips = document.getElementById("dishes-chips");
+    refs.dishesFilter = document.getElementById("dishes-filter");
     refs.dishesCount = document.getElementById("dishes-count");
     refs.fetesList = document.getElementById("fetes-list");
     refs.btnBackupLink = document.getElementById("btn-backup-link");
@@ -8362,6 +8348,12 @@
     if (refs.dishesSearch) {
       refs.dishesSearch.addEventListener("input", function () {
         dishesFilter.q = refs.dishesSearch.value;
+        renderDishes();
+      });
+    }
+    if (refs.dishesFilter) {
+      refs.dishesFilter.addEventListener("change", function () {
+        dishesFilter.tag = refs.dishesFilter.value;
         renderDishes();
       });
     }
@@ -8592,7 +8584,7 @@
     EXTRA_RAYONS.forEach(function (r) {
       refs.extraRayon.append(el("option", { value: r, text: r }));
     });
-    buildDishesChips();
+    buildDishesFilter();
     bindEvents();
     window.addEventListener("hashchange", checkBackupLink);
     renderAll();

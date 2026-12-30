@@ -1625,6 +1625,9 @@ h1, h2, h3, p { margin: 0; }
   gap: 8px;
   margin-top: 12px;
 }
+.dishes-filter {
+  font-weight: 600;
+}
 .dish-head {
   display: flex;
   align-items: flex-start;
