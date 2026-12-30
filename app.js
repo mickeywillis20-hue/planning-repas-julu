@@ -53,7 +53,7 @@
   // Illustrations (même style) pour les plats fournis et pour les rayons.
   const DISH_IMAGE_IDS = {};
   for (let n = 1; n <= 342; n++) DISH_IMAGE_IDS["d" + String(n).padStart(2, "0")] = true;
-  ["d343","d344","d345","d346","d347","d348","d349","d350","d351","d352","d353","d354","d355","d356","d357","d358","d359","d360","d361","d362","d363","d364","d365","d366","d367","d368","d369","d370","d371","d372","d373","d374","d375"].forEach(function (id) { DISH_IMAGE_IDS[id] = true; });
+  ["d343","d344","d345","d346","d347","d348","d349","d350","d351","d352","d353","d354","d355","d356","d357","d358","d359","d360","d361","d362","d363","d364","d365","d366","d367","d368","d369","d370","d371","d372","d373","d374","d375","d376","d377","d378","d379","d380","d381"].forEach(function (id) { DISH_IMAGE_IDS[id] = true; });
   ["d02","d03","d05","d07","d10","d15","d16","d17","d24","d45","d50","d53","d68","d69","d70","d77","d103","d166","d174","d201","d203","d205","d210"].forEach(function (id) { delete DISH_IMAGE_IDS[id]; });
   const PLACEHOLDER_IMAGE = "images/dishes/placeholder.webp";
   // Image de chaque ingrédient fourni (même ordre que /tmp/julu-img/ingredients.txt).
@@ -351,6 +351,7 @@
     "Lait": "Crèmerie",
     "Beurre": "Crèmerie",
     "Crème fraîche": "Crèmerie",
+    "Crème liquide 35 %": "Crèmerie",
     "Fromage râpé": "Crèmerie",
     "Parmesan râpé": "Crèmerie",
     "Œufs": "Crèmerie",
@@ -464,6 +465,7 @@
     "Flocons d'avoine": "Épicerie",
     "Graines de chia": "Épicerie",
     "Poudre de cacao non sucrée": "Épicerie",
+    "Céréales": "Épicerie",
     // Surgelés
     "Poisson pané": "Surgelés",
     "Petits pois surgelés": "Surgelés",
@@ -542,6 +544,7 @@
     "Lait": 0.001,
     "Beurre": 0.009,
     "Crème fraîche": 0.0035,
+    "Crème liquide 35 %": 0.004,
     "Fromage râpé": 0.009,
     "Parmesan râpé": 0.016,
     "Œufs": 0.30,
@@ -671,6 +674,7 @@
     "Flocons d'avoine": 0.003,
     "Graines de chia": 0.015,
     "Poudre de cacao non sucrée": 0.01,
+    "Céréales": 0.004,
     "Pains naan": 1
   };
 
@@ -4439,6 +4443,72 @@
         "À feu moyen, faire revenir l'ail puis le gingembre quelques secondes, ajouter le poulet et cuire 1 à 2 minutes.",
         "Ajouter les nouilles et la sauce, mélanger 1 minute, puis ajouter les poivrons 1 minute, et enfin les pousses de soja et les oignons verts 1 minute à feu moyen-vif.",
         "Servir aussitôt."
+      ] },
+    { id: "d376", name: "Tuiles salées", tags: ["gouter", "vegetarien"], minutes: 15,
+      tip: "Recette de ChefRomain. 100 g de blancs d'œufs = environ 3 blancs. Sans moule silicone : étaler très finement à la cuillère sur une plaque avec du papier cuisson.",
+      ingredients: [
+        ing("Œufs", 3, "piece"), ing("Farine", 80, "g"), ing("Beurre", 50, "g")
+      ],
+      steps: [
+        "Préchauffer le four à 170 °C. Mélanger les blancs d'œufs avec la farine, le beurre fondu et une pincée de sel jusqu'à obtenir une pâte lisse.",
+        "Étaler la pâte très finement dans un moule silicone à empreintes, ou à la poche puis lisser à la spatule sur du papier cuisson.",
+        "Enfourner environ 7 minutes, jusqu'à ce que les tuiles soient dorées et croustillantes.",
+        "Laisser refroidir avant de démouler."
+      ] },
+    { id: "d377", name: "Chips de basilic au micro-ondes", tags: ["gouter", "vegetarien", "rapide"], minutes: 5,
+      tip: "Recette de ChefRomain. Percer le film alimentaire de petits trous. Surveiller la cuisson, le basilic peut brunir vite selon la puissance du micro-ondes.",
+      ingredients: [
+        ing("Basilic frais", 1, "bouquet"), ing("Huile d'olive", 20, "ml")
+      ],
+      steps: [
+        "Recouvrir une assiette de film alimentaire et badigeonner d'un peu d'huile.",
+        "Disposer les feuilles de basilic sans les superposer, ajouter un peu d'huile et recouvrir d'un second film percé de petits trous.",
+        "Cuire 2 minutes 30 au micro-ondes à 800 W, en vérifiant en cours de cuisson.",
+        "Sortir les feuilles quand elles sont sèches et croustillantes."
+      ] },
+    { id: "d378", name: "Caramel croquant pour desserts", tags: ["dessert", "gouter", "vegetarien"], minutes: 15,
+      tip: "Recette de ChefRomain, divisée par 3 pour la maison. Version du chef : 400 g de sucre, 4 c. à soupe d'eau et de miel, 3 c. à café de bicarbonate. À garder en boîte hermétique, jamais au frigo.",
+      ingredients: [
+        ing("Sucre", 135, "g"), ing("Miel", 20, "g"), ing("Bicarbonate alimentaire", 5, "g")
+      ],
+      steps: [
+        "Faire un caramel avec le sucre, 20 ml d'eau et le miel.",
+        "Hors du feu, ajouter le bicarbonate et mélanger vite : le caramel gonfle énormément.",
+        "Verser aussitôt dans un plat chemisé et laisser refroidir.",
+        "Casser en morceaux et conserver en boîte hermétique à température ambiante, pas au frigo."
+      ] },
+    { id: "d379", name: "Mayonnaise au soja", tags: ["sauce", "rapide", "vegetarien"], minutes: 5,
+      tip: "Recette de ChefRomain, divisée par 2 pour la maison. Version du chef : 500 ml d'huile, 2 œufs, 50 g de moutarde, 30 ml de sauce soja. À garder au frais et à manger rapidement.",
+      ingredients: [
+        ing("Huile de tournesol", 250, "ml"), ing("Œufs", 1, "piece"), ing("Moutarde", 25, "g"), ing("Sauce soja", 15, "ml")
+      ],
+      steps: [
+        "Mettre l'huile, l'œuf, la moutarde et la sauce soja dans un récipient haut et étroit.",
+        "Plonger le mixer au fond quelques secondes pour lancer l'émulsion.",
+        "Remonter le mixer doucement jusqu'à obtenir une mayonnaise crémeuse."
+      ] },
+    { id: "d380", name: "Roses des sables", tags: ["dessert", "gouter", "vegetarien"], minutes: 20,
+      tip: "Recette de ChefRomain. Choisir les céréales : pétales de maïs, riz soufflé ou flocons d'avoine. Compter 1 à 2 heures au frigo avant de manger.",
+      ingredients: [
+        ing("Chocolat pâtissier", 200, "g"), ing("Beurre", 200, "g"), ing("Sucre glace", 100, "g"), ing("Céréales", 200, "g")
+      ],
+      steps: [
+        "Faire fondre le chocolat et le beurre au bain-marie.",
+        "Ajouter le sucre glace, mélanger, puis incorporer délicatement les céréales.",
+        "Former des petits tas sur du papier cuisson.",
+        "Mettre au frigo 1 à 2 heures."
+      ] },
+    { id: "d381", name: "Tiramisu ChefRomain", tags: ["dessert", "avance", "vegetarien"], minutes: 25,
+      tip: "Recette de ChefRomain. Utiliser 3 jaunes d'œufs. Quantités de café, de biscuits et de cacao à ajuster selon le plat. Compter 6 heures au frigo minimum, encore meilleur le lendemain.",
+      ingredients: [
+        ing("Mascarpone", 250, "g"), ing("Œufs", 3, "piece"), ing("Sucre", 60, "g"), ing("Crème liquide 35 %", 125, "ml"), ing("Café", 300, "ml"), ing("Boudoirs", 250, "g"), ing("Poudre de cacao non sucrée", 20, "g")
+      ],
+      steps: [
+        "Blanchir les jaunes d'œufs avec le sucre.",
+        "Lisser le mascarpone et l'incorporer aux jaunes sans trop fouetter, pour garder une crème lisse.",
+        "Monter la crème en chantilly et l'incorporer délicatement.",
+        "Tremper rapidement les biscuits dans le café et monter deux couches de biscuits et de crème.",
+        "Saupoudrer de cacao et réserver 6 heures minimum au frigo."
       ] }
   ];
 
@@ -4492,7 +4562,7 @@
     return week;
   }
 
-  const STATE_VERSION = 28;
+  const STATE_VERSION = 29;
 
   function cloneDish(d) {
     return {
