@@ -1,6 +1,6 @@
 /* Service worker ... */
 
-const CACHE_NAME = "julu-repas-v40";
+const CACHE_NAME = "julu-repas-v41";
 
 const ASSETS = [
   "./",
@@ -366,6 +366,7 @@ const ASSETS = [
   "./images/dishes/d372.webp",
   "./images/dishes/d373.webp",
   "./images/dishes/d374.webp",
+  "./images/dishes/d375.webp",
   "./images/ingredients/i00.webp",
   "./images/ingredients/i01.webp",
   "./images/ingredients/i02.webp",

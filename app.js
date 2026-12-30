@@ -53,7 +53,7 @@
   // Illustrations (même style) pour les plats fournis et pour les rayons.
   const DISH_IMAGE_IDS = {};
   for (let n = 1; n <= 342; n++) DISH_IMAGE_IDS["d" + String(n).padStart(2, "0")] = true;
-  ["d343","d344","d345","d346","d347","d348","d349","d350","d351","d352","d353","d354","d355","d356","d357","d358","d359","d360","d361","d362","d363","d364","d365","d366","d367","d368","d369","d370","d371","d372","d373","d374"].forEach(function (id) { DISH_IMAGE_IDS[id] = true; });
+  ["d343","d344","d345","d346","d347","d348","d349","d350","d351","d352","d353","d354","d355","d356","d357","d358","d359","d360","d361","d362","d363","d364","d365","d366","d367","d368","d369","d370","d371","d372","d373","d374","d375"].forEach(function (id) { DISH_IMAGE_IDS[id] = true; });
   ["d02","d03","d05","d07","d10","d15","d16","d17","d24","d45","d50","d53","d68","d69","d70","d77","d103","d166","d174","d201","d203","d205","d210"].forEach(function (id) { delete DISH_IMAGE_IDS[id]; });
   const PLACEHOLDER_IMAGE = "images/dishes/placeholder.webp";
   // Image de chaque ingrédient fourni (même ordre que /tmp/julu-img/ingredients.txt).
@@ -387,6 +387,7 @@
     "Semoule à couscous": "Épicerie",
     "Thon en conserve": "Épicerie",
     "Vinaigre balsamique": "Épicerie",
+    "Vinaigre de riz": "Épicerie",
     "Coulis de tomate": "Épicerie",
     "Olives noires dénoyautées": "Épicerie",
     "Pois chiches": "Épicerie",
@@ -402,6 +403,7 @@
     "Bicarbonate alimentaire": "Épicerie",
     "Poivre noir concassé": "Épicerie",
     "Nouilles chinoises": "Épicerie",
+    "Nouilles de riz plates": "Épicerie",
     "Crozets": "Épicerie",
     "Tortillas": "Épicerie",
     "Haricots rouges": "Épicerie",
@@ -570,6 +572,7 @@
     "Semoule à couscous": 0.0022,
     "Thon en conserve": 1.20,
     "Vinaigre balsamique": 0.006,
+    "Vinaigre de riz": 0.005,
     "Coulis de tomate": 0.002,
     "Olives noires dénoyautées": 1.00,
     "Pois chiches": 0.90,
@@ -585,6 +588,7 @@
     "Bicarbonate alimentaire": 0.005,
     "Poivre noir concassé": 0.025,
     "Nouilles chinoises": 0.003,
+    "Nouilles de riz plates": 0.004,
     "Crozets": 0.004,
     "Tortillas": 0.30,
     "Haricots rouges": 0.90,
@@ -4422,6 +4426,19 @@
         "Saisir le bœuf 1 à 2 minutes à feu vif dans 30 ml d'huile, puis le réserver.",
         "Faire revenir l'ail, l'oignon et les poivrons 1 à 2 minutes. Verser la sauce mélangée, puis remettre le bœuf dès qu'elle épaissit et enrobe bien le tout.",
         "Servir aussitôt avec du riz chaud."
+      ] },
+    { id: "d375", name: "Chow fun au poulet", tags: ["chinoise"], minutes: 30,
+      tip: "Recette d'origine pour 2 personnes, quantités multipliées pour 5. Nouilles de riz plates fraîches, précuites ou sèches : ne pas les surcuire, elles finissent au wok. Sans vinaigre de riz : remplacer par du vinaigre de cidre. L'huile neutre peut être de l'huile de tournesol.",
+      ingredients: [
+        ing("Filets de poulet", 625, "g"), ing("Nouilles de riz plates", 750, "g"), ing("Poivrons", 3, "piece"), ing("Oignons verts", 10, "piece"), ing("Pousses de soja", 375, "g"), ing("Ail", 5, "gousse"), ing("Gingembre", 1, "piece"), ing("Huile de tournesol", 75, "ml"), ing("Sauce soja claire", 50, "ml"), ing("Bicarbonate alimentaire", 3, "g"), ing("Huile de sésame", 15, "ml"), ing("Sauce huître", 40, "ml"), ing("Sauce soja noire", 15, "ml"), ing("Sucre", 12, "g"), ing("Vinaigre de riz", 40, "ml")
+      ],
+      steps: [
+        "Émincer le poulet en fines lamelles. Le mélanger avec 12 ml de sauce soja claire, le bicarbonate et l'huile de sésame, puis laisser mariner 10 minutes.",
+        "Mélanger à part la sauce : sauce huître, le reste de sauce soja claire, sauce soja noire, sucre, vinaigre de riz et 75 ml d'eau.",
+        "Préparer les nouilles sans les surcuire : fraîches blanchies 1 à 2 minutes, ou sèches selon le paquet, puis les égoutter et les rincer à l'eau froide.",
+        "À feu moyen, faire revenir l'ail puis le gingembre quelques secondes, ajouter le poulet et cuire 1 à 2 minutes.",
+        "Ajouter les nouilles et la sauce, mélanger 1 minute, puis ajouter les poivrons 1 minute, et enfin les pousses de soja et les oignons verts 1 minute à feu moyen-vif.",
+        "Servir aussitôt."
       ] }
   ];
 
@@ -4475,7 +4492,7 @@
     return week;
   }
 
-  const STATE_VERSION = 27;
+  const STATE_VERSION = 28;
 
   function cloneDish(d) {
     return {
