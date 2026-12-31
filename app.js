@@ -53,7 +53,7 @@
   // Illustrations (même style) pour les plats fournis et pour les rayons.
   const DISH_IMAGE_IDS = {};
   for (let n = 1; n <= 342; n++) DISH_IMAGE_IDS["d" + String(n).padStart(2, "0")] = true;
-  ["d343","d344","d345","d346","d347","d348","d349","d350","d351","d352","d353","d354","d355","d356","d357","d358","d359","d360","d361","d362","d363","d364","d365","d366","d367","d368","d369","d370","d371","d372","d373","d374","d375","d376","d377","d378","d379","d380","d381","d382","d383","d384","d385","d386","d387","d388","d389","d390","d391","d392","d393","d394","d395","d396","d397","d398","d399","d400","d401","d402","d403","d404","d405","d406","d407","d408","d409","d410","d411","d412","d413","d414","d415","d416","d417","d418","d419","d420","d421","d422","d423","d424","d425","d426","d427","d428","d429","d430","d431","d432","d433","d434","d435","d436","d437","d438","d439","d440","d441","d442","d443","d444","d445","d446","d447","d448","d449","d450","d451"].forEach(function (id) { DISH_IMAGE_IDS[id] = true; });
+  ["d343","d344","d345","d346","d347","d348","d349","d350","d351","d352","d353","d354","d355","d356","d357","d358","d359","d360","d361","d362","d363","d364","d365","d366","d367","d368","d369","d370","d371","d372","d373","d374","d375","d376","d377","d378","d379","d380","d381","d382","d383","d384","d385","d386","d387","d388","d389","d390","d391","d392","d393","d394","d395","d396","d397","d398","d399","d400","d401","d402","d403","d404","d405","d406","d407","d408","d409","d410","d411","d412","d413","d414","d415","d416","d417","d418","d419","d420","d421","d422","d423","d424","d425","d426","d427","d428","d429","d430","d431","d432","d433","d434","d435","d436","d437","d438","d439","d440","d441","d442","d443","d444","d445","d446","d447","d448","d449","d450","d451","d452","d453","d454","d455","d456","d457","d458","d459","d460","d461"].forEach(function (id) { DISH_IMAGE_IDS[id] = true; });
   ["d02","d03","d05","d07","d10","d15","d16","d17","d24","d45","d50","d53","d68","d69","d70","d77","d103","d166","d174","d201","d203","d205","d210"].forEach(function (id) { delete DISH_IMAGE_IDS[id]; });
   const PLACEHOLDER_IMAGE = "images/dishes/placeholder.webp";
   // Image de chaque ingrédient fourni (même ordre que /tmp/julu-img/ingredients.txt).
@@ -274,7 +274,8 @@
     { key: "haikyuu", label: "Haikyuu!!" },
     { key: "witchhat", label: "L'Atelier des sorciers" },
     { key: "signofaffection", label: "A Sign of Affection" },
-    { key: "sugarsugarrune", label: "Sugar Sugar Rune" }
+    { key: "sugarsugarrune", label: "Sugar Sugar Rune" },
+    { key: "seizemay", label: "SeizeMay" }
   ];
 
   const TAG_LABELS = {};
@@ -601,7 +602,16 @@
     "Câpres": "Épicerie",
     "Miso": "Épicerie",
     "Mélasse": "Épicerie",
-    "Clou de girofle": "Épicerie"
+    "Clou de girofle": "Épicerie",
+    // Recettes SeizeMay
+    "Bacon": "Viande et poisson",
+    "Oignons frits": "Épicerie",
+    "Frites surgelées": "Surgelés",
+    "Tenders de poulet": "Surgelés",
+    "Sauce barbecue": "Épicerie",
+    "Sauce fromagère": "Épicerie",
+    "Skyr": "Crèmerie",
+    "Chocolat noir": "Épicerie"
   };
 
   // Prix indicatifs (marques distributeur) pour l'unité utilisée dans les plats.
@@ -903,7 +913,16 @@
     "Câpres": 0.01,
     "Miso": 0.006,
     "Mélasse": 0.01,
-    "Clou de girofle": 0.05
+    "Clou de girofle": 0.05,
+    // Recettes SeizeMay
+    "Bacon": 0.30,
+    "Oignons frits": 0.015,
+    "Frites surgelées": 0.0025,
+    "Tenders de poulet": 0.85,
+    "Sauce barbecue": 0.004,
+    "Sauce fromagère": 0.006,
+    "Skyr": 0.005,
+    "Chocolat noir": 0.012
   };
 
   // Produits de base présents dans le placard au départ.
@@ -5404,6 +5423,116 @@
       ],
       steps: [
         "Étapes détaillées : voir la vidéo Whole Cake Island (lien dans l'astuce)."
+      ] },
+    { id: "d452", name: "Tacos cheeseburger", tags: ["seizemay", "rapide", "fromage"], minutes: 20,
+      tip: "Recette de SeizeMay, 1 083 773 likes. SeizeMay ne donne pas de quantités dans ses vidéos : quantités indicatives pour 5 personnes (1 taco par personne), à ajuster. 2 steaks et 2 tortillas par taco.",
+      ingredients: [
+        ing("Tortillas", 10, "piece"), ing("Steak haché", 10, "piece"), ing("Cheddar râpé", 250, "g"), ing("Emmental en tranches", 10, "tranche"), ing("Bacon", 10, "tranche"), ing("Oignons frits", 150, "g")
+      ],
+      steps: [
+        "Cuire les steaks hachés à la poêle, saler et poivrer.",
+        "Faire griller les tranches de bacon à la poêle, puis ajouter les oignons frits.",
+        "Garnir 2 tortillas de 2 steaks, de cheddar, d'emmental et du mélange bacon-oignons.",
+        "Plier les tortillas et les griller 2 à 3 minutes de chaque côté à la poêle, jusqu'à ce qu'elles soient dorées et le fromage fondu."
+      ] },
+    { id: "d453", name: "Pain pizza façon burger", tags: ["seizemay", "fromage"], minutes: 45,
+      tip: "Recette de SeizeMay, 746 938 likes. SeizeMay ne donne pas de quantités dans ses vidéos : quantités indicatives pour 5 personnes, à ajuster. Steaks au cheddar, bacon et oignons enfermés dans la pâte à pizza, dorée à la poêle puis au four.",
+      ingredients: [
+        ing("Pâte à pizza", 2, "rouleau"), ing("Steak haché", 8, "piece"), ing("Cheddar râpé", 250, "g"), ing("Bacon", 10, "tranche"), ing("Oignons frits", 150, "g")
+      ],
+      steps: [
+        "Cuire les steaks hachés à la poêle, saler et poivrer.",
+        "Faire griller le bacon à la poêle, puis le mélanger aux oignons frits.",
+        "Étaler la pâte à pizza, garnir de steaks, de cheddar et du mélange bacon-oignons, puis refermer la pâte en formant un burger ou un chausson.",
+        "Dorer 3 à 4 minutes de chaque côté à la poêle, puis finir 10 à 15 minutes au four à 200 °C, jusqu'à ce que la pâte soit cuite et dorée."
+      ] },
+    { id: "d454", name: "Wrap bœuf et cheddar", tags: ["seizemay", "rapide", "fromage"], minutes: 20,
+      tip: "Recette de SeizeMay, 347 798 likes. SeizeMay ne donne pas de quantités dans ses vidéos : quantités indicatives pour 5 personnes, à ajuster. Bœuf, double fromage et bacon-oignons à la sauce barbecue, pliés en burrito croustillant.",
+      ingredients: [
+        ing("Tortillas", 5, "piece"), ing("Viande hachée de bœuf", 600, "g"), ing("Cheddar râpé", 200, "g"), ing("Fromage râpé", 100, "g"), ing("Bacon", 8, "tranche"), ing("Oignons frits", 100, "g"), ing("Sauce barbecue", 100, "ml")
+      ],
+      steps: [
+        "Faire revenir la viande hachée à la poêle, saler et poivrer.",
+        "Faire griller le bacon, puis le mélanger aux oignons frits et à la sauce barbecue.",
+        "Garnir les tortillas de bœuf, de cheddar, de fromage râpé et du mélange bacon-oignons.",
+        "Rouler les tortillas en burrito et les griller 2 à 3 minutes de chaque côté à la poêle, jusqu'à ce que le wrap soit croustillant."
+      ] },
+    { id: "d455", name: "Taco burger", tags: ["seizemay", "rapide", "fromage"], minutes: 15,
+      tip: "Recette de SeizeMay, 265 234 likes : la version courte du tacos cheeseburger. SeizeMay ne donne pas de quantités dans ses vidéos : quantités indicatives pour 5 personnes, à ajuster.",
+      ingredients: [
+        ing("Tortillas", 10, "piece"), ing("Steak haché", 5, "piece"), ing("Cheddar râpé", 150, "g"), ing("Bacon", 5, "tranche"), ing("Oignons frits", 75, "g")
+      ],
+      steps: [
+        "Cuire les steaks hachés à la poêle, saler et poivrer.",
+        "Faire griller le bacon, puis le mélanger aux oignons frits.",
+        "Garnir 2 tortillas d'un steak, de cheddar et du mélange bacon-oignons, puis plier.",
+        "Griller les tacos 2 minutes de chaque côté à la poêle, jusqu'à ce qu'ils soient dorés et le fromage fondu."
+      ] },
+    { id: "d456", name: "French tacos au poulet", tags: ["seizemay", "fromage"], minutes: 30,
+      tip: "Recette de SeizeMay, 253 997 likes. SeizeMay ne donne pas de quantités dans ses vidéos : quantités indicatives pour 5 personnes, à ajuster. Poulet, frites, double fromage et sauce dans une grande tortilla grillée.",
+      ingredients: [
+        ing("Tortillas", 6, "piece"), ing("Filets de poulet", 600, "g"), ing("Frites surgelées", 500, "g"), ing("Cheddar râpé", 250, "g"), ing("Emmental en tranches", 6, "tranche"), ing("Sauce fromagère", 150, "ml")
+      ],
+      steps: [
+        "Couper les filets de poulet en lanières et les cuire à la poêle, saler et poivrer.",
+        "Cuire les frites au four ou à la friteuse selon le paquet.",
+        "Réchauffer les tortillas, puis les garnir de poulet, de frites, de cheddar, d'emmental et de sauce fromagère.",
+        "Rouler les tortillas et les griller 3 à 4 minutes de chaque côté à la poêle, jusqu'à ce qu'elles soient dorées."
+      ] },
+    { id: "d457", name: "MugCookie", tags: ["seizemay", "dessert", "gouter", "rapide", "vegetarien"], minutes: 5,
+      tip: "Recette de SeizeMay, 247 433 likes. SeizeMay ne donne pas de quantités dans ses vidéos : quantités indicatives pour 5 mugs (1 par personne), à ajuster. Beurre, cassonade, œuf, farine et chocolat noir, 1 minute 30 au micro-ondes.",
+      ingredients: [
+        ing("Beurre", 200, "g"), ing("Cassonade", 200, "g"), ing("Œufs", 5, "piece"), ing("Farine", 300, "g"), ing("Chocolat noir", 250, "g")
+      ],
+      steps: [
+        "Faire fondre le beurre 30 secondes au micro-ondes.",
+        "Dans une grande mug, mélanger le beurre fondu, la cassonade et l'œuf.",
+        "Ajouter la farine et le chocolat noir coupé en morceaux, puis mélanger.",
+        "Cuire 1 minute 30 au micro-ondes à puissance maximale, puis laisser tiédir 1 minute avant de manger."
+      ] },
+    { id: "d458", name: "Cheddar beef pan", tags: ["seizemay", "fromage"], minutes: 35,
+      tip: "Recette de SeizeMay, 224 568 likes. SeizeMay ne donne pas de quantités dans ses vidéos : quantités indicatives pour 5 personnes, à ajuster. Petits pains de pâte à pizza farcis bœuf-oignon-cheddar, dorés à la poêle.",
+      ingredients: [
+        ing("Pâte à pizza", 2, "rouleau"), ing("Viande hachée de bœuf", 600, "g"), ing("Oignons", 1, "piece"), ing("Cheddar râpé", 250, "g")
+      ],
+      steps: [
+        "Émincer l'oignon et le faire revenir à la poêle, puis ajouter la viande hachée et cuire jusqu'à ce qu'elle soit dorée.",
+        "Étaler la pâte à pizza et la couper en petits carrés ou en disques.",
+        "Garnir chaque morceau de viande-oignon et de cheddar, puis refermer en petits pains.",
+        "Dorer les petits pains 2 à 3 minutes de chaque côté à la poêle avec un peu d'huile, puis couvrir 5 minutes à feu doux pour que le fromage fonde."
+      ] },
+    { id: "d459", name: "Pain pizza poulet cheddar", tags: ["seizemay", "fromage"], minutes: 45,
+      tip: "Recette de SeizeMay, 219 167 likes. SeizeMay ne donne pas de quantités dans ses vidéos : quantités indicatives pour 5 personnes, à ajuster. Poulet curry-paprika crémeux et cheddar en chausson de pâte à pizza.",
+      ingredients: [
+        ing("Pâte à pizza", 2, "rouleau"), ing("Filets de poulet", 600, "g"), ing("Curry", 15, "g"), ing("Paprika", 10, "g"), ing("Crème fraîche", 150, "ml"), ing("Cheddar râpé", 250, "g")
+      ],
+      steps: [
+        "Couper les filets de poulet en morceaux et les faire revenir à la poêle avec le curry et le paprika.",
+        "Ajouter la crème fraîche, saler, poivrer et laisser épaissir 2 à 3 minutes.",
+        "Étaler la pâte à pizza, garnir de poulet crémeux et de cheddar, puis refermer en chausson.",
+        "Cuire 15 à 20 minutes au four à 200 °C, jusqu'à ce que la pâte soit dorée."
+      ] },
+    { id: "d460", name: "Bowlcake cookie", tags: ["seizemay", "dessert", "petit-dejeuner", "rapide", "vegetarien"], minutes: 5,
+      tip: "Recette de SeizeMay, 199 837 likes. SeizeMay ne donne pas de quantités dans ses vidéos : quantités indicatives pour 5 bols (1 par personne), à ajuster. Skyr, œuf, beurre de cacahuète et chocolat, 2 minutes au micro-ondes.",
+      ingredients: [
+        ing("Skyr", 500, "g"), ing("Œufs", 5, "piece"), ing("Beurre de cacahuète", 100, "g"), ing("Chocolat noir", 100, "g")
+      ],
+      steps: [
+        "Mélanger le skyr et l'œuf dans un bol.",
+        "Ajouter le beurre de cacahuète et le chocolat noir coupé en morceaux, puis mélanger.",
+        "Cuire 2 minutes au micro-ondes à puissance maximale.",
+        "Laisser tiédir 1 minute avant de manger."
+      ] },
+    { id: "d461", name: "Tacos tenders", tags: ["seizemay", "rapide", "fromage"], minutes: 20,
+      tip: "Recette de SeizeMay, 185 534 likes. SeizeMay ne donne pas de quantités dans ses vidéos : quantités indicatives pour 5 personnes, à ajuster. Tenders, frites, cheddar et sauce entre 2 tortillas, 3 à 4 minutes de chaque côté à la poêle.",
+      ingredients: [
+        ing("Tortillas", 10, "piece"), ing("Tenders de poulet", 12, "piece"), ing("Frites surgelées", 500, "g"), ing("Cheddar râpé", 200, "g"), ing("Sauce fromagère", 100, "ml")
+      ],
+      steps: [
+        "Cuire les tenders de poulet au four ou à la friteuse selon le paquet.",
+        "Cuire les frites selon le paquet.",
+        "Réchauffer les tortillas, puis les garnir de tenders, de frites, de cheddar et de sauce fromagère.",
+        "Plier les tortillas et les griller 3 à 4 minutes de chaque côté à la poêle, jusqu'à ce qu'elles soient dorées et croustillantes."
       ] }
   ];
 
@@ -5457,7 +5586,7 @@
     return week;
   }
 
-  const STATE_VERSION = 32;
+  const STATE_VERSION = 33;
 
   function cloneDish(d) {
     return {
