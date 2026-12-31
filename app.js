@@ -53,7 +53,7 @@
   // Illustrations (même style) pour les plats fournis et pour les rayons.
   const DISH_IMAGE_IDS = {};
   for (let n = 1; n <= 342; n++) DISH_IMAGE_IDS["d" + String(n).padStart(2, "0")] = true;
-  ["d343","d344","d345","d346","d347","d348","d349","d350","d351","d352","d353","d354","d355","d356","d357","d358","d359","d360","d361","d362","d363","d364","d365","d366","d367","d368","d369","d370","d371","d372","d373","d374","d375","d376","d377","d378","d379","d380","d381","d382","d383","d384","d385","d386"].forEach(function (id) { DISH_IMAGE_IDS[id] = true; });
+  ["d343","d344","d345","d346","d347","d348","d349","d350","d351","d352","d353","d354","d355","d356","d357","d358","d359","d360","d361","d362","d363","d364","d365","d366","d367","d368","d369","d370","d371","d372","d373","d374","d375","d376","d377","d378","d379","d380","d381","d382","d383","d384","d385","d386","d387","d388","d389","d390","d391","d392"].forEach(function (id) { DISH_IMAGE_IDS[id] = true; });
   ["d02","d03","d05","d07","d10","d15","d16","d17","d24","d45","d50","d53","d68","d69","d70","d77","d103","d166","d174","d201","d203","d205","d210"].forEach(function (id) { delete DISH_IMAGE_IDS[id]; });
   const PLACEHOLDER_IMAGE = "images/dishes/placeholder.webp";
   // Image de chaque ingrédient fourni (même ordre que /tmp/julu-img/ingredients.txt).
@@ -290,6 +290,7 @@
     "Champignons de Paris": "Fruits et légumes",
     "Salade verte": "Fruits et légumes",
     "Persil frais": "Fruits et légumes",
+    "Thym frais": "Fruits et légumes",
     "Poivrons": "Fruits et légumes",
     "Citron": "Fruits et légumes",
     "Citron vert": "Fruits et légumes",
@@ -417,6 +418,13 @@
     "Miel": "Épicerie",
     "Poivre noir": "Épicerie",
     "Cayenne": "Épicerie",
+    "Ail en poudre": "Épicerie",
+    "Chili en poudre": "Épicerie",
+    "Ketchup": "Épicerie",
+    "Mayonnaise": "Épicerie",
+    "Piments chipotle en sauce adobo": "Épicerie",
+    "Sauce piquante": "Épicerie",
+    "Vinaigre de cidre": "Épicerie",
     "Pesto": "Épicerie",
     "Quinoa": "Épicerie",
     "Boulgour": "Épicerie",
@@ -498,6 +506,7 @@
     "Champignons de Paris": 0.006,
     "Salade verte": 1.00,
     "Persil frais": 1.00,
+    "Thym frais": 1.00,
     "Poivrons": 0.90,
     "Citron": 0.50,
     "Citron vert": 0.40,
@@ -606,6 +615,13 @@
     "Miel": 0.012,
     "Poivre noir": 0.03,
     "Cayenne": 0.03,
+    "Ail en poudre": 0.03,
+    "Chili en poudre": 0.03,
+    "Ketchup": 0.004,
+    "Mayonnaise": 0.006,
+    "Piments chipotle en sauce adobo": 0.45,
+    "Sauce piquante": 0.006,
+    "Vinaigre de cidre": 0.004,
     "Pesto": 0.014,
     "Quinoa": 0.006,
     "Boulgour": 0.003,
@@ -4583,6 +4599,72 @@
         "À feu vif, faire sauter l'ail, l'oignon et le bœuf quelques minutes.",
         "Ajouter les nouilles et la sauce, mélanger jusqu'à ce que tout soit bien enrobé et brillant.",
         "Terminer avec la cébette émincée, le trait de sauce soja claire et le filet d'huile de sésame."
+      ] },
+    { id: "d387", name: "Sauce crémeuse ail-parmesan", tags: ["sauce", "rapide", "vegetarien"], minutes: 15,
+      tip: "Recette Ask Chef Dennis, pour 4 personnes, quantités multipliées pour 5. À servir chaude avec du poulet grillé, rôti ou des pâtes. Saler à la fin, à ta convenance.",
+      ingredients: [
+        ing("Beurre", 20, "g"), ing("Ail", 5, "gousse"), ing("Crème liquide 35 %", 450, "ml"), ing("Parmesan râpé", 45, "g"), ing("Ail en poudre", 5, "g"), ing("Poivre noir", 1, "pincee"), ing("Persil frais", 1, "bouquet")
+      ],
+      steps: [
+        "Faire fondre le beurre dans une casserole à feu moyen. Ajouter l'ail haché et faire revenir 1 à 2 minutes jusqu'à ce que ça sente bon, sans le faire brunir.",
+        "Verser la crème, amener à petite ébullition puis baisser le feu.",
+        "Ajouter le parmesan, l'ail en poudre et le poivre. Mélanger jusqu'à ce que le fromage soit fondu, puis laisser frémir 2 à 3 minutes pour épaissir.",
+        "Hors du feu, ajouter le persil ciselé, saler à ta convenance et servir chaud."
+      ] },
+    { id: "d388", name: "Sauce miel-ail", tags: ["sauce", "rapide", "pas-cher", "vegetarien"], minutes: 10,
+      tip: "Recette du site The Kitchn, pour 4 personnes, quantités multipliées pour 5. La fécule n'est pas obligatoire : elle sert à épaissir la sauce. Se marie bien avec le poulet grillé, les ailes de poulet ou le riz.",
+      ingredients: [
+        ing("Miel", 105, "g"), ing("Sauce soja", 40, "ml"), ing("Vinaigre de cidre", 15, "ml"), ing("Ail", 5, "gousse"), ing("Huile de tournesol", 15, "ml"), ing("Fécule de pomme de terre", 10, "g")
+      ],
+      steps: [
+        "Mélanger le miel, la sauce soja et le vinaigre de cidre dans un bol.",
+        "Faire chauffer l'huile dans une petite casserole à feu moyen, ajouter l'ail haché et faire revenir 30 secondes.",
+        "Verser le mélange miel-soja et laisser frémir 1 à 2 minutes en remuant.",
+        "Mélanger la fécule avec 2 cuillères à soupe d'eau, l'ajouter pour épaissir et cuire encore 1 minute. Servir chaud avec le poulet."
+      ] },
+    { id: "d389", name: "Sauce barbecue pour poulet", tags: ["sauce", "rapide", "pas-cher", "vegetarien"], minutes: 15,
+      tip: "Recette du site The Spruce Eats, pour 4 à 5 personnes, quantités passées pour 5. Se garde plusieurs jours au frigo. Badigeonner le poulet en fin de cuisson et laisser caraméliser.",
+      ingredients: [
+        ing("Ketchup", 300, "ml"), ing("Vinaigre de cidre", 75, "ml"), ing("Cassonade", 70, "g"), ing("Paprika", 20, "g"), ing("Huile d'olive", 20, "ml"), ing("Chili en poudre", 10, "g"), ing("Ail en poudre", 8, "g"), ing("Cayenne", 1, "pincee")
+      ],
+      steps: [
+        "Mettre tous les ingrédients dans une casserole à feu moyen-doux.",
+        "Laisser mijoter 5 à 8 minutes en remuant de temps en temps, jusqu'à ce que la sauce soit lisse et un peu épaisse.",
+        "Saler et poivrer si besoin, puis laisser tiédir.",
+        "Badigeonner le poulet grillé ou rôti en fin de cuisson, ou servir la sauce à part."
+      ] },
+    { id: "d390", name: "Sauce buffalo épicée", tags: ["sauce", "rapide", "pas-cher", "vegetarien"], minutes: 10,
+      tip: "Recette du site BellyBelly, pour 4 personnes, quantités multipliées pour 5. Sauce piquante type Frank's RedHot. Plus piquante si tu ajoutes une pincée de cayenne. Va très bien avec le poulet grillé, les ailes ou les tenders.",
+      ingredients: [
+        ing("Sauce piquante", 160, "ml"), ing("Beurre", 70, "g"), ing("Vinaigre de cidre", 20, "ml"), ing("Ail en poudre", 2, "g")
+      ],
+      steps: [
+        "Faire fondre le beurre à feu doux dans une casserole.",
+        "Ajouter la sauce piquante, le vinaigre de cidre, l'ail en poudre, du sel et du poivre.",
+        "Laisser frémir 5 minutes en remuant de temps en temps, jusqu'à ce que la sauce soit lisse.",
+        "Retirer du feu et servir avec du poulet grillé, rôti ou frit."
+      ] },
+    { id: "d391", name: "Sauce citron-herbes", tags: ["sauce", "rapide", "vegetarien"], minutes: 10,
+      tip: "Recette du site Culinary Hill, pour 4 personnes, quantités multipliées pour 5. 1 citron suffit pour le jus (environ 2 cuillères à café dans la recette). Le beurre noisette donne son goût à la sauce : le surveiller à la fin. À servir tout de suite, avec du poulet, du poisson ou des légumes.",
+      ingredients: [
+        ing("Beurre", 70, "g"), ing("Ail", 3, "gousse"), ing("Persil frais", 1, "bouquet"), ing("Thym frais", 1, "bouquet"), ing("Citron", 1, "piece"), ing("Poivre noir", 1, "pincee")
+      ],
+      steps: [
+        "Faire fondre le beurre dans une petite casserole à feu moyen, jusqu'à ce qu'il soit doré et sente la noisette, environ 4 à 5 minutes, en remuant souvent.",
+        "Retirer la casserole du feu, ajouter l'ail haché et mélanger 30 secondes.",
+        "Ajouter le persil ciselé, le thym effeuillé et le jus de citron.",
+        "Saler, poivrer et servir aussitôt avec du poulet, du poisson ou des légumes."
+      ] },
+    { id: "d392", name: "Sauce chipotle crémeuse", tags: ["sauce", "rapide", "vegetarien"], minutes: 10,
+      tip: "Recette du site Love and Lemons, pour 4 personnes, quantités multipliées pour 5. Piments chipotle entiers en boîte, avec leur sauce adobo. Se garde 3 à 4 jours au frigo. Bonne avec le poulet, les tacos, les burgers ou les légumes grillés.",
+      ingredients: [
+        ing("Yaourt grec", 150, "g"), ing("Mayonnaise", 75, "g"), ing("Piments chipotle en sauce adobo", 2, "piece"), ing("Ail", 2, "gousse"), ing("Citron vert", 1, "piece"), ing("Huile d'olive", 5, "ml"), ing("Miel", 10, "g"), ing("Poivre noir", 1, "pincee")
+      ],
+      steps: [
+        "Mettre le yaourt grec, la mayonnaise, les piments chipotle, l'ail, le jus de citron vert, l'huile d'olive, le miel, du sel et du poivre dans un blender.",
+        "Mixer jusqu'à obtenir une sauce lisse.",
+        "Goûter et ajuster avec du sel, du poivre ou du jus de citron vert.",
+        "Servir frais avec du poulet, des tacos ou des légumes."
       ] }
   ];
 
@@ -4636,7 +4718,7 @@
     return week;
   }
 
-  const STATE_VERSION = 30;
+  const STATE_VERSION = 31;
 
   function cloneDish(d) {
     return {
