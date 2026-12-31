@@ -53,7 +53,7 @@
   // Illustrations (même style) pour les plats fournis et pour les rayons.
   const DISH_IMAGE_IDS = {};
   for (let n = 1; n <= 342; n++) DISH_IMAGE_IDS["d" + String(n).padStart(2, "0")] = true;
-  ["d343","d344","d345","d346","d347","d348","d349","d350","d351","d352","d353","d354","d355","d356","d357","d358","d359","d360","d361","d362","d363","d364","d365","d366","d367","d368","d369","d370","d371","d372","d373","d374","d375","d376","d377","d378","d379","d380","d381","d382","d383","d384","d385","d386","d387","d388","d389","d390","d391","d392"].forEach(function (id) { DISH_IMAGE_IDS[id] = true; });
+  ["d343","d344","d345","d346","d347","d348","d349","d350","d351","d352","d353","d354","d355","d356","d357","d358","d359","d360","d361","d362","d363","d364","d365","d366","d367","d368","d369","d370","d371","d372","d373","d374","d375","d376","d377","d378","d379","d380","d381","d382","d383","d384","d385","d386","d387","d388","d389","d390","d391","d392","d393","d394","d395","d396","d397","d398","d399","d400","d401","d402","d403","d404","d405","d406","d407","d408","d409","d410","d411","d412","d413","d414","d415","d416","d417","d418","d419","d420","d421","d422","d423","d424","d425","d426","d427","d428","d429","d430","d431","d432","d433","d434","d435","d436","d437","d438","d439","d440","d441","d442","d443","d444","d445","d446","d447","d448","d449","d450","d451"].forEach(function (id) { DISH_IMAGE_IDS[id] = true; });
   ["d02","d03","d05","d07","d10","d15","d16","d17","d24","d45","d50","d53","d68","d69","d70","d77","d103","d166","d174","d201","d203","d205","d210"].forEach(function (id) { delete DISH_IMAGE_IDS[id]; });
   const PLACEHOLDER_IMAGE = "images/dishes/placeholder.webp";
   // Image de chaque ingrédient fourni (même ordre que /tmp/julu-img/ingredients.txt).
@@ -254,7 +254,27 @@
     { key: "proteines", label: "Protéines" },
     { key: "chinoise", label: "Chinoise" },
     { key: "avance", label: "À préparer à l'avance" },
-    { key: "surgele", label: "Surgelés" }
+    { key: "surgele", label: "Surgelés" },
+    { key: "anime", label: "Anime et jeux vidéo" },
+    { key: "animalcrossing", label: "Animal Crossing" },
+    { key: "onepiece", label: "One Piece" },
+    { key: "demonslayer", label: "Demon Slayer" },
+    { key: "naruto", label: "Naruto" },
+    { key: "ghibli", label: "Ghibli" },
+    { key: "grinch", label: "Le Grinch" },
+    { key: "shrek", label: "Shrek" },
+    { key: "mha", label: "My Hero Academia" },
+    { key: "jujutsu", label: "Jujutsu Kaisen" },
+    { key: "dragonball", label: "Dragon Ball" },
+    { key: "frieren", label: "Frieren" },
+    { key: "mashle", label: "Mashle" },
+    { key: "jojo", label: "JoJo" },
+    { key: "drstone", label: "Dr. Stone" },
+    { key: "mobpsycho", label: "Mob Psycho 100" },
+    { key: "haikyuu", label: "Haikyuu!!" },
+    { key: "witchhat", label: "L'Atelier des sorciers" },
+    { key: "signofaffection", label: "A Sign of Affection" },
+    { key: "sugarsugarrune", label: "Sugar Sugar Rune" }
   ];
 
   const TAG_LABELS = {};
@@ -490,7 +510,98 @@
     "Pain de mie": "Boulangerie",
     "Pains burger": "Boulangerie",
     "Baguettes": "Boulangerie",
-    "Pains naan": "Boulangerie"
+    "Pains naan": "Boulangerie",
+    // Recettes d'anime et de jeux vidéo
+    "Laurier": "Épicerie",
+    "Ciboulette": "Fruits et légumes",
+    "Vinaigre blanc": "Épicerie",
+    "Chocolat blanc": "Épicerie",
+    "Coulis de fraises": "Épicerie",
+    "Colorant alimentaire": "Épicerie",
+    "Myrtilles": "Fruits et légumes",
+    "Raisins": "Fruits et légumes",
+    "Courge kabocha": "Fruits et légumes",
+    "Mirin sans alcool": "Épicerie",
+    "Dashi instantané": "Épicerie",
+    "Thon frais": "Viande et poisson",
+    "Concentré de tomate": "Épicerie",
+    "Gorgonzola": "Crèmerie",
+    "Riz à sushi": "Épicerie",
+    "Algue kombu": "Épicerie",
+    "Champignons shiitake séchés": "Épicerie",
+    "Umeboshi": "Épicerie",
+    "Praliné": "Épicerie",
+    "Haricots rouges azuki": "Épicerie",
+    "Farine de riz gluant": "Épicerie",
+    "Brie": "Crèmerie",
+    "Graines de sésame": "Épicerie",
+    "Fruits rouges": "Fruits et légumes",
+    "Arôme de vanille": "Épicerie",
+    "Glace à la vanille": "Surgelés",
+    "Demi-pêches au sirop": "Épicerie",
+    "Cerises": "Fruits et légumes",
+    "Lait en poudre": "Épicerie",
+    "Farine de riz": "Épicerie",
+    "Lait concentré sucré": "Épicerie",
+    "Riz gluant": "Épicerie",
+    "Pâte de haricots rouges sucrée": "Épicerie",
+    "Feuilles de sakura comestibles": "Épicerie",
+    "Nouilles soba": "Épicerie",
+    "Nouilles udon": "Épicerie",
+    "Daikon": "Fruits et légumes",
+    "Framboises": "Fruits et légumes",
+    "Amandes": "Épicerie",
+    "Noix": "Épicerie",
+    "Fleur de sel": "Épicerie",
+    "Cannelle": "Épicerie",
+    "Gingembre en poudre": "Épicerie",
+    "Confiture d'abricot": "Épicerie",
+    "Pruneaux dénoyautés": "Épicerie",
+    "Abricots secs": "Épicerie",
+    "Raisins secs": "Épicerie",
+    "Gochujang": "Épicerie",
+    "Tofu": "Épicerie",
+    "Beni shoga": "Épicerie",
+    "Carpaccio de truffe": "Épicerie",
+    "Chocolat au lait": "Épicerie",
+    "Fécule de maïs": "Épicerie",
+    "Roquette": "Fruits et légumes",
+    "Chinchard": "Viande et poisson",
+    "Chapelure panko": "Épicerie",
+    "Chou vert": "Fruits et légumes",
+    "Pêche": "Fruits et légumes",
+    "Sirop d'érable": "Épicerie",
+    "Mélange pour tempura": "Épicerie",
+    "Origan": "Épicerie",
+    "Flocons de bonite (katsuobushi)": "Épicerie",
+    "Nori": "Épicerie",
+    "Wasabi": "Épicerie",
+    "Mentsuyu": "Épicerie",
+    "Bouquet garni": "Fruits et légumes",
+    "Matcha": "Épicerie",
+    "Filets d'anchois": "Épicerie",
+    "Pastèque": "Fruits et légumes",
+    "Fruit du dragon": "Fruits et légumes",
+    "Radis": "Fruits et légumes",
+    "Yaourt aromatisé": "Crèmerie",
+    "Coriandre en poudre": "Épicerie",
+    "Tomates cerises": "Fruits et légumes",
+    "Oignons rouges": "Fruits et légumes",
+    "Sucre de palme": "Épicerie",
+    "Pâte de tamarin": "Épicerie",
+    "Crevettes séchées": "Épicerie",
+    "Radis thaïlandais sucré": "Épicerie",
+    "Piment en paillettes": "Épicerie",
+    "Cardamome": "Épicerie",
+    "Noix de muscade": "Épicerie",
+    "Oranges confites": "Épicerie",
+    "Bigarreaux confits": "Épicerie",
+    "Coulis de fruits rouges": "Épicerie",
+    "Piment séché": "Épicerie",
+    "Câpres": "Épicerie",
+    "Miso": "Épicerie",
+    "Mélasse": "Épicerie",
+    "Clou de girofle": "Épicerie"
   };
 
   // Prix indicatifs (marques distributeur) pour l'unité utilisée dans les plats.
@@ -701,7 +812,98 @@
     "Graines de chia": 0.015,
     "Poudre de cacao non sucrée": 0.01,
     "Céréales": 0.004,
-    "Pains naan": 1
+    "Pains naan": 1,
+    // Recettes d'anime et de jeux vidéo
+    "Laurier": 0.1,
+    "Ciboulette": 1,
+    "Vinaigre blanc": 0.003,
+    "Chocolat blanc": 0.012,
+    "Coulis de fraises": 0.005,
+    "Colorant alimentaire": 2,
+    "Myrtilles": 0.015,
+    "Raisins": 0.006,
+    "Courge kabocha": 0.003,
+    "Mirin sans alcool": 0.006,
+    "Dashi instantané": 0.02,
+    "Thon frais": 0.025,
+    "Concentré de tomate": 0.008,
+    "Gorgonzola": 0.02,
+    "Riz à sushi": 0.004,
+    "Algue kombu": 0.02,
+    "Champignons shiitake séchés": 0.04,
+    "Umeboshi": 0.45,
+    "Praliné": 0.015,
+    "Haricots rouges azuki": 0.006,
+    "Farine de riz gluant": 0.012,
+    "Brie": 0.012,
+    "Graines de sésame": 0.01,
+    "Fruits rouges": 0.012,
+    "Arôme de vanille": 0.02,
+    "Glace à la vanille": 4.5,
+    "Demi-pêches au sirop": 0.3,
+    "Cerises": 0.01,
+    "Lait en poudre": 0.01,
+    "Farine de riz": 0.006,
+    "Lait concentré sucré": 0.008,
+    "Riz gluant": 0.005,
+    "Pâte de haricots rouges sucrée": 0.008,
+    "Feuilles de sakura comestibles": 0.3,
+    "Nouilles soba": 0.004,
+    "Nouilles udon": 0.004,
+    "Daikon": 0.003,
+    "Framboises": 0.012,
+    "Amandes": 0.012,
+    "Noix": 0.014,
+    "Fleur de sel": 0.01,
+    "Cannelle": 0.03,
+    "Gingembre en poudre": 0.03,
+    "Confiture d'abricot": 0.006,
+    "Pruneaux dénoyautés": 0.008,
+    "Abricots secs": 0.01,
+    "Raisins secs": 0.006,
+    "Gochujang": 0.008,
+    "Tofu": 0.006,
+    "Beni shoga": 0.012,
+    "Carpaccio de truffe": 0.15,
+    "Chocolat au lait": 0.01,
+    "Fécule de maïs": 0.004,
+    "Roquette": 0.012,
+    "Chinchard": 1.5,
+    "Chapelure panko": 0.006,
+    "Chou vert": 0.002,
+    "Pêche": 0.005,
+    "Sirop d'érable": 0.02,
+    "Mélange pour tempura": 0.008,
+    "Origan": 0.025,
+    "Flocons de bonite (katsuobushi)": 0.03,
+    "Nori": 0.025,
+    "Wasabi": 0.03,
+    "Mentsuyu": 0.008,
+    "Bouquet garni": 1.5,
+    "Matcha": 0.08,
+    "Filets d'anchois": 0.15,
+    "Pastèque": 0.002,
+    "Fruit du dragon": 0.008,
+    "Radis": 0.15,
+    "Yaourt aromatisé": 0.0035,
+    "Coriandre en poudre": 0.03,
+    "Tomates cerises": 0.008,
+    "Oignons rouges": 0.4,
+    "Sucre de palme": 0.008,
+    "Pâte de tamarin": 0.01,
+    "Crevettes séchées": 0.03,
+    "Radis thaïlandais sucré": 0.012,
+    "Piment en paillettes": 0.04,
+    "Cardamome": 0.06,
+    "Noix de muscade": 0.04,
+    "Oranges confites": 0.012,
+    "Bigarreaux confits": 0.012,
+    "Coulis de fruits rouges": 0.005,
+    "Piment séché": 0.3,
+    "Câpres": 0.01,
+    "Miso": 0.006,
+    "Mélasse": 0.01,
+    "Clou de girofle": 0.05
   };
 
   // Produits de base présents dans le placard au départ.
@@ -4665,6 +4867,543 @@
         "Mixer jusqu'à obtenir une sauce lisse.",
         "Goûter et ajuster avec du sel, du poivre ou du jus de citron vert.",
         "Servir frais avec du poulet, des tacos ou des légumes."
+      ] },
+    { id: "d393", name: "Potage de champignons", tags: ["anime", "animalcrossing", "soupe", "vegetarien"], minutes: 35,
+      tip: "Recette Whole Cake Island, quantités annoncées par les créateurs (champignons au choix : pleurotes, shimeji, Paris). Étapes non détaillées dans la légende, voir la vidéo. Source : https://www.instagram.com/reel/DBEY7T2AaGa/",
+      ingredients: [
+        ing("Beurre", 20, "g"), ing("Oignons", 0.5, "piece"), ing("Champignons de Paris", 150, "g"), ing("Farine", 5, "g"), ing("Laurier", 1, "piece"), ing("Bouillon cube", 0.5, "piece"), ing("Lait", 200, "ml"), ing("Crème fraîche", 15, "ml"), ing("Poivre noir", 1, "pincee"), ing("Ciboulette", 1, "bouquet")
+      ],
+      steps: [
+        "Étapes détaillées : voir la vidéo Whole Cake Island (lien dans l'astuce)."
+      ] },
+    { id: "d394", name: "Bûche aux fraises", tags: ["anime", "animalcrossing", "dessert", "noel"], minutes: 60,
+      tip: "Recette Whole Cake Island, quantités annoncées par les créateurs (fruits à ajuster). Étapes non détaillées dans la légende, voir la vidéo. Source : https://www.instagram.com/reel/DSxkWqFDP6y/",
+      ingredients: [
+        ing("Œufs", 4, "piece"), ing("Sucre", 80, "g"), ing("Vinaigre blanc", 5, "ml"), ing("Huile de tournesol", 32, "ml"), ing("Farine", 75, "g"), ing("Gousse de vanille", 1, "piece"), ing("Chocolat blanc", 100, "g"), ing("Coulis de fraises", 50, "ml"), ing("Crème liquide 35 %", 375, "ml"), ing("Sucre glace", 30, "g"), ing("Colorant alimentaire", 1, "pot"), ing("Fraises", 250, "g"), ing("Myrtilles", 100, "g")
+      ],
+      steps: [
+        "Étapes détaillées : voir la vidéo Whole Cake Island (lien dans l'astuce)."
+      ] },
+    { id: "d395", name: "Tarte aux fruits (Whole Cake Island)", tags: ["anime", "zelda", "dessert", "gouter"], minutes: 60,
+      tip: "Recette Whole Cake Island, quantités annoncées par les créateurs (fruits à ajuster). Source : https://www.instagram.com/reel/DNa_1B2sbJv/",
+      ingredients: [
+        ing("Pâte feuilletée", 2, "rouleau"), ing("Œufs", 2, "piece"), ing("Lait", 250, "ml"), ing("Gousse de vanille", 1, "piece"), ing("Farine", 25, "g"), ing("Sucre", 30, "g"), ing("Beurre", 10, "g"), ing("Crème liquide 35 %", 100, "ml"), ing("Sucre glace", 8, "g"), ing("Fraises", 150, "g"), ing("Oranges", 1, "piece"), ing("Ananas", 1, "piece"), ing("Raisins", 150, "g"), ing("Myrtilles", 100, "g"), ing("Menthe fraîche", 1, "bouquet")
+      ],
+      steps: [
+        "Cuire les fonds de pâte feuilletée épaisse (ou deux pâtes collées) sur l'arrière d'un moule à briochettes pour obtenir la forme de la tarte du jeu, avec papier cuisson et une plaque perforée au-dessus pour empêcher la pâte de gonfler.",
+        "À la sortie du four, aplatir légèrement les bords encore malléables avec un torchon propre avant démoulage.",
+        "Laisser tout refroidir avant l'assemblage : garnir de crème pâtissière, crème fouettée et fruits. Les fruits peuvent être nappés d'un sirop ou de confiture d'abricot."
+      ] },
+    { id: "d396", name: "Soupe à la citrouille (kabocha)", tags: ["anime", "animalcrossing", "soupe", "vegetarien"], minutes: 80,
+      tip: "Recette Whole Cake Island, quantités annoncées par les créateurs. Courge rôtie 1 h à 190 °C (temps selon la variété). Étapes non détaillées dans la légende, voir la vidéo. Source : https://www.instagram.com/reel/DCPZpfLA6a5/",
+      ingredients: [
+        ing("Oignons", 0.5, "piece"), ing("Beurre", 20, "g"), ing("Courge kabocha", 250, "g"), ing("Carottes", 1, "piece"), ing("Brocoli", 1, "piece"), ing("Bouillon cube", 0.5, "piece"), ing("Lait", 100, "ml"), ing("Crème liquide 35 %", 100, "ml"), ing("Poivre noir", 1, "pincee")
+      ],
+      steps: [
+        "Étapes détaillées : voir la vidéo Whole Cake Island (lien dans l'astuce)."
+      ] },
+    { id: "d397", name: "Kabu ankake (navet farci au poulet)", tags: ["anime", "animalcrossing", "pas-cher"], minutes: 45,
+      tip: "Recette Whole Cake Island, quantités annoncées, pour 1 gros navet. Source : https://www.instagram.com/reel/DDSUAR9AOkM/",
+      ingredients: [
+        ing("Navets", 1, "piece"), ing("Filets de poulet", 150, "g"), ing("Sauce soja", 30, "ml"), ing("Mirin sans alcool", 30, "ml"), ing("Sucre", 5, "g"), ing("Dashi instantané", 2, "g"), ing("Gingembre", 1, "piece"), ing("Fécule de pomme de terre", 10, "g"), ing("Oignons verts", 1, "piece")
+      ],
+      steps: [
+        "Évider le navet, hacher le poulet, le saler légèrement et en farcir le navet.",
+        "Mettre le navet farci dans une casserole avec l'eau, la sauce soja, le mirin, le sucre, le dashi et le gingembre, puis faire mijoter 30 minutes à feu doux. Le temps dépend de la taille du navet.",
+        "Délayer la fécule avec 2 cuillères à soupe d'eau et l'ajouter pour lier la sauce. Si elle est trop liquide, la laisser réduire ; trop épaisse, la diluer avec un peu d'eau.",
+        "Parsemer d'oignon vert émincé et servir."
+      ] },
+    { id: "d398", name: "Pain soleil", tags: ["anime", "animalcrossing", "avance"], minutes: 60,
+      tip: "Recette Whole Cake Island, quantités annoncées par les créateurs (poêle en fonte 18-20 cm, four 180 °C, 12 à 18 min). Étapes détaillées dans la vidéo. Source : https://www.instagram.com/reel/DXPOV3ZOZod/",
+      ingredients: [
+        ing("Farine", 400, "g"), ing("Levure boulangère", 4, "g"), ing("Sucre", 30, "g"), ing("Lait", 235, "ml"), ing("Œufs", 2, "piece"), ing("Beurre", 45, "g")
+      ],
+      steps: [
+        "Disposer les petits pains en soleil dans une poêle en fonte de 18 à 20 cm de diamètre, dorés au jaune d'œuf délayé dans un peu de lait, et cuire 12 à 18 minutes dans un four préchauffé à 180 °C.",
+        "Étapes détaillées (pétrissage et pousse) : voir la vidéo Whole Cake Island (lien dans l'astuce)."
+      ] },
+    { id: "d399", name: "Penne gorgonzola au thon, « au seigneur des mers »", tags: ["anime", "onepiece", "rapide", "proteines"], minutes: 25,
+      tip: "Recette Whole Cake Island, quantités annoncées par les créateurs. Garder une louche d'eau de cuisson des pâtes pour diluer la sauce. Étapes non détaillées dans la légende, voir la vidéo. Source : https://www.instagram.com/reel/C8kKWq4NQG0/",
+      ingredients: [
+        ing("Pâtes", 250, "g"), ing("Thon frais", 250, "g"), ing("Sauce soja", 45, "ml"), ing("Miel", 15, "g"), ing("Huile d'olive", 45, "ml"), ing("Ail", 2, "gousse"), ing("Concentré de tomate", 15, "g"), ing("Crème liquide 35 %", 200, "ml"), ing("Gorgonzola", 80, "g"), ing("Poivre noir", 1, "pincee")
+      ],
+      steps: [
+        "Étapes détaillées : voir la vidéo Whole Cake Island (lien dans l'astuce)."
+      ] },
+    { id: "d400", name: "Boulettes de riz violettes du domaine des papillons", tags: ["anime", "demonslayer", "vegetarien", "pas-cher"], minutes: 45,
+      tip: "Recette Whole Cake Island, quantités annoncées par les créateurs. Boulettes à rouler dans du furikake si tu veux. Source : https://www.instagram.com/reel/DYU6IhzuzBA/",
+      ingredients: [
+        ing("Riz à sushi", 150, "g"), ing("Patates douces", 150, "g"), ing("Algue kombu", 5, "g"), ing("Champignons shiitake séchés", 5, "g"), ing("Gingembre", 1, "piece"), ing("Huile de sésame", 15, "ml"), ing("Umeboshi", 3, "piece")
+      ],
+      steps: [
+        "Cuire le riz avec 250 ml d'eau et les cubes de patate douce, idéalement au cuiseur à riz (suivre les quantités d'eau marquées sur la cuve). À la cocotte, prévoir un peu plus d'eau et environ 15 minutes pour que la patate douce soit bien cuite.",
+        "La patate douce peut aussi être cuite à part puis ajoutée au riz cuit (riz cuit alors avec un ratio riz:eau de 1:1 à 1,2).",
+        "Former les boulettes ; elles peuvent être roulées dans du furikake pour plus de goût."
+      ] },
+    { id: "d401", name: "Bûche de Noël (Whole Cake Island)", tags: ["anime", "animalcrossing", "dessert", "noel", "avance"], minutes: 60,
+      tip: "Recette Whole Cake Island, quantités annoncées par les créateurs (moule 25 x 30 cm). Étapes non détaillées dans la légende, voir la vidéo. Source : https://www.instagram.com/reel/DhQbp3NBlhA/",
+      ingredients: [
+        ing("Œufs", 5, "piece"), ing("Sucre", 100, "g"), ing("Vinaigre blanc", 5, "ml"), ing("Huile de tournesol", 35, "ml"), ing("Farine", 95, "g"), ing("Gousse de vanille", 2, "piece"), ing("Crème liquide 35 %", 510, "ml"), ing("Mascarpone", 150, "g"), ing("Sucre glace", 40, "g"), ing("Chocolat blanc", 150, "g"), ing("Fraises", 250, "g"), ing("Miel", 20, "g"), ing("Praliné", 50, "g")
+      ],
+      steps: [
+        "Étapes détaillées : voir la vidéo Whole Cake Island (lien dans l'astuce)."
+      ] },
+    { id: "d402", name: "Shiruko d'Otama", tags: ["anime", "onepiece", "dessert", "vegetarien"], minutes: 75,
+      tip: "Recette Whole Cake Island, pour 4 personnes, quantités passées pour 5. Raccourci : diluer de la pâte de haricots rouges toute prête avec un peu d'eau sur le feu. Source : https://www.instagram.com/reel/DBrR_6NgVNQ/",
+      ingredients: [
+        ing("Haricots rouges azuki", 250, "g"), ing("Sucre", 200, "g"), ing("Farine de riz gluant", 125, "g")
+      ],
+      steps: [
+        "Cuire les haricots : à la cocotte-minute environ 20 minutes, ou à la casserole 1 heure à 1 heure 30. Optionnel : les faire bouillir 5 minutes, les égoutter et les remettre dans 1 litre d'eau propre pour retirer les impuretés. Ajouter de l'eau en cours de cuisson si le liquide baisse trop.",
+        "Préparer les shiratama dango avec la farine de riz gluant et 90 à 95 ml d'eau ajoutée au fur et à mesure (détails dans la vidéo).",
+        "Sucrer et saler le shiruko.",
+        "Servir avec les shiratama dango, ou avec des kirimochi grillés et salés."
+      ] },
+    { id: "d403", name: "Casse-croûte de Nanami", tags: ["anime", "jujutsu", "rapide", "proteines"], minutes: 20,
+      tip: "Recette Whole Cake Island, quantités annoncées par les créateurs (pain maison : pour 2 petites baguettes ; recette complète en commentaire et vidéo). Source : https://www.instagram.com/reel/DA3nxDMgqEA/",
+      ingredients: [
+        ing("Baguettes", 1, "piece"), ing("Beurre", 20, "g"), ing("Jambon", 4, "tranche"), ing("Salade verte", 1, "piece"), ing("Brie", 80, "g"), ing("Farine", 200, "g"), ing("Sucre", 15, "g"), ing("Levure boulangère", 3, "g"), ing("Huile de tournesol", 15, "ml"), ing("Œufs", 1, "piece"), ing("Graines de sésame", 10, "g")
+      ],
+      steps: [
+        "Beurrer le pain, puis le garnir de jambon, de salade et de tranches de brie.",
+        "Pain maison : activer la levure sèche active 10 minutes dans l'eau tiède si besoin ; sans dorure, vaporiser d'eau et ajouter des graines de sésame ; pour un pain croustillant, placer un plat d'eau bouillante à l'étage inférieur du four pendant la cuisson.",
+        "Recette complète du pain en commentaire de la publication et en vidéo Whole Cake Island."
+      ] },
+    { id: "d404", name: "Riz aux patates douces de Rengoku", tags: ["anime", "demonslayer", "vegetarien", "pas-cher"], minutes: 60,
+      tip: "Recette Whole Cake Island, pour 2 personnes, quantités passées pour 5. Patate douce rose à chair blanche. Source : https://www.instagram.com/reel/DBMRtShgAvs/",
+      ingredients: [
+        ing("Riz à sushi", 500, "g"), ing("Mirin sans alcool", 40, "ml"), ing("Patates douces", 500, "g"), ing("Graines de sésame", 10, "g")
+      ],
+      steps: [
+        "Laver le riz 3 à 4 fois jusqu'à ce que l'eau soit claire, puis l'égoutter. Laver la patate douce, la couper en cubes de 1 à 1,5 cm et les laisser tremper au moins 10 minutes dans l'eau.",
+        "Mettre le riz égoutté en cocotte avec l'eau (1 à 1,2 fois le volume de riz), le mirin et le sel, mélanger, poser les patates douces dessus et laisser reposer 30 minutes.",
+        "Chauffer à feu moyen-fort jusqu'à ébullition, couvrir et cuire à feu très doux 13 minutes sans découvrir. Éteindre et laisser reposer 10 minutes avant d'aérer le riz.",
+        "Servir avec des graines de sésame noires grillées et une pincée de sel supplémentaire. Cuisson au cuiseur à riz possible en suivant ses instructions pour l'eau."
+      ] },
+    { id: "d405", name: "Parfait japonais aux fruits", tags: ["anime", "sugarsugarrune", "dessert", "vegetarien"], minutes: 20,
+      tip: "Recette Whole Cake Island, pour 2 personnes, quantités passées pour 5. Étapes non détaillées dans la légende, voir la vidéo. Source : https://www.instagram.com/reel/C_I9bLuAr2B/",
+      ingredients: [
+        ing("Fruits rouges", 150, "g"), ing("Fraises", 250, "g"), ing("Sucre", 38, "g"), ing("Citron", 2, "piece"), ing("Crème liquide 35 %", 500, "ml"), ing("Arôme de vanille", 5, "ml"), ing("Glace à la vanille", 1, "pot"), ing("Demi-pêches au sirop", 10, "piece"), ing("Cerises", 50, "g")
+      ],
+      steps: [
+        "Étapes détaillées : voir la vidéo Whole Cake Island (lien dans l'astuce)."
+      ] },
+    { id: "d406", name: "Bunny mooncakes du boss des lapins", tags: ["anime", "dragonball", "dessert", "gouter"], minutes: 60,
+      tip: "Recette Whole Cake Island, quantités annoncées, pour 9 lapins. Farce aromatisable au cacao ou au matcha (1 c. à soupe). Étapes non détaillées dans la légende, voir la vidéo. Source : https://www.instagram.com/reel/DABXWS5sjHN/",
+      ingredients: [
+        ing("Lait en poudre", 45, "g"), ing("Fécule de pomme de terre", 45, "g"), ing("Lait", 250, "ml"), ing("Œufs", 2, "piece"), ing("Sucre", 65, "g"), ing("Beurre", 40, "g"), ing("Farine de riz gluant", 53, "g"), ing("Farine de riz", 33, "g"), ing("Lait concentré sucré", 13, "g"), ing("Huile de tournesol", 20, "ml")
+      ],
+      steps: [
+        "Cuisson à la vapeur : déposer le panier vapeur sur l'eau bouillante, baisser sur feu doux-moyen et compter 25 minutes.",
+        "Étapes détaillées : voir la vidéo Whole Cake Island (lien dans l'astuce)."
+      ] },
+    { id: "d407", name: "Sakura mochi de Kanroji Mitsuri", tags: ["anime", "demonslayer", "dessert", "vegetarien"], minutes: 40,
+      tip: "Recette Whole Cake Island, quantités annoncées par les créateurs. Cuire le riz mochigome au cuiseur à riz de préférence. Source : https://www.instagram.com/reel/C-DLz9oiDRD/",
+      ingredients: [
+        ing("Riz gluant", 150, "g"), ing("Sucre", 15, "g"), ing("Colorant alimentaire", 1, "pot"), ing("Pâte de haricots rouges sucrée", 120, "g"), ing("Feuilles de sakura comestibles", 6, "piece")
+      ],
+      steps: [
+        "Cuire le riz de préférence au cuiseur à riz pour un résultat optimal (à la casserole, même à feu très doux, le bas a caramélisé et accroché dans leur essai).",
+        "Étapes détaillées : voir la vidéo Whole Cake Island (lien dans l'astuce)."
+      ] },
+    { id: "d408", name: "Soba de Rengoku Kyojuro", tags: ["anime", "demonslayer", "rapide"], minutes: 25,
+      tip: "Recette Whole Cake Island, quantités annoncées par les créateurs. Dashi maison remplaçable par des sachets de dashi ou du mentsuyu à diluer. Oignon vert et daikon au goût. Étapes non détaillées, voir la vidéo. Source : https://www.instagram.com/reel/C_dhd8hgWIO/",
+      ingredients: [
+        ing("Algue kombu", 7, "g"), ing("Flocons de bonite (katsuobushi)", 10, "g"), ing("Sauce soja claire", 30, "ml"), ing("Mirin sans alcool", 30, "ml"), ing("Sucre", 2, "g"), ing("Nouilles soba", 100, "g"), ing("Oignons verts", 1, "piece"), ing("Daikon", 600, "g")
+      ],
+      steps: [
+        "Étapes détaillées : voir la vidéo Whole Cake Island (lien dans l'astuce)."
+      ] },
+    { id: "d409", name: "Saumon mijoté au daikon, plat préféré de Tomioka", tags: ["anime", "demonslayer", "proteines"], minutes: 35,
+      tip: "Recette Whole Cake Island, quantités annoncées par les créateurs. Le daikon est précuit dans l'eau de rinçage du riz. Étapes non détaillées dans la légende, voir la vidéo. Source : https://www.instagram.com/reel/C-qEh5mgjsQ/",
+      ingredients: [
+        ing("Algue kombu", 3, "g"), ing("Sauce soja claire", 55, "ml"), ing("Mirin sans alcool", 45, "ml"), ing("Sucre", 30, "g"), ing("Gingembre", 1, "piece"), ing("Daikon", 600, "g"), ing("Pavés de saumon", 300, "g"), ing("Oignons verts", 1, "piece")
+      ],
+      steps: [
+        "Précuire le daikon dans l'eau de rinçage du riz.",
+        "Étapes détaillées : voir la vidéo Whole Cake Island (lien dans l'astuce)."
+      ] },
+    { id: "d410", name: "Glace Jumbo Berry Special de Stark", tags: ["anime", "frieren", "dessert", "gouter", "avance"], minutes: 20,
+      tip: "Recette Whole Cake Island, quantités annoncées par les créateurs. Étapes non détaillées dans la légende, voir la vidéo. Source : https://www.instagram.com/reel/C6jfS0MsrbW/",
+      ingredients: [
+        ing("Fraises", 175, "g"), ing("Framboises", 50, "g"), ing("Sucre", 70, "g"), ing("Crème liquide 35 %", 200, "ml"), ing("Lait", 50, "ml"), ing("Miel", 20, "g"), ing("Citron", 1, "piece")
+      ],
+      steps: [
+        "Étapes détaillées : voir la vidéo Whole Cake Island (lien dans l'astuce)."
+      ] },
+    { id: "d411", name: "Sugar plums du Grinch", tags: ["anime", "grinch", "dessert", "gouter", "noel"], minutes: 25,
+      tip: "Recette Whole Cake Island, quantités annoncées (pour 16 sugar plums). Variantes : autres noix et fruits secs, confiture remplaçable par du miel, mixer les noix à part pour garder des morceaux. Source : https://www.instagram.com/reel/DEIMI-vgu7k/",
+      ingredients: [
+        ing("Amandes", 80, "g"), ing("Noix", 30, "g"), ing("Fleur de sel", 1, "pincee"), ing("Cannelle", 2, "g"), ing("Noix de muscade", 0.5, "g"), ing("Clou de girofle", 0.5, "g"), ing("Cardamome", 0.5, "g"), ing("Gingembre en poudre", 0.5, "g"), ing("Confiture d'abricot", 40, "g"), ing("Pruneaux dénoyautés", 80, "g"), ing("Abricots secs", 50, "g"), ing("Raisins secs", 30, "g"), ing("Oranges", 1, "piece"), ing("Sucre", 70, "g"), ing("Colorant alimentaire", 1, "pot")
+      ],
+      steps: [
+        "Mixer les amandes, les noix, les pruneaux, les abricots secs et les raisins secs avec les épices, la confiture d'abricot et le zeste d'orange.",
+        "Former 16 petites boules.",
+        "Colorer le sucre en violet avec le colorant, puis rouler les boules dedans."
+      ] },
+    { id: "d412", name: "Gochujang udon", tags: ["anime", "rapide", "vegetarien"], minutes: 25,
+      tip: "Recette Whole Cake Island, pour 3 portions, quantités passées pour 5. Protéine végétale, tofu ou poulet au choix. Optionnel : œuf au plat. Étapes non détaillées dans la légende, voir la vidéo. Source : https://www.instagram.com/p/DJFHq2osPZp/",
+      ingredients: [
+        ing("Oignons", 2, "piece"), ing("Oignons verts", 2, "piece"), ing("Huile de tournesol", 50, "ml"), ing("Ail", 4, "gousse"), ing("Gochujang", 17, "g"), ing("Sucre", 8, "g"), ing("Tofu", 400, "g"), ing("Nouilles udon", 1000, "g"), ing("Sauce soja", 50, "ml"), ing("Huile de sésame", 50, "ml"), ing("Graines de sésame", 10, "g"), ing("Œufs", 2, "piece")
+      ],
+      steps: [
+        "Étapes détaillées : voir la vidéo Whole Cake Island (lien dans l'astuce)."
+      ] },
+    { id: "d413", name: "Bento au bœuf de Rengoku", tags: ["anime", "demonslayer", "proteines"], minutes: 30,
+      tip: "Recette Whole Cake Island, pour 1 personne, quantités passées pour 5. Optionnel : un bout de gras de bœuf. Riz rond cuit non précisé (prévoir environ 400 g). Étapes non détaillées, version complète sur YouTube, voir la vidéo. Source : instagram.com/reel/CYwvK0bBOM4/",
+      ingredients: [
+        ing("Huile de tournesol", 75, "ml"), ing("Tofu", 150, "g"), ing("Oignons verts", 5, "piece"), ing("Oignons", 3, "piece"), ing("Sucre", 25, "g"), ing("Sauce soja claire", 150, "ml"), ing("Algue kombu", 5, "g"), ing("Bœuf à émincer", 750, "g"), ing("Gingembre", 2, "piece"), ing("Œufs", 5, "piece"), ing("Beni shoga", 25, "g"), ing("Riz", 400, "g")
+      ],
+      steps: [
+        "Étapes détaillées : voir la vidéo Whole Cake Island (lien dans l'astuce)."
+      ] },
+    { id: "d414", name: "Poêlée de champignons à l'ail", tags: ["anime", "animalcrossing", "rapide", "vegetarien"], minutes: 15,
+      tip: "Recette Whole Cake Island, quantités à l'œil (huile d'olive en bonne quantité). Champignons mélangés : Paris, pleurotes, shimeji bruns. Étapes non détaillées dans la légende, voir la vidéo. Source : https://www.instagram.com/reel/DB4JVAZgJN4/",
+      ingredients: [
+        ing("Huile d'olive", 60, "ml"), ing("Champignons de Paris", 150, "g"), ing("Ail", 2, "gousse"), ing("Persil frais", 1, "bouquet"), ing("Carpaccio de truffe", 10, "g"), ing("Poivre noir", 1, "pincee"), ing("Baguettes", 1, "piece")
+      ],
+      steps: [
+        "Étapes détaillées : voir la vidéo Whole Cake Island (lien dans l'astuce)."
+      ] },
+    { id: "d415", name: "Bûche de Noël au chocolat (Whole Cake Island)", tags: ["anime", "animalcrossing", "noel", "dessert", "avance"], minutes: 75,
+      tip: "Recette Whole Cake Island, quantités annoncées par les créateurs (moule 25 x 30 cm). Biscuit 20 à 25 min à 160 °C. Montage non détaillé dans la légende, voir la vidéo. Source : https://www.instagram.com/reel/DDxEZxJC64H/",
+      ingredients: [
+        ing("Œufs", 5, "piece"), ing("Sucre", 80, "g"), ing("Vinaigre blanc", 5, "ml"), ing("Huile de tournesol", 40, "ml"), ing("Farine", 70, "g"), ing("Poudre de cacao non sucrée", 18, "g"), ing("Chocolat au lait", 130, "g"), ing("Crème liquide 35 %", 415, "ml"), ing("Mascarpone", 200, "g"), ing("Chocolat pâtissier", 150, "g")
+      ],
+      steps: [
+        "Cuire le biscuit 20 à 25 minutes à 160 °C, selon la taille du moule.",
+        "Étapes détaillées : voir la vidéo Whole Cake Island (lien dans l'astuce)."
+      ] },
+    { id: "d416", name: "Chocolat chaud de la Saint-Valentin de Robusto", tags: ["anime", "animalcrossing", "boisson", "gouter", "rapide", "vegetarien"], minutes: 15,
+      tip: "Recette Whole Cake Island, pour 2 personnes, quantités passées pour 5. Version très onctueuse (15 g de fécule pour 2 pers en version moins épaisse). Étapes non détaillées, voir la vidéo. Source : https://www.instagram.com/reel/DGBX3EKM5GL/",
+      ingredients: [
+        ing("Lait", 1375, "ml"), ing("Crème liquide 35 %", 250, "ml"), ing("Gousse de vanille", 3, "piece"), ing("Fécule de maïs", 50, "g"), ing("Poudre de cacao non sucrée", 38, "g"), ing("Chocolat pâtissier", 150, "g"), ing("Chocolat au lait", 100, "g"), ing("Fleur de sel", 5, "pincee"), ing("Sucre", 38, "g"), ing("Cannelle", 2, "g")
+      ],
+      steps: [
+        "Étapes détaillées : voir la vidéo Whole Cake Island (lien dans l'astuce)."
+      ] },
+    { id: "d417", name: "Tomate farcie de salade", tags: ["anime", "animalcrossing", "rapide"], minutes: 15,
+      tip: "Recette Whole Cake Island, quantités annoncées par les créateurs (garniture adaptable). Étapes non détaillées dans la légende, voir la vidéo. Source : https://www.instagram.com/reel/DCFDqVZg2Q4/",
+      ingredients: [
+        ing("Tomates", 1, "piece"), ing("Avocat", 1, "piece"), ing("Thon en conserve", 1, "boite"), ing("Maïs en conserve", 1, "boite"), ing("Œufs", 1, "piece"), ing("Mayonnaise", 20, "g"), ing("Ketchup", 5, "ml"), ing("Poivre noir", 1, "pincee"), ing("Roquette", 30, "g"), ing("Huile d'olive", 10, "ml")
+      ],
+      steps: [
+        "Étapes détaillées : voir la vidéo Whole Cake Island (lien dans l'astuce)."
+      ] },
+    { id: "d418", name: "Chinchard frit (aji fry)", tags: ["anime", "animalcrossing", "rapide"], minutes: 25,
+      tip: "Recette Whole Cake Island, quantités non précisées dans la légende, estimées pour 5 (seul l'œuf est chiffré). Découpe du poisson en portefeuille : chercher « butterfly horse mackerel ». Étapes non détaillées, voir la vidéo. Source : https://www.instagram.com/reel/DAtTO_hAZ0I/",
+      ingredients: [
+        ing("Chinchard", 5, "piece"), ing("Farine", 60, "g"), ing("Œufs", 1, "piece"), ing("Chapelure panko", 100, "g"), ing("Chou vert", 200, "g"), ing("Tomates", 2, "piece"), ing("Mayonnaise", 80, "g")
+      ],
+      steps: [
+        "Ouvrir le chinchard en portefeuille (recherche « butterfly horse mackerel »).",
+        "Étapes détaillées : voir la vidéo Whole Cake Island (lien dans l'astuce)."
+      ] },
+    { id: "d419", name: "Crêpes aux baies", tags: ["anime", "zelda", "dessert", "gouter", "petit-dejeuner"], minutes: 30,
+      tip: "Recette Whole Cake Island, quantités annoncées (environ 10 crêpes), crème doublée pour garnir. Garniture : petites fraises ou framboises, quantités à ajuster. Étapes non détaillées, voir la vidéo. Source : https://www.instagram.com/reel/DLFttDANWjd/",
+      ingredients: [
+        ing("Œufs", 2, "piece"), ing("Lait", 250, "ml"), ing("Farine", 200, "g"), ing("Huile de tournesol", 30, "ml"), ing("Sucre", 35, "g"), ing("Beurre", 20, "g"), ing("Crème liquide 35 %", 400, "ml"), ing("Sucre glace", 30, "g"), ing("Gousse de vanille", 2, "piece"), ing("Coulis de fraises", 100, "ml"), ing("Fraises", 250, "g")
+      ],
+      steps: [
+        "Étapes détaillées : voir la vidéo Whole Cake Island (lien dans l'astuce)."
+      ] },
+    { id: "d420", name: "Pizza aux fruits", tags: ["anime", "animalcrossing", "dessert", "gouter"], minutes: 75,
+      tip: "Recette Whole Cake Island, quantités annoncées par les créateurs. Pâte briochée, fruits frais ou en conserve, à manger le jour même. Quantités de fruits à ajuster. Étapes non détaillées, voir la vidéo. Source : https://www.instagram.com/reel/DQHhFHZjHyl/",
+      ingredients: [
+        ing("Farine", 170, "g"), ing("Levure boulangère", 2, "g"), ing("Sucre", 80, "g"), ing("Œufs", 3, "piece"), ing("Lait en poudre", 3, "g"), ing("Lait", 520, "ml"), ing("Beurre", 60, "g"), ing("Gousse de vanille", 1, "piece"), ing("Pommes", 1, "piece"), ing("Poires", 1, "piece"), ing("Cerises", 100, "g"), ing("Oranges", 1, "piece"), ing("Pêche", 100, "g"), ing("Menthe fraîche", 1, "bouquet"), ing("Citron", 1, "piece"), ing("Confiture d'abricot", 40, "g")
+      ],
+      steps: [
+        "Étapes détaillées : voir la vidéo Whole Cake Island (lien dans l'astuce)."
+      ] },
+    { id: "d421", name: "Plat de fruits de mer à l'ail (seafood ajillo)", tags: ["anime", "animalcrossing", "rapide", "proteines"], minutes: 15,
+      tip: "Recette Whole Cake Island. Quantités annoncées par les créateurs (huile à l'œil : 50 à 60 ml). 3 crevettes, 4 tranches d'encornet, 3 noix de Saint-Jacques. Étapes non détaillées, voir la vidéo. Source : instagram.com/reel/DX6_z9hOIOH/",
+      ingredients: [
+        ing("Crevettes décortiquées", 90, "g"), ing("Calamars", 100, "g"), ing("Noix de Saint-Jacques", 60, "g"), ing("Huile d'olive", 60, "ml"), ing("Ail", 4, "gousse"), ing("Poivre noir", 1, "pincee"), ing("Cayenne", 1, "pincee"), ing("Baguettes", 1, "piece")
+      ],
+      steps: [
+        "Étapes détaillées : voir la vidéo Whole Cake Island (lien dans l'astuce)."
+      ] },
+    { id: "d422", name: "Gaufres de Cindy Lou Who", tags: ["anime", "grinch", "dessert", "gouter", "vegetarien"], minutes: 30,
+      tip: "Recette Whole Cake Island, quantités annoncées (pour 14 grandes gaufres). Préparation de la pâte non détaillée dans la légende, voir la vidéo. Source : instagram.com/reel/DDchiemAj1U/",
+      ingredients: [
+        ing("Œufs", 3, "piece"), ing("Sucre", 50, "g"), ing("Arôme de vanille", 5, "ml"), ing("Beurre", 100, "g"), ing("Farine", 500, "g"), ing("Lait", 500, "ml"), ing("Sirop d'érable", 100, "ml")
+      ],
+      steps: [
+        "Cuire au gaufrier sans trop remplir les empreintes : tester d'abord avec une première gaufre pour voir comment la pâte s'étale.",
+        "Pour des gaufres plus moelleuses, réduire le temps de cuisson.",
+        "Servir chaudes ou tièdes avec du sirop d'érable ou une garniture au choix.",
+        "Préparation de la pâte non détaillée dans la légende : voir la vidéo Whole Cake Island (lien dans l'astuce)."
+      ] },
+    { id: "d423", name: "Taiyaki de Gran Torino", tags: ["anime", "mha", "dessert", "gouter", "rapide", "vegetarien"], minutes: 25,
+      tip: "Recette Whole Cake Island. Quantités annoncées par les créateurs (avec 1 g de sel dans la légende). Étapes non détaillées, voir la vidéo. Source : instagram.com/reel/DATplNSgzpC/",
+      ingredients: [
+        ing("Farine", 90, "g"), ing("Fécule de maïs", 10, "g"), ing("Bicarbonate alimentaire", 2, "g"), ing("Levure chimique", 4, "g"), ing("Œufs", 1, "piece"), ing("Lait", 130, "ml"), ing("Huile de tournesol", 15, "ml"), ing("Sucre", 20, "g")
+      ],
+      steps: [
+        "Étapes détaillées : voir la vidéo Whole Cake Island (lien dans l'astuce)."
+      ] },
+    { id: "d424", name: "Beignets frits kakiage", tags: ["anime", "demonslayer", "proteines"], minutes: 30,
+      tip: "Recette Whole Cake Island, pour accompagner les soba de Rengoku. Quantités annoncées (10 crevettes). Étapes non détaillées, voir la vidéo. Légumes variables, prudence en coupant la patate douce. Source : instagram.com/reel/C_ipjudMdPQ/",
+      ingredients: [
+        ing("Fécule de pomme de terre", 20, "g"), ing("Mélange pour tempura", 120, "g"), ing("Crevettes décortiquées", 200, "g"), ing("Patates douces", 60, "g"), ing("Carottes", 60, "g"), ing("Haricots verts surgelés", 80, "g"), ing("Oignons", 0.5, "piece"), ing("Courge kabocha", 60, "g"), ing("Huile de tournesol", 500, "ml")
+      ],
+      steps: [
+        "Étapes détaillées : voir la vidéo Whole Cake Island (lien dans l'astuce)."
+      ] },
+    { id: "d425", name: "Spaghetti et boulettes de viande", tags: ["anime", "grinch", "proteines"], minutes: 50,
+      tip: "Recette Whole Cake Island. Quantités annoncées par les créateurs (1/3 c. à café de poivre, 1/2 c. à café de sucre et 6 g de sel dans la légende). Étapes non détaillées, voir la vidéo. Source : instagram.com/reel/DEAAnq2gUNr/",
+      ingredients: [
+        ing("Viande hachée de bœuf", 400, "g"), ing("Œufs", 1, "piece"), ing("Origan", 1, "g"), ing("Poivre noir", 1, "pincee"), ing("Parmesan râpé", 20, "g"), ing("Chapelure", 60, "g"), ing("Oignons", 1, "piece"), ing("Ail", 3, "gousse"), ing("Huile d'olive", 20, "ml"), ing("Coulis de tomate", 400, "ml"), ing("Basilic frais", 1, "bouquet"), ing("Sucre", 2, "g"), ing("Pâtes", 500, "g")
+      ],
+      steps: [
+        "Étapes détaillées : voir la vidéo Whole Cake Island (lien dans l'astuce)."
+      ] },
+    { id: "d426", name: "Mitarashi dango de Tobi", tags: ["anime", "naruto", "dessert", "gouter", "rapide", "vegetarien"], minutes: 30,
+      tip: "Recette Whole Cake Island, quantités annoncées (pour 4 brochettes ; sauce au dosage simple, le double testé était excessif). Alternative : 130 g de dangoko prête à l'emploi. Étapes non détaillées, voir la vidéo. Source : instagram.com/reel/C_S_To6s8co/",
+      ingredients: [
+        ing("Farine de riz gluant", 80, "g"), ing("Farine de riz", 50, "g"), ing("Sucre", 30, "g"), ing("Mirin sans alcool", 15, "ml"), ing("Sauce soja", 15, "ml"), ing("Fécule de pomme de terre", 10, "g")
+      ],
+      steps: [
+        "Étapes détaillées : voir la vidéo Whole Cake Island (lien dans l'astuce)."
+      ] },
+    { id: "d427", name: "Bento d'Umi", tags: ["anime", "ghibli", "proteines"], minutes: 40,
+      tip: "Recette Whole Cake Island, quantités annoncées pour 1 bento. Étapes non détaillées dans la légende, voir la vidéo. Source : instagram.com/reel/C_Dk9BzMiyR/",
+      ingredients: [
+        ing("Épinards surgelés", 200, "g"), ing("Graines de sésame", 25, "g"), ing("Sauce soja", 18, "ml"), ing("Sucre", 10, "g"), ing("Œufs", 2, "piece"), ing("Sauce soja claire", 5, "ml"), ing("Huile de tournesol", 5, "ml"), ing("Flocons de bonite (katsuobushi)", 5, "g"), ing("Saucisses de Strasbourg", 1, "piece"), ing("Umeboshi", 1, "piece"), ing("Riz", 100, "g")
+      ],
+      steps: [
+        "Étapes détaillées : voir la vidéo Whole Cake Island (lien dans l'astuce)."
+      ] },
+    { id: "d428", name: "Mochi à la pomme de terre de Zenitsu", tags: ["anime", "demonslayer", "rapide", "gouter", "vegetarien"], minutes: 25,
+      tip: "Recette Whole Cake Island. Mochi sucré-salé, meilleur chaud. Cuisson possible en deux fois (beurre et sauce divisés en deux), +10 g de fécule si les pommes de terre cuisent à l'eau. Étapes non détaillées, voir la vidéo. Source : instagram.com/reel/DRm5Tj7jF_H/",
+      ingredients: [
+        ing("Pommes de terre", 350, "g"), ing("Fécule de pomme de terre", 30, "g"), ing("Lait", 15, "ml"), ing("Beurre", 20, "g"), ing("Sauce soja claire", 30, "ml"), ing("Sucre", 15, "g"), ing("Mirin sans alcool", 15, "ml")
+      ],
+      steps: [
+        "Étapes détaillées : voir la vidéo Whole Cake Island (lien dans l'astuce)."
+      ] },
+    { id: "d429", name: "Petits pains à la viande de Hinata", tags: ["anime", "haikyuu", "proteines"], minutes: 75,
+      tip: "Recette Whole Cake Island, quantités annoncées (pour 8 pains à la vapeur). Levure sèche active : l'activer 10 minutes dans l'eau tiède. Étapes détaillées dans la légende, voir la vidéo. Source : instagram.com/reel/C7ZseCksfQy/",
+      ingredients: [
+        ing("Farine", 360, "g"), ing("Levure boulangère", 4, "g"), ing("Sucre", 25, "g"), ing("Levure chimique", 4, "g"), ing("Huile de tournesol", 30, "ml"), ing("Viande hachée de porc", 250, "g"), ing("Oignons verts", 3, "piece"), ing("Poivre noir", 1, "pincee"), ing("Huile de sésame", 15, "ml"), ing("Sauce soja", 30, "ml"), ing("Fécule de maïs", 20, "g"), ing("Gingembre", 1, "piece"), ing("Champignons shiitake séchés", 12, "g")
+      ],
+      steps: [
+        "Mélanger la farine, la levure instantanée, le sucre, la levure chimique et le sel, puis ajouter l'eau tiède et l'huile pour former une pâte. Avec de la levure sèche active, l'activer d'abord 10 minutes dans l'eau tiède, pas chaude.",
+        "Laisser la pâte gonfler au minimum 45 minutes dans un endroit tiède, jusqu'à doubler de volume (astuce : saladier dans le four éteint, à côté d'une casserole d'eau bouillante).",
+        "Préparer la farce avec la viande hachée, les oignons verts, le sucre, le poivre, l'huile de sésame, la sauce soja, la fécule, le gingembre râpé, les shiitake réhydratés et un peu de leur eau de trempage.",
+        "Former les buns, les déposer sur des carrés de papier cuisson dans le panier vapeur posé sur une casserole d'eau chaude, feu éteint, et laisser gonfler 20 minutes.",
+        "Allumer le feu et compter 20 minutes de cuisson dès l'ébullition.",
+        "Laisser tiédir 5 minutes à couvert avant de servir."
+      ] },
+    { id: "d430", name: "Zaru soba de Shoto", tags: ["anime", "mha", "rapide", "pas-cher"], minutes: 20,
+      tip: "Recette Whole Cake Island, pour 2 personnes, quantités passées pour 5. Étapes non détaillées dans la légende, voir la vidéo. Source : instagram.com/reel/C-TDvDxAAUP/",
+      ingredients: [
+        ing("Nouilles soba", 500, "g"), ing("Nori", 10, "g"), ing("Oignons verts", 3, "piece"), ing("Wasabi", 10, "g"), ing("Mentsuyu", 175, "ml")
+      ],
+      steps: [
+        "Étapes détaillées : voir la vidéo Whole Cake Island (lien dans l'astuce)."
+      ] },
+    { id: "d431", name: "Choux à la crème de Mash", tags: ["anime", "mashle", "dessert", "gouter", "vegetarien"], minutes: 45,
+      tip: "Recette Whole Cake Island. Quantités annoncées par les créateurs (100 à 125 g d'œufs, soit 2 à 2,5 œufs). Étapes non détaillées dans la légende, voir la vidéo. Source : instagram.com/reel/CgmvtOKDIeO/",
+      ingredients: [
+        ing("Beurre", 50, "g"), ing("Sucre", 10, "g"), ing("Farine", 75, "g"), ing("Œufs", 2.5, "piece"), ing("Crème liquide 35 %", 300, "ml"), ing("Mascarpone", 100, "g"), ing("Sucre glace", 30, "g"), ing("Arôme de vanille", 5, "ml")
+      ],
+      steps: [
+        "Étapes détaillées : voir la vidéo Whole Cake Island (lien dans l'astuce)."
+      ] },
+    { id: "d432", name: "Stew de Kieffrey", tags: ["anime", "witchhat", "proteines"], minutes: 45,
+      tip: "Recette Whole Cake Island, pour 2-3 personnes, quantités passées pour 5. Variante vegan : plus d'huile et de champignons, bouillon de légumes, crème végétale. Étapes non détaillées, voir la vidéo. Source : instagram.com/reel/DYpWF9YO2HB/",
+      ingredients: [
+        ing("Filets de poulet", 300, "g"), ing("Carottes", 250, "g"), ing("Oignons", 2, "piece"), ing("Champignons de Paris", 300, "g"), ing("Beurre", 20, "g"), ing("Huile d'olive", 20, "ml"), ing("Farine", 50, "g"), ing("Bouquet garni", 2, "piece"), ing("Poivre noir", 1, "pincee"), ing("Bouillon cube", 2, "piece"), ing("Crème liquide 35 %", 250, "ml")
+      ],
+      steps: [
+        "Étapes détaillées : voir la vidéo Whole Cake Island (lien dans l'astuce)."
+      ] },
+    { id: "d433", name: "Gratin de pain", tags: ["anime", "animalcrossing", "proteines"], minutes: 90,
+      tip: "Recette Whole Cake Island. Quantités annoncées par les créateurs (pour 1 gratin ; pain maison ou 1 boule de pain du commerce). Étapes du pain dans la légende ; sauce et montage : voir la vidéo. Source : instagram.com/reel/DBWh2DqgmnQ/",
+      ingredients: [
+        ing("Oignons", 0.5, "piece"), ing("Huile d'olive", 20, "ml"), ing("Pavés de saumon", 100, "g"), ing("Champignons de Paris", 100, "g"), ing("Épinards frais", 100, "g"), ing("Beurre", 20, "g"), ing("Farine", 275, "g"), ing("Lait", 400, "ml"), ing("Poivre noir", 1, "pincee"), ing("Mozzarella", 1, "piece"), ing("Levure boulangère", 4, "g"), ing("Sucre", 30, "g"), ing("Lait en poudre", 20, "g"), ing("Huile de tournesol", 30, "ml"), ing("Œufs", 1, "piece")
+      ],
+      steps: [
+        "Pain : mélanger la farine (250 g), le sucre, le sel et la levure sans que sucre et sel se touchent, ajouter l'eau tiède (pas chaude) et former une pâte.",
+        "Pétrir 5 minutes, ajouter l'huile et pétrir encore 2 minutes.",
+        "Couvrir et laisser doubler de volume au tiède (45 min à 1 h 30).",
+        "Dégazer, former une boule, la poser sur une plaque, couvrir et laisser à nouveau doubler (30 min à 1 h).",
+        "Dorer au jaune d'œuf battu, entailler une croix sur le dessus et entourer la pâte d'un cercle en aluminium ou en acier pour éviter qu'elle s'étale.",
+        "Cuire une vingtaine de minutes à 170 °C.",
+        "Sauce blanche et montage du gratin : étapes non détaillées dans la légende, voir la vidéo Whole Cake Island (lien dans l'astuce)."
+      ] },
+    { id: "d434", name: "Cookies Halloween", tags: ["anime", "animalcrossing", "dessert", "gouter", "halloween", "avance"], minutes: 60,
+      tip: "Recette Whole Cake Island, quantités annoncées par les créateurs. Pâte à reposer 2 h au frigo (pas au congélateur). Glaçage : lait ajouté peu à peu. Chocolat noir du décor : quantité à l'œil. Source : instagram.com/reel/DBjZTpLMD5k/",
+      ingredients: [
+        ing("Farine", 270, "g"), ing("Levure chimique", 2, "g"), ing("Beurre", 125, "g"), ing("Sucre", 100, "g"), ing("Œufs", 1, "piece"), ing("Arôme de vanille", 5, "ml"), ing("Poudre de cacao non sucrée", 25, "g"), ing("Sucre glace", 65, "g"), ing("Lait", 15, "ml"), ing("Colorant alimentaire", 1, "pot"), ing("Chocolat pâtissier", 50, "g")
+      ],
+      steps: [
+        "Laisser reposer la pâte 2 h au frigo (pas au congélateur).",
+        "Glaçage : ajouter le lait progressivement au sucre glace jusqu'à une consistance liquide mais pas trop, facile à pocher sans trop couler ; ajuster avec plus de lait ou de sucre si besoin.",
+        "Étapes détaillées (pâte, cuisson, décor) : voir la vidéo Whole Cake Island (lien dans l'astuce)."
+      ] },
+    { id: "d435", name: "Potage de carottes", tags: ["anime", "animalcrossing", "soupe", "vegetarien", "pas-cher"], minutes: 35,
+      tip: "Recette Whole Cake Island, quantités annoncées par les créateurs (4 carottes = 320 g). Étapes non détaillées dans la légende, voir la vidéo. Source : https://www.instagram.com/reel/DI1dLoRgrEz/",
+      ingredients: [
+        ing("Carottes", 320, "g"), ing("Oignons", 1, "piece"), ing("Beurre", 20, "g"), ing("Huile d'olive", 30, "ml"), ing("Farine", 5, "g"), ing("Crème liquide 35 %", 40, "ml"), ing("Poivre noir", 1, "pincee"), ing("Ciboulette", 1, "bouquet")
+      ],
+      steps: [
+        "Étapes détaillées : voir la vidéo Whole Cake Island (lien dans l'astuce)."
+      ] },
+    { id: "d436", name: "Pomme au four au beurre", tags: ["anime", "zelda", "dessert", "gouter", "vegetarien"], minutes: 70,
+      tip: "Recette Whole Cake Island, quantités annoncées par les créateurs. Cuire 45 min à 1 h à 180 °C (35 min dans la vidéo pour garder la couleur rouge). Reste des étapes non détaillé, voir la vidéo. Source : instagram.com/reel/DC9kifFgyD1/",
+      ingredients: [
+        ing("Pommes", 3, "piece"), ing("Cassonade", 15, "g"), ing("Fleur de sel", 1, "pincee"), ing("Noix", 15, "g"), ing("Beurre", 15, "g"), ing("Crème liquide 35 %", 100, "ml"), ing("Sucre glace", 10, "g")
+      ],
+      steps: [
+        "Préchauffer le four à 180 °C et cuire les pommes 45 minutes à 1 heure.",
+        "Un peu d'eau au fond du plat accélère la cuisson, mais les pommes seront plissées.",
+        "Étapes détaillées (garniture, beurre, chantilly) : voir la vidéo Whole Cake Island (lien dans l'astuce)."
+      ] },
+    { id: "d437", name: "Bûche à la chantilly", tags: ["anime", "animalcrossing", "dessert", "noel", "avance"], minutes: 50,
+      tip: "Recette Whole Cake Island, quantités annoncées par les créateurs. Décor (fraises au miel, plaque chocolat blanc-praliné) : quantités à l'œil. Étapes non détaillées (recette détaillée dans les commentaires), voir la vidéo. Source : instagram.com/reel/DhU1RJeBm4V/",
+      ingredients: [
+        ing("Œufs", 5, "piece"), ing("Sucre", 100, "g"), ing("Vinaigre blanc", 5, "ml"), ing("Huile de tournesol", 35, "ml"), ing("Farine", 95, "g"), ing("Gousse de vanille", 1, "piece"), ing("Crème liquide 35 %", 510, "ml"), ing("Mascarpone", 150, "g"), ing("Sucre glace", 50, "g"), ing("Chocolat blanc", 200, "g"), ing("Praliné", 50, "g"), ing("Fraises", 250, "g"), ing("Miel", 20, "g")
+      ],
+      steps: [
+        "Étapes détaillées : voir la vidéo Whole Cake Island (lien dans l'astuce)."
+      ] },
+    { id: "d438", name: "Bûche de Noël au matcha", tags: ["anime", "animalcrossing", "dessert", "noel", "avance"], minutes: 50,
+      tip: "Recette Whole Cake Island, quantités annoncées par les créateurs. Biscuit : 20 à 25 min à 160 °C. Reste des étapes non détaillé dans la légende, voir la vidéo. Source : instagram.com/reel/DD5Hzq7A7dW/",
+      ingredients: [
+        ing("Œufs", 5, "piece"), ing("Sucre", 80, "g"), ing("Vinaigre blanc", 5, "ml"), ing("Huile de tournesol", 35, "ml"), ing("Farine", 80, "g"), ing("Matcha", 18, "g"), ing("Crème liquide 35 %", 300, "ml"), ing("Mascarpone", 200, "g"), ing("Arôme de vanille", 5, "ml"), ing("Pâte de haricots rouges sucrée", 150, "g"), ing("Chocolat blanc", 180, "g")
+      ],
+      steps: [
+        "Cuire le biscuit 20 à 25 minutes à 160 °C.",
+        "Étapes détaillées (crème azuki, ganache, montage) : voir la vidéo Whole Cake Island (lien dans l'astuce)."
+      ] },
+    { id: "d439", name: "Anchois à l'ail (ajillo)", tags: ["anime", "animalcrossing", "rapide", "pas-cher"], minutes: 15,
+      tip: "Recette Whole Cake Island, quantités annoncées par les créateurs. Herbe au choix : thym, estragon, romarin ou origan. Étapes non détaillées dans la légende, voir la vidéo. Source : instagram.com/reel/DZP6pasuwNn/",
+      ingredients: [
+        ing("Huile d'olive", 60, "ml"), ing("Thym frais", 1, "bouquet"), ing("Ail", 4, "gousse"), ing("Cayenne", 1, "pincee"), ing("Filets d'anchois", 6, "piece")
+      ],
+      steps: [
+        "Ajouter éventuellement un filet de vinaigre ou de citron en fin de cuisson.",
+        "Étapes détaillées : voir la vidéo Whole Cake Island (lien dans l'astuce)."
+      ] },
+    { id: "d440", name: "Velouté de cœur", tags: ["anime", "zelda", "soupe", "rapide", "vegetarien"], minutes: 15,
+      tip: "Recette Whole Cake Island, quantités à l'œil (non mesurées), à ajuster pour le visuel du jeu. Yaourt aromatisé plutôt que lait. Étapes non détaillées dans la légende, voir la vidéo. Source : instagram.com/reel/DePUDsjOmuz/",
+      ingredients: [
+        ing("Pastèque", 400, "g"), ing("Fruit du dragon", 200, "g"), ing("Radis", 3, "piece"), ing("Crème liquide 35 %", 200, "ml"), ing("Yaourt aromatisé", 200, "g"), ing("Citron", 1, "piece"), ing("Miel", 20, "g")
+      ],
+      steps: [
+        "Étapes détaillées : voir la vidéo Whole Cake Island (lien dans l'astuce)."
+      ] },
+    { id: "d441", name: "Thon « empoisonné » de Nami", tags: ["anime", "onepiece", "rapide", "proteines"], minutes: 20,
+      tip: "Recette Whole Cake Island, quantités annoncées par les créateurs. Sortir le thon 30 min avant, cuire en gardant le cœur rosé. Sauce soja optionnelle. Reste des étapes non détaillé, voir la vidéo. Source : instagram.com/reel/DadRY8luN-0/",
+      ingredients: [
+        ing("Thon frais", 500, "g"), ing("Ail", 1, "gousse"), ing("Gingembre", 1, "piece"), ing("Huile d'olive", 45, "ml"), ing("Poivre noir", 1, "pincee"), ing("Coriandre fraîche", 1, "bouquet"), ing("Coriandre en poudre", 2, "g"), ing("Sauce soja", 15, "ml")
+      ],
+      steps: [
+        "Sortir le thon du frigo 30 minutes avant cuisson ; s'il est surgelé, le laisser entièrement décongeler.",
+        "Cuire les steaks épais 3 minutes par face en gardant le centre légèrement rosé, puis 20 secondes par face pour griller le mélange ail-gingembre.",
+        "Réduire le temps de cuisson pour des tranches plus fines.",
+        "Étapes détaillées : voir la vidéo Whole Cake Island (lien dans l'astuce)."
+      ] },
+    { id: "d442", name: "Poke bowl", tags: ["anime", "animalcrossing", "bowl", "rapide", "proteines"], minutes: 25,
+      tip: "Recette Whole Cake Island, pour 1 personne, quantités passées pour 5. Saumon congelé 24 à 48 h avant. Variantes : vinaigre de riz, gingembre, miel. Étapes non détaillées dans la légende, voir la vidéo. Source : instagram.com/reel/C76x0YrNhnz/",
+      ingredients: [
+        ing("Riz", 400, "g"), ing("Pavés de saumon", 500, "g"), ing("Avocat", 3, "piece"), ing("Tomates cerises", 250, "g"), ing("Oignons rouges", 2, "piece"), ing("Concombre", 1, "piece"), ing("Sauce soja claire", 150, "ml"), ing("Huile de sésame", 25, "ml"), ing("Poivre noir", 1, "pincee")
+      ],
+      steps: [
+        "Étapes détaillées : voir la vidéo Whole Cake Island (lien dans l'astuce)."
+      ] },
+    { id: "d443", name: "Chiffon cake de Muta", tags: ["anime", "ghibli", "dessert", "gouter", "vegetarien"], minutes: 75,
+      tip: "Recette Whole Cake Island, quantités annoncées pour un moule à chiffon cake de 25/26 cm. 7 gros œufs (ou 8 s'ils font moins de 50 g). Ne pas graisser le moule, refroidir à l'envers. Étapes non détaillées, voir la vidéo. Source : instagram.com/reel/DJwreFCCXzX/",
+      ingredients: [
+        ing("Œufs", 7, "piece"), ing("Sucre", 280, "g"), ing("Farine", 265, "g"), ing("Levure chimique", 1, "sachet"), ing("Arôme de vanille", 5, "ml"), ing("Huile de tournesol", 125, "ml"), ing("Vinaigre blanc", 5, "ml")
+      ],
+      steps: [
+        "Cuire 50 à 55 minutes à 170 °C pour un moule de 25 cm ; vérifier la cuisson avec un pic en bois, qui doit ressortir sec.",
+        "Ne pas graisser le moule : la pâte doit coller aux parois pour garder le moelleux et le côté aéré.",
+        "Laisser refroidir le gâteau à l'envers ; sans moule à pieds, poser les extrémités du moule sur des verres de même hauteur.",
+        "Pour un moule plus petit, réduire le nombre d'œufs et adapter le reste, avec un temps de cuisson inférieur.",
+        "Étapes détaillées de la pâte : voir la vidéo Whole Cake Island (lien dans l'astuce)."
+      ] },
+    { id: "d444", name: "Pad thaï d'Itsuomi", tags: ["anime", "signofaffection", "proteines"], minutes: 35,
+      tip: "Recette Whole Cake Island, pour 1 portion, quantités passées pour 5. Substituts : vergeoise, radis jaune sucré, oignons verts. Étapes de cuisson non détaillées, voir la vidéo. Source : instagram.com/reel/DAgO2nkgF30/",
+      ingredients: [
+        ing("Sucre de palme", 125, "g"), ing("Pâte de tamarin", 300, "g"), ing("Sauce poisson", 150, "ml"), ing("Huile de tournesol", 225, "ml"), ing("Tofu", 250, "g"), ing("Crevettes décortiquées", 300, "g"), ing("Échalote", 2, "piece"), ing("Ail", 10, "gousse"), ing("Crevettes séchées", 50, "g"), ing("Radis thaïlandais sucré", 50, "g"), ing("Nouilles de riz plates", 500, "g"), ing("Œufs", 5, "piece"), ing("Pousses de soja", 500, "g"), ing("Oignons verts", 10, "piece"), ing("Cacahuètes", 100, "g"), ing("Citron vert", 2, "piece"), ing("Piment en paillettes", 1, "pincee")
+      ],
+      steps: [
+        "Préparer la sauce en mélangeant le sucre de palme, la pâte de tamarin, un peu d'eau et la sauce poisson.",
+        "Verser d'abord les 2/3 de la sauce sur les nouilles et goûter, puis ajouter le reste si le sucre ou le tamarin manquent.",
+        "Ajouter au besoin 1 c. à soupe d'eau ou d'huile en cours de cuisson.",
+        "Étapes de cuisson non détaillées dans la légende : voir la vidéo Whole Cake Island (lien dans l'astuce)."
+      ] },
+    { id: "d445", name: "Stollen de François", tags: ["anime", "drstone", "noel", "dessert", "gouter", "vegetarien"], minutes: 120,
+      tip: "Recette Whole Cake Island, quantités annoncées par les créateurs. Version au lait de vache ; massepain optionnel. Badigeonner de beurre fondu, sucre et sucre glace après cuisson. Étapes non détaillées, voir la vidéo. Source : instagram.com/reel/DFqN32NgJUX/",
+      ingredients: [
+        ing("Farine", 300, "g"), ing("Sucre", 100, "g"), ing("Levure boulangère", 1, "sachet"), ing("Cannelle", 1.5, "g"), ing("Cardamome", 0.5, "g"), ing("Noix de muscade", 0.5, "g"), ing("Œufs", 1, "piece"), ing("Gousse de vanille", 1, "piece"), ing("Lait", 70, "ml"), ing("Beurre", 130, "g"), ing("Raisins secs", 50, "g"), ing("Oranges confites", 35, "g"), ing("Bigarreaux confits", 35, "g"), ing("Amandes", 50, "g"), ing("Poudre d'amandes", 50, "g"), ing("Oranges", 1, "piece"), ing("Sucre glace", 100, "g")
+      ],
+      steps: [
+        "Mélanger la levure au lait tiède (pas chaud au doigt). Si c'est de la levure sèche active, l'activer d'abord 10 minutes dans le lait tiède.",
+        "Pétrissage, pousse et cuisson : étapes non détaillées dans la légende, voir la vidéo Whole Cake Island (lien dans l'astuce).",
+        "À la sortie du four, badigeonner généreusement les stollen de beurre fondu, puis ajouter le sucre semoule et le sucre glace sur toute la surface, même le dessous.",
+        "Laisser refroidir avant de déguster. Optionnel : ajouter un boudin de massepain."
+      ] },
+    { id: "d446", name: "Cupcakes Ekubo", tags: ["anime", "mobpsycho", "dessert", "gouter", "vegetarien"], minutes: 45,
+      tip: "Recette Whole Cake Island, quantités annoncées par les créateurs (décors au chocolat à l'œil). Étapes non détaillées dans la légende, voir la vidéo. Source : instagram.com/reel/DBw2HfbAniO/",
+      ingredients: [
+        ing("Chocolat blanc", 250, "g"), ing("Crème liquide 35 %", 200, "ml"), ing("Chocolat pâtissier", 50, "g"), ing("Colorant alimentaire", 1, "pot"), ing("Farine", 100, "g"), ing("Arôme de vanille", 2.5, "ml"), ing("Sucre", 60, "g"), ing("Œufs", 1, "piece"), ing("Huile de tournesol", 50, "ml"), ing("Yaourt nature", 70, "g"), ing("Levure chimique", 1, "sachet"), ing("Coulis de fruits rouges", 50, "ml")
+      ],
+      steps: [
+        "Étapes détaillées : voir la vidéo Whole Cake Island (lien dans l'astuce)."
+      ] },
+    { id: "d447", name: "Ebi furai et sauce tartare de Margaret Macaron", tags: ["anime", "mashle", "proteines"], minutes: 45,
+      tip: "Recette Whole Cake Island, quantités annoncées pour 8 grosses crevettes (farine, panko et huile à l'œil). Double panure pour des crevettes bien droites. Étapes non détaillées, voir la vidéo. Source : instagram.com/reel/C84x3DBMY2e/",
+      ingredients: [
+        ing("Crevettes décortiquées", 200, "g"), ing("Farine", 50, "g"), ing("Chapelure panko", 80, "g"), ing("Œufs", 3, "piece"), ing("Poivre noir", 1, "pincee"), ing("Huile de tournesol", 500, "ml"), ing("Mayonnaise", 80, "g"), ing("Oignons", 1, "piece"), ing("Cornichons", 3, "piece"), ing("Citron", 1, "piece"), ing("Ketchup", 5, "ml"), ing("Persil frais", 1, "bouquet"), ing("Sucre", 1, "pincee")
+      ],
+      steps: [
+        "Décortiquer les crevettes en gardant l'extrémité de la queue, bien racler les queues pour retirer l'excédent d'eau et faire des entailles légères sur le ventre sans les couper ni les déformer.",
+        "Paner les crevettes avec la farine, l'œuf battu et le panko, en double panure pour qu'elles restent bien droites, puis les faire frire dans l'huile de friture.",
+        "Préparer la sauce tartare : hacher les œufs durs et mélanger avec la mayonnaise, l'oignon ciselé, les cornichons hachés, le citron, le ketchup, le persil, le sel, le poivre et le sucre.",
+        "Pour adoucir l'oignon, le laisser tremper 30 minutes dans l'eau après l'avoir ciselé, puis bien l'égoutter.",
+        "Étapes de cuisson détaillées : voir la vidéo Whole Cake Island (lien dans l'astuce)."
+      ] },
+    { id: "d448", name: "Spaghetti alla puttanesca de Tonio Trussardi", tags: ["anime", "jojo", "rapide", "pas-cher"], minutes: 25,
+      tip: "Recette Whole Cake Island, pour 2 personnes, quantités passées pour 5. Câpres en option : Tonio n'en met pas. Étapes non détaillées dans la légende, voir la vidéo. Source : instagram.com/reel/C9xj-S6AMye/",
+      ingredients: [
+        ing("Pâtes", 500, "g"), ing("Huile d'olive", 75, "ml"), ing("Filets d'anchois", 5, "piece"), ing("Piment séché", 3, "piece"), ing("Ail", 5, "gousse"), ing("Câpres", 25, "g"), ing("Tomates cerises", 500, "g"), ing("Coulis de tomate", 500, "ml"), ing("Olives noires dénoyautées", 1, "boite"), ing("Persil frais", 1, "bouquet"), ing("Poivre noir", 1, "pincee"), ing("Sucre", 1, "pincee"), ing("Parmesan râpé", 100, "g")
+      ],
+      steps: [
+        "Peler les tomates cerises : les plonger 2 à 3 minutes dans de l'eau bouillante éteinte, puis dans l'eau glacée ; la peau se retire facilement.",
+        "Étapes de cuisson non détaillées dans la légende : voir la vidéo Whole Cake Island (lien dans l'astuce).",
+        "Servir avec du parmesan et, si tu veux, des câpres (Tonio n'en met pas)."
+      ] },
+    { id: "d449", name: "Pudding à la banane de Joseph Joestar", tags: ["anime", "jojo", "dessert", "gouter", "vegetarien"], minutes: 45,
+      tip: "Recette Whole Cake Island, quantités annoncées par les créateurs (morceaux de chocolat à l'œil). Étapes non détaillées dans la légende, voir la vidéo. Source : instagram.com/reel/C6_v2YrszNw/",
+      ingredients: [
+        ing("Bananes", 1, "piece"), ing("Pain de mie", 1, "paquet"), ing("Lait", 250, "ml"), ing("Œufs", 2, "piece"), ing("Sucre", 15, "g"), ing("Arôme de vanille", 5, "ml"), ing("Pépites de chocolat", 50, "g")
+      ],
+      steps: [
+        "Étapes détaillées : voir la vidéo Whole Cake Island (lien dans l'astuce)."
+      ] },
+    { id: "d450", name: "Daikon mijoté au miso", tags: ["anime", "demonslayer", "vegetarien", "pas-cher"], minutes: 45,
+      tip: "Recette Whole Cake Island, quantités annoncées par les créateurs. Daikon : 12 cm, soit 3 tranches de 4 cm. Dashi de kombu à préparer à l'avance. Étapes non détaillées dans la légende, voir la vidéo. Source : instagram.com/reel/C9aBDkZsv8S/",
+      ingredients: [
+        ing("Daikon", 500, "g"), ing("Algue kombu", 6, "g"), ing("Sauce soja", 30, "ml"), ing("Miso", 30, "g"), ing("Mirin sans alcool", 15, "ml"), ing("Sucre", 15, "g")
+      ],
+      steps: [
+        "Préparer le dashi de kombu : laisser reposer le kombu dans l'eau au frigo une nuit ou quelques heures avant de chauffer.",
+        "Chauffer à feu minimum en surveillant et retirer le kombu avant l'ébullition : bouilli, il lâche son amertume et rate le dashi.",
+        "Mélanger 4 c. à soupe du bouillon de cuisson du daikon avec le miso, le mirin et le sucre pour faire la sauce miso.",
+        "Précuire le daikon dans l'eau de rinçage de riz ; étapes non détaillées dans la légende, voir la vidéo Whole Cake Island (lien dans l'astuce)."
+      ] },
+    { id: "d451", name: "Petits bonhommes en pain d'épice", tags: ["anime", "shrek", "dessert", "gouter", "noel", "vegetarien"], minutes: 45,
+      tip: "Recette Whole Cake Island, quantités annoncées par les créateurs. Même recette que Ptit Biscuit dans Shrek, à tremper dans un chocolat chaud. Étapes non détaillées dans la légende, voir la vidéo. Source : instagram.com/p/CX_x6GerQ0q/",
+      ingredients: [
+        ing("Beurre", 135, "g"), ing("Cassonade", 135, "g"), ing("Œufs", 1, "piece"), ing("Mélasse", 20, "g"), ing("Farine", 300, "g"), ing("Levure chimique", 1, "sachet"), ing("Cannelle", 3, "g"), ing("Gingembre en poudre", 3, "g"), ing("Clou de girofle", 0.5, "g"), ing("Noix de muscade", 0.5, "g")
+      ],
+      steps: [
+        "Étapes détaillées : voir la vidéo Whole Cake Island (lien dans l'astuce)."
       ] }
   ];
 
@@ -4718,7 +5457,7 @@
     return week;
   }
 
-  const STATE_VERSION = 31;
+  const STATE_VERSION = 32;
 
   function cloneDish(d) {
     return {
