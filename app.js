@@ -53,7 +53,7 @@
   // Illustrations (même style) pour les plats fournis et pour les rayons.
   const DISH_IMAGE_IDS = {};
   for (let n = 1; n <= 342; n++) DISH_IMAGE_IDS["d" + String(n).padStart(2, "0")] = true;
-  ["d343","d344","d345","d346","d347","d348","d349","d350","d351","d352","d353","d354","d355","d356","d357","d358","d359","d360","d361","d362","d363","d364","d365","d366","d367","d368","d369","d370","d371","d372","d373","d374","d375","d376","d377","d378","d379","d380","d381","d382","d383","d384","d385","d386","d387","d388","d389","d390","d391","d392","d393","d394","d395","d396","d397","d398","d399","d400","d401","d402","d403","d404","d405","d406","d407","d408","d409","d410","d411","d412","d413","d414","d415","d416","d417","d418","d419","d420","d421","d422","d423","d424","d425","d426","d427","d428","d429","d430","d431","d432","d433","d434","d435","d436","d437","d438","d439","d440","d441","d442","d443","d444","d445","d446","d447","d448","d449","d450","d451","d452","d453","d454","d455","d456","d457","d458","d459","d460","d461"].forEach(function (id) { DISH_IMAGE_IDS[id] = true; });
+  ["d343","d344","d345","d346","d347","d348","d349","d350","d351","d352","d353","d354","d355","d356","d357","d358","d359","d360","d361","d362","d363","d364","d365","d366","d367","d368","d369","d370","d371","d372","d373","d374","d375","d376","d377","d378","d379","d380","d381","d382","d383","d384","d385","d386","d387","d388","d389","d390","d391","d392","d393","d394","d395","d396","d397","d398","d399","d400","d401","d402","d403","d404","d405","d406","d407","d408","d409","d410","d411","d412","d413","d414","d415","d416","d417","d418","d419","d420","d421","d422","d423","d424","d425","d426","d427","d428","d429","d430","d431","d432","d433","d434","d435","d436","d437","d438","d439","d440","d441","d442","d443","d444","d445","d446","d447","d448","d449","d450","d451","d452","d453","d454","d455","d456","d457","d458","d459","d460","d461","d462","d463","d464","d465","d466","d467","d468","d469"].forEach(function (id) { DISH_IMAGE_IDS[id] = true; });
   ["d02","d03","d05","d07","d10","d15","d16","d17","d24","d45","d50","d53","d68","d69","d70","d77","d103","d166","d174","d201","d203","d205","d210"].forEach(function (id) { delete DISH_IMAGE_IDS[id]; });
   const PLACEHOLDER_IMAGE = "images/dishes/placeholder.webp";
   // Image de chaque ingrédient fourni (même ordre que /tmp/julu-img/ingredients.txt).
@@ -611,7 +611,17 @@
     "Sauce barbecue": "Épicerie",
     "Sauce fromagère": "Épicerie",
     "Skyr": "Crèmerie",
-    "Chocolat noir": "Épicerie"
+    "Chocolat noir": "Épicerie",
+    // Boissons maison
+    "Eau": "Épicerie",
+    "Badiane": "Épicerie",
+    "Bâton de cannelle": "Épicerie",
+    "Coriandre en grains": "Épicerie",
+    "Bicarbonate de soude": "Épicerie",
+    "Eau-de-vie": "Épicerie",
+    "Grenades": "Fruits et légumes",
+    "Noix vertes": "Fruits et légumes",
+    "Feuilles de cerise": "Fruits et légumes"
   };
 
   // Prix indicatifs (marques distributeur) pour l'unité utilisée dans les plats.
@@ -922,7 +932,17 @@
     "Sauce barbecue": 0.004,
     "Sauce fromagère": 0.006,
     "Skyr": 0.005,
-    "Chocolat noir": 0.012
+    "Chocolat noir": 0.012,
+    // Boissons maison
+    "Eau": 0.0002,
+    "Badiane": 0.10,
+    "Bâton de cannelle": 0.30,
+    "Coriandre en grains": 0.04,
+    "Bicarbonate de soude": 0.01,
+    "Eau-de-vie": 0.025,
+    "Grenades": 1.50,
+    "Noix vertes": 0.15,
+    "Feuilles de cerise": 0.005
   };
 
   // Produits de base présents dans le placard au départ.
@@ -5533,6 +5553,99 @@
         "Cuire les frites selon le paquet.",
         "Réchauffer les tortillas, puis les garnir de tenders, de frites, de cheddar et de sauce fromagère.",
         "Plier les tortillas et les griller 3 à 4 minutes de chaque côté à la poêle, jusqu'à ce qu'elles soient dorées et croustillantes."
+      ] },
+    { id: "d462", name: "Cola maison", tags: ["boisson", "avance", "vegetarien", "pas-cher"], minutes: 45,
+      tip: "Sirop façon Happy Cook, à allonger d'eau gazeuse ou de limonade : environ 10 verres. Le sirop se garde 1 mois au frais. Moins sucré qu'un soda du commerce, avec plus de saveur. Source : facebook.com/reel/1200526289008107/",
+      ingredients: [
+        ing("Cassonade", 30, "g"), ing("Eau", 150, "ml"), ing("Oranges", 2, "piece"), ing("Citron", 1, "piece"), ing("Citron vert", 1, "piece"), ing("Badiane", 1, "piece"), ing("Coriandre en grains", 1, "g"), ing("Poivre noir", 1, "g"), ing("Bâton de cannelle", 1, "piece"), ing("Noix de muscade", 1, "g"), ing("Eau gazeuse", 1000, "ml")
+      ],
+      steps: [
+        "Faire un caramel à sec avec la cassonade dans une casserole.",
+        "Quand il a pris une belle couleur, verser l'eau et laisser réduire 5 minutes.",
+        "Ajouter les zestes d'orange, de citron et de citron vert, le bâton de cannelle, la badiane, la coriandre et le poivre. Laisser réduire une quinzaine de minutes.",
+        "Ajouter les quartiers d'agrumes et la noix de muscade râpée, puis laisser encore réduire 15 minutes.",
+        "Filtrer au chinois en pressant bien à la cuillère pour récupérer tout le sirop.",
+        "Laisser refroidir, mettre en bouteille et garder au frais. Servir sur glaçons, allongé d'eau gazeuse ou de limonade."
+      ] },
+    { id: "d463", name: "Sirop de grenadine maison", tags: ["boisson", "avance", "vegetarien", "pas-cher"], minutes: 40,
+      tip: "Environ 60 cl de sirop (≈ 12 verres), à diluer avec 4 à 5 fois son volume d'eau ou d'eau gazeuse. Sans colorant, se garde plusieurs semaines au frais. Source : cuisineculinaire.com/sirop-de-grenadine-maison-sirop-de-grenade",
+      ingredients: [
+        ing("Grenades", 3, "piece"), ing("Sucre", 250, "g"), ing("Citron", 1, "piece")
+      ],
+      steps: [
+        "Égrener les grenades, mixer les grains au blender, puis filtrer à la passoire fine pour récupérer environ 500 ml de jus.",
+        "Verser le jus dans une casserole à fond épais avec le sucre et le jus du citron.",
+        "Porter à ébullition, puis baisser le feu et laisser cuire environ 30 minutes en remuant de temps en temps, jusqu'à consistance de sirop.",
+        "Écumer, laisser refroidir, puis verser dans une bouteille propre et garder au frais."
+      ] },
+    { id: "d464", name: "Sirop de menthe maison", tags: ["boisson", "avance", "vegetarien", "pas-cher"], minutes: 25,
+      tip: "Environ 60 cl de sirop (≈ 12 verres), à diluer avec 4 à 5 fois son volume d'eau ou d'eau gazeuse. Laisser refroidir 1 h puis reposer 12 h au frais avant de filtrer. Se garde plusieurs semaines au frais. Source : cuisineaz.com/recettes/sirop-de-menthe-maison-123010.aspx",
+      ingredients: [
+        ing("Menthe fraîche", 2, "bouquet"), ing("Eau", 400, "ml"), ing("Sucre", 400, "g")
+      ],
+      steps: [
+        "Porter le sucre et l'eau à ébullition dans une casserole et laisser frémir 5 minutes.",
+        "Laver la menthe, effeuiller et ciseler grossièrement les feuilles, puis les ajouter au sirop et mélanger.",
+        "Laisser refroidir 1 heure à température ambiante, puis mettre au réfrigérateur 12 heures.",
+        "Filtrer au tamis en pressant bien les feuilles avec une cuillère en bois, puis mettre en bouteille et garder au frais."
+      ] },
+    { id: "d465", name: "Sirop de framboise maison", tags: ["boisson", "avance", "vegetarien"], minutes: 25,
+      tip: "Environ 50 cl de sirop (≈ 10 verres), à diluer avec 4 à 5 fois son volume d'eau ou d'eau gazeuse. Le jus de citron aide à la conservation. Se garde plusieurs semaines au frais. Source : promessedefleurs.com/conseil-plantes-jardin/tutoriel/comment-faire-sirop-framboise-maison",
+      ingredients: [
+        ing("Framboises", 500, "g"), ing("Sucre", 250, "g"), ing("Eau", 250, "ml"), ing("Citron", 1, "piece")
+      ],
+      steps: [
+        "Stériliser une bouteille en la plongeant quelques minutes dans l'eau bouillante.",
+        "Chauffer les framboises avec l'eau à feu doux environ 10 minutes, puis les écraser à la cuillère en bois.",
+        "Filtrer à la passoire très fine ou au torchon propre en pressant bien pour extraire tout le jus.",
+        "Remettre le jus dans la casserole avec le sucre et le jus du citron, puis chauffer à feu doux jusqu'à ce que le sucre soit dissous et que le sirop épaississe un peu.",
+        "Laisser refroidir, verser dans la bouteille et garder au frais."
+      ] },
+    { id: "d466", name: "Sirop de fraise maison", tags: ["boisson", "avance", "vegetarien"], minutes: 25,
+      tip: "Environ 60 cl de sirop (≈ 12 verres), à diluer avec 4 à 5 fois son volume d'eau plate ou gazeuse. La macération des fraises se fait la veille. Se garde plusieurs semaines au frais. Source : cuisine.journaldesfemmes.fr/recette/3103921-sirop-de-fraise-maison-la-recette-traditionnelle",
+      ingredients: [
+        ing("Fraises", 500, "g"), ing("Sucre", 400, "g"), ing("Citron", 1, "piece"), ing("Eau", 100, "ml")
+      ],
+      steps: [
+        "La veille : laver et équeuter les fraises, les couper en morceaux et les mettre dans un saladier avec l'eau et le jus du citron. Réserver au frais toute la nuit.",
+        "Le lendemain : verser le contenu du saladier dans une casserole, porter à ébullition et laisser mijoter 5 minutes.",
+        "Mixer au blender, puis passer au tamis pour retirer les pépins.",
+        "Ajouter le sucre, laisser fondre, puis porter à ébullition et laisser cuire à feu doux 10 minutes, jusqu'à consistance de sirop.",
+        "Écumer, verser dans une bouteille propre, laisser refroidir et garder au frais."
+      ] },
+    { id: "d467", name: "Limonade rose framboise-menthe", tags: ["boisson", "vegetarien", "rapide", "pas-cher"], minutes: 20,
+      tip: "Pour environ 1,5 litre (≈ 6 grands verres). Le bicarbonate et la pincée de sel adoucissent l'acidité du citron. Remplacer l'eau gazeuse par de l'eau plate si tu préfères. Source : chocolat-et-scoubidou.com/cuisiner/limonade-rose",
+      ingredients: [
+        ing("Citron", 7, "piece"), ing("Eau", 250, "ml"), ing("Sucre", 125, "g"), ing("Bicarbonate de soude", 1, "pincee"), ing("Framboises", 125, "g"), ing("Menthe fraîche", 1, "bouquet"), ing("Eau gazeuse", 1000, "ml")
+      ],
+      steps: [
+        "Laver les citrons. Prélever les zestes de 6 citrons avec un économe, sans la peau blanche.",
+        "Dans une casserole, chauffer 250 ml d'eau avec les zestes, le sucre, le bicarbonate et une pincée de sel jusqu'à dissolution. Laisser infuser 10 minutes hors du feu, puis filtrer et laisser refroidir.",
+        "Presser les 6 citrons et verser le jus dans un grand pichet. Ajouter le sirop refroidi, les framboises et les feuilles de menthe.",
+        "Ajouter l'eau gazeuse très froide, des glaçons et des tranches du dernier citron, puis mélanger et servir."
+      ] },
+    { id: "d468", name: "Vin de noix maison", tags: ["boisson", "avance"], minutes: 30,
+      tip: "Avec alcool. À préparer fin juin, quand les noix vertes sont encore tendres. Pour 1 litre (≈ 20 petits verres). Laisser macérer au moins 3 mois au frais et à l'abri de la lumière, en secouant le bocal tous les 3 à 4 jours, puis filtrer et mettre en bouteille. Se bonifie en vieillissant. Source : celiadreams.be/article-du-blog/recettes/recette-traditionnelle-vin-noix-aperitif-artisanal-maison",
+      ingredients: [
+        ing("Noix vertes", 4, "piece"), ing("Sucre", 250, "g"), ing("Vin rouge", 750, "ml"), ing("Eau-de-vie", 125, "ml"), ing("Cannelle", 1, "g"), ing("Clou de girofle", 0.5, "g"), ing("Gousse de vanille", 1, "piece")
+      ],
+      steps: [
+        "Laver les noix vertes et les concasser au marteau (ou les couper en 4), puis les mettre dans un bocal en verre d'un litre.",
+        "Ajouter le sucre, la cannelle, le clou de girofle et la gousse de vanille.",
+        "Verser le vin rouge et l'eau-de-vie, puis fermer hermétiquement le bocal.",
+        "Laisser macérer au moins 3 mois au frais et à l'abri de la lumière, en secouant le bocal tous les 3 à 4 jours.",
+        "Filtrer au chinois ou à l'étamine, mettre en bouteille et servir frais à l'apéritif."
+      ] },
+    { id: "d469", name: "Vin de cerise", tags: ["boisson", "avance"], minutes: 30,
+      tip: "Avec alcool. Cueillir les feuilles de cerise juste avant que les cerises ne deviennent rouges. Pour environ 2,5 litres (≈ 30 petits verres). Laisser macérer au moins 60 jours en remuant tous les 3 à 4 jours, puis filtrer et mettre en bouteille. Source : cuisine.journaldesfemmes.fr/recette/146531-vin-de-cerise",
+      ingredients: [
+        ing("Feuilles de cerise", 125, "piece"), ing("Vin rouge", 1000, "ml"), ing("Vin blanc", 1000, "ml"), ing("Sucre", 400, "g"), ing("Eau-de-vie", 200, "ml"), ing("Gousse de vanille", 1, "piece"), ing("Bâton de cannelle", 1, "piece")
+      ],
+      steps: [
+        "Cueillir les feuilles de cerise juste avant que les cerises ne deviennent rouges, les laver et les essuyer.",
+        "Mettre tous les ingrédients dans un grand bocal ou une topine, puis fermer.",
+        "Remuer tous les 3 à 4 jours et laisser macérer au moins 60 jours, à l'abri de la lumière.",
+        "Filtrer et mettre en bouteille. Servir frais."
       ] }
   ];
 
@@ -5586,7 +5699,7 @@
     return week;
   }
 
-  const STATE_VERSION = 33;
+  const STATE_VERSION = 34;
 
   function cloneDish(d) {
     return {
