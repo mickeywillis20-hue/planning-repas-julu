@@ -53,7 +53,7 @@
   // Illustrations (même style) pour les plats fournis et pour les rayons.
   const DISH_IMAGE_IDS = {};
   for (let n = 1; n <= 342; n++) DISH_IMAGE_IDS["d" + String(n).padStart(2, "0")] = true;
-  ["d343","d344","d345","d346","d347","d348","d349","d350","d351","d352","d353","d354","d355","d356","d357","d358","d359","d360","d361","d362","d363","d364","d365","d366","d367","d368","d369","d370","d371","d372","d373","d374","d375","d376","d377","d378","d379","d380","d381","d382","d383","d384","d385","d386","d387","d388","d389","d390","d391","d392","d393","d394","d395","d396","d397","d398","d399","d400","d401","d402","d403","d404","d405","d406","d407","d408","d409","d410","d411","d412","d413","d414","d415","d416","d417","d418","d419","d420","d421","d422","d423","d424","d425","d426","d427","d428","d429","d430","d431","d432","d433","d434","d435","d436","d437","d438","d439","d440","d441","d442","d443","d444","d445","d446","d447","d448","d449","d450","d451","d452","d453","d454","d455","d456","d457","d458","d459","d460","d461","d462","d463","d464","d465","d466","d467","d468","d469","d470","d471","d472","d473","d474","d475"].forEach(function (id) { DISH_IMAGE_IDS[id] = true; });
+  ["d343","d344","d345","d346","d347","d348","d349","d350","d351","d352","d353","d354","d355","d356","d357","d358","d359","d360","d361","d362","d363","d364","d365","d366","d367","d368","d369","d370","d371","d372","d373","d374","d375","d376","d377","d378","d379","d380","d381","d382","d383","d384","d385","d386","d387","d388","d389","d390","d391","d392","d393","d394","d395","d396","d397","d398","d399","d400","d401","d402","d403","d404","d405","d406","d407","d408","d409","d410","d411","d412","d413","d414","d415","d416","d417","d418","d419","d420","d421","d422","d423","d424","d425","d426","d427","d428","d429","d430","d431","d432","d433","d434","d435","d436","d437","d438","d439","d440","d441","d442","d443","d444","d445","d446","d447","d448","d449","d450","d451","d452","d453","d454","d455","d456","d457","d458","d459","d460","d461","d462","d463","d464","d465","d466","d467","d468","d469","d470","d471","d472","d473","d474","d475","d476","d477","d478","d479","d480","d481"].forEach(function (id) { DISH_IMAGE_IDS[id] = true; });
   ["d02","d03","d05","d07","d10","d15","d16","d17","d24","d45","d50","d53","d68","d69","d70","d77","d103","d166","d174","d201","d203","d205","d210"].forEach(function (id) { delete DISH_IMAGE_IDS[id]; });
   const PLACEHOLDER_IMAGE = "images/dishes/placeholder.webp";
   // Image de chaque ingrédient fourni (même ordre que /tmp/julu-img/ingredients.txt).
@@ -249,6 +249,7 @@
     { key: "fromage", label: "Fromage" },
     { key: "rapide", label: "Rapide" },
     { key: "boisson", label: "Boisson" },
+    { key: "bocal", label: "Bocal" },
     { key: "pas-cher", label: "Pas cher" },
     { key: "vegetarien", label: "Végétarien" },
     { key: "proteines", label: "Protéines" },
@@ -624,7 +625,14 @@
     "Feuilles de cerise": "Fruits et légumes",
     // Galettes des rois
     "Eau de fleur d'oranger": "Épicerie",
-    "Caramel au beurre salé": "Épicerie"
+    "Caramel au beurre salé": "Épicerie",
+    // Bocaux maison
+    "Sucre gélifiant": "Épicerie",
+    "Tomates vertes": "Fruits et légumes",
+    "Graines de moutarde": "Épicerie",
+    "Aneth frais": "Fruits et légumes",
+    "Curcuma": "Épicerie",
+    "Piment d'Espelette": "Épicerie"
   };
 
   // Prix indicatifs (marques distributeur) pour l'unité utilisée dans les plats.
@@ -948,7 +956,14 @@
     "Feuilles de cerise": 0.005,
     // Galettes des rois
     "Eau de fleur d'oranger": 0.02,
-    "Caramel au beurre salé": 0.01
+    "Caramel au beurre salé": 0.01,
+    // Bocaux maison
+    "Sucre gélifiant": 0.0035,
+    "Tomates vertes": 0.004,
+    "Graines de moutarde": 0.02,
+    "Aneth frais": 1.00,
+    "Curcuma": 0.03,
+    "Piment d'Espelette": 0.06
   };
 
   // Produits de base présents dans le placard au départ.
@@ -5729,6 +5744,82 @@
         "Étaler une pâte feuilletée sur une plaque. Répartir la crème d'amande en laissant un bord, ajouter la fève, puis les framboises surgelées sans les décongeler.",
         "Couvrir avec la seconde pâte, replier les deux bords pour bien les souder, puis dessiner des quadrillages au couteau.",
         "Badigeonner le dessus avec le jaune d'œuf battu avec 1 c. à soupe d'eau, puis enfourner 20 à 25 minutes à 180 °C. Servir tiède ou froid."
+      ] },
+    { id: "d476", name: "Confiture de fraises maison", tags: ["bocal", "avance", "vegetarien", "pas-cher"], minutes: 45,
+      tip: "Pour 6 pots de 324 g environ. Recette Le Parfait, quantités pour 6 confituriers. Astuce de grand-mère : vérifier la prise en versant quelques gouttes sur une assiette froide, la confiture doit couler doucement. Mettre les pots à l'envers 1 minute après fermeture pour bien les fermer. Se garde 12 mois dans un endroit frais et sec. Source : leparfait.com/fr/blogs/recette/confiture-de-fraises",
+      ingredients: [
+        ing("Fraises", 1200, "g"), ing("Sucre gélifiant", 1000, "g"), ing("Citron", 1, "piece")
+      ],
+      steps: [
+        "Choisir des fraises bien mûres, les laver, retirer celles qui sont abîmées, les équeuter et les couper en morceaux.",
+        "Presser le citron pour en extraire le jus.",
+        "Mettre les fraises, le sucre gélifiant et le jus de citron dans une bassine à confiture, mélanger et laisser macérer quelques heures.",
+        "Porter à ébullition et cuire 7 minutes à feu vif en remuant souvent (15 à 20 minutes avec du sucre ordinaire).",
+        "Vérifier la cuisson en versant quelques gouttes sur une assiette froide : la confiture doit couler doucement.",
+        "Écumer, verser sans attendre dans des pots propres et fermer. Mettre les pots à l'envers 1 minute, puis les remettre à l'endroit et laisser refroidir."
+      ] },
+    { id: "d477", name: "Tomates confites à l'huile d'olive", tags: ["bocal", "avance", "vegetarien"], minutes: 150,
+      tip: "Pour 1 bocal. Recette de Cuisine Saine. Astuce de grand-mère : bien sécher les bocaux et recouvrir les tomates d'huile d'olive jusqu'au bord, sans laisser d'air, pour qu'elles se gardent plus longtemps. À conserver au réfrigérateur. Source : cuisine-saine.fr/recettes-bocaux/recettes-bocaux-conserve-de-tomate-confite",
+      ingredients: [
+        ing("Tomates", 1000, "g"), ing("Ail", 4, "gousse"), ing("Thym frais", 1, "bouquet"), ing("Laurier", 2, "piece"), ing("Huile d'olive", 300, "ml"), ing("Persil frais", 1, "bouquet")
+      ],
+      steps: [
+        "Préchauffer le four à 120 °C. Laver et essuyer les tomates, les couper en 4 et retirer les graines si elles sont très juteuses.",
+        "Disposer les quartiers côté peau sur une plaque recouverte de papier cuisson, sans les superposer. Saler légèrement.",
+        "Éplucher et émincer l'ail, le répartir sur les tomates avec le thym et le laurier, puis arroser d'un filet d'huile d'olive.",
+        "Enfourner 2 heures : les tomates doivent être fondantes et légèrement caramélisées, sans noircir.",
+        "Laisser refroidir. Ranger les tomates dans un bocal propre et ébouillanté, recouvrir entièrement d'huile d'olive, fermer et placer au réfrigérateur.",
+        "Ajouter le persil ciselé au moment de servir."
+      ] },
+    { id: "d478", name: "Poires au sirop", tags: ["bocal", "dessert", "avance", "vegetarien"], minutes: 70,
+      tip: "Pour 2 bocaux de 750 ml. Recette de Cuisine Saine. Astuce de grand-mère : plonger les poires épluchées dans de l'eau citronnée pour qu'elles ne noircissent pas. Stériliser les bocaux 45 minutes dans une cocotte d'eau bouillante, calés avec un torchon. Se garde 12 mois dans un endroit frais et sec. Source : cuisine-saine.fr/recettes-bocaux/recettes-bocaux-conserve-de-poire-au-sirop",
+      ingredients: [
+        ing("Poires", 1000, "g"), ing("Sucre", 300, "g"), ing("Eau", 1000, "ml"), ing("Gousse de vanille", 2, "piece"), ing("Citron", 1, "piece")
+      ],
+      steps: [
+        "Laver les bocaux, les ébouillanter et les laisser sécher à l'air libre. Mettre des joints neufs.",
+        "Préparer le sirop : verser le sucre et l'eau dans une casserole et porter à ébullition.",
+        "Éplucher les poires, les couper en 4 et retirer les pépins. Les citronner pour qu'elles ne noircissent pas.",
+        "Ranger les quartiers dans les bocaux. Ajouter une demi-gousse de vanille par bocal.",
+        "Verser le sirop chaud sur les poires jusqu'à 2 cm du bord, puis fermer aussitôt.",
+        "Déposer les bocaux dans une grande cocotte, recouvrir d'eau et caler avec un torchon. Porter à ébullition 45 minutes, laisser refroidir dans la cocotte avant de sortir les bocaux."
+      ] },
+    { id: "d479", name: "Pickles de légumes maison", tags: ["bocal", "avance", "vegetarien"], minutes: 40,
+      tip: "Pour 3 bocaux de 750 ml environ. Recette du Fournil d'Ermont. Astuce de grand-mère : bien essuyer les légumes et les bocaux, et laisser 2 cm d'air en haut du bocal. Attendre 2 à 3 jours avant de goûter. Après ouverture, se garde plusieurs semaines au frais. Source : lefournildermont.fr/recettes/comment-faire-des-pickles-de-legumes-maison",
+      ingredients: [
+        ing("Carottes", 300, "g"), ing("Concombre", 300, "g"), ing("Radis", 300, "g"), ing("Chou-fleur", 300, "g"), ing("Vinaigre de cidre", 500, "ml"), ing("Eau", 500, "ml"), ing("Sucre", 40, "g"), ing("Ail", 3, "gousse"), ing("Graines de moutarde", 6, "g"), ing("Poivre noir", 6, "g"), ing("Laurier", 3, "piece"), ing("Aneth frais", 1, "bouquet")
+      ],
+      steps: [
+        "Laver les légumes et les couper en bâtonnets ou en petits bouquets. Laver les bocaux et les ébouillanter.",
+        "Répartir l'ail, les graines de moutarde, le poivre, le laurier et l'aneth dans les bocaux, puis serrer les légumes dedans en laissant 2 cm en haut.",
+        "Porter à ébullition le vinaigre de cidre, l'eau, le sucre et une pincée de sel.",
+        "Verser le liquide bouillant sur les légumes jusqu'à 1 cm du bord, fermer les bocaux et laisser refroidir complètement.",
+        "Mettre au frais et attendre 2 à 3 jours avant de déguster."
+      ] },
+    { id: "d480", name: "Sauce tomate en bocaux", tags: ["bocal", "sauce", "avance", "vegetarien", "pas-cher"], minutes: 130,
+      tip: "Pour 5 bocaux de 500 ml (environ 2,5 litres). Recette de Cuisine Saine. Astuce de grand-mère : ajouter 1 c. à soupe de jus de citron par bocal, l'acidité protège la sauce. Stériliser les bocaux 35 minutes dans une grande cocotte d'eau bouillante. Source : cuisine-saine.fr/recettes-bocaux/conserves-sauce-tomate-maison",
+      ingredients: [
+        ing("Tomates", 5000, "g"), ing("Ail", 3, "gousse"), ing("Oignons", 1, "piece"), ing("Laurier", 2, "piece"), ing("Origan", 2, "g"), ing("Sucre", 10, "g"), ing("Citron", 2, "piece")
+      ],
+      steps: [
+        "Laver les tomates, retirer les pédoncules et les couper en morceaux. Éplucher et hacher finement l'oignon et l'ail.",
+        "Mettre les tomates dans une grande marmite et chauffer à feu moyen jusqu'à ce qu'elles rendent leur jus, en remuant.",
+        "Ajouter l'ail, l'oignon, le laurier, l'origan, le sel et le sucre. Laisser mijoter 45 à 60 minutes à découvert en remuant régulièrement : la sauce doit réduire de moitié et napper la cuillère.",
+        "Ajouter le sucre si les tomates sont très acides, puis mixer ou passer au moulin à légumes.",
+        "Verser 1 c. à soupe de jus de citron dans chaque bocal propre, puis remplir de sauce brûlante jusqu'à 2 cm du bord. Essuyer les bords et fermer.",
+        "Déposer les bocaux dans une grande cocotte d'eau, caler avec un torchon et stériliser 35 minutes à partir de l'ébullition. Laisser refroidir dans la cocotte."
+      ] },
+    { id: "d481", name: "Chutney de tomates vertes", tags: ["bocal", "avance", "vegetarien"], minutes: 90,
+      tip: "Pour 4 à 5 bocaux de 350 ml. Recette de la Ferme de Lezavarn. Astuce de grand-mère : saler les tomates coupées 30 minutes dans une passoire pour qu'elles rendent leur eau, le chutney sera moins liquide. Le vinaigre de cidre est indispensable : c'est lui qui permet de garder les bocaux. Se garde jusqu'à 12 mois, fermé, à l'abri de la lumière. Source : fermedelezavarn.com/recettes/chutney-tomates-vertes-fin-saison-bocaux",
+      ingredients: [
+        ing("Tomates vertes", 1500, "g"), ing("Oignons", 2, "piece"), ing("Pommes", 2, "piece"), ing("Raisins secs", 150, "g"), ing("Cassonade", 280, "g"), ing("Vinaigre de cidre", 300, "ml"), ing("Gingembre", 5, "g"), ing("Graines de moutarde", 3, "g"), ing("Curcuma", 2, "g"), ing("Piment d'Espelette", 1, "pincee")
+      ],
+      steps: [
+        "Laver les tomates vertes, retirer les pédoncules et les couper en dés. Les mettre dans une passoire, les saler et laisser dégorger 30 minutes.",
+        "Éplucher et émincer les oignons. Éplucher les pommes et les couper en petits dés.",
+        "Mettre tous les ingrédients dans une grande casserole : tomates, oignons, pommes, raisins secs, cassonade, vinaigre de cidre, gingembre râpé, graines de moutarde, curcuma, sel et une pincée de piment d'Espelette.",
+        "Porter à ébullition, puis laisser cuire 45 à 60 minutes à feu doux en remuant de temps en temps, jusqu'à ce que le chutney épaississe.",
+        "Verser bouillant dans des bocaux propres et fermer. Se garde jusqu'à 12 mois, fermé, à l'abri de la lumière."
       ] }
   ];
 
@@ -5782,7 +5873,7 @@
     return week;
   }
 
-  const STATE_VERSION = 35;
+  const STATE_VERSION = 36;
 
   function cloneDish(d) {
     return {
