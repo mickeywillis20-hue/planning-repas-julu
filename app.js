@@ -53,7 +53,7 @@
   // Illustrations (même style) pour les plats fournis et pour les rayons.
   const DISH_IMAGE_IDS = {};
   for (let n = 1; n <= 342; n++) DISH_IMAGE_IDS["d" + String(n).padStart(2, "0")] = true;
-  ["d343","d344","d345","d346","d347","d348","d349","d350","d351","d352","d353","d354","d355","d356","d357","d358","d359","d360","d361","d362","d363","d364","d365","d366","d367","d368","d369","d370","d371","d372","d373","d374","d375","d376","d377","d378","d379","d380","d381","d382","d383","d384","d385","d386","d387","d388","d389","d390","d391","d392","d393","d394","d395","d396","d397","d398","d399","d400","d401","d402","d403","d404","d405","d406","d407","d408","d409","d410","d411","d412","d413","d414","d415","d416","d417","d418","d419","d420","d421","d422","d423","d424","d425","d426","d427","d428","d429","d430","d431","d432","d433","d434","d435","d436","d437","d438","d439","d440","d441","d442","d443","d444","d445","d446","d447","d448","d449","d450","d451","d452","d453","d454","d455","d456","d457","d458","d459","d460","d461","d462","d463","d464","d465","d466","d467","d468","d469"].forEach(function (id) { DISH_IMAGE_IDS[id] = true; });
+  ["d343","d344","d345","d346","d347","d348","d349","d350","d351","d352","d353","d354","d355","d356","d357","d358","d359","d360","d361","d362","d363","d364","d365","d366","d367","d368","d369","d370","d371","d372","d373","d374","d375","d376","d377","d378","d379","d380","d381","d382","d383","d384","d385","d386","d387","d388","d389","d390","d391","d392","d393","d394","d395","d396","d397","d398","d399","d400","d401","d402","d403","d404","d405","d406","d407","d408","d409","d410","d411","d412","d413","d414","d415","d416","d417","d418","d419","d420","d421","d422","d423","d424","d425","d426","d427","d428","d429","d430","d431","d432","d433","d434","d435","d436","d437","d438","d439","d440","d441","d442","d443","d444","d445","d446","d447","d448","d449","d450","d451","d452","d453","d454","d455","d456","d457","d458","d459","d460","d461","d462","d463","d464","d465","d466","d467","d468","d469","d470","d471","d472","d473","d474","d475"].forEach(function (id) { DISH_IMAGE_IDS[id] = true; });
   ["d02","d03","d05","d07","d10","d15","d16","d17","d24","d45","d50","d53","d68","d69","d70","d77","d103","d166","d174","d201","d203","d205","d210"].forEach(function (id) { delete DISH_IMAGE_IDS[id]; });
   const PLACEHOLDER_IMAGE = "images/dishes/placeholder.webp";
   // Image de chaque ingrédient fourni (même ordre que /tmp/julu-img/ingredients.txt).
@@ -621,7 +621,10 @@
     "Eau-de-vie": "Épicerie",
     "Grenades": "Fruits et légumes",
     "Noix vertes": "Fruits et légumes",
-    "Feuilles de cerise": "Fruits et légumes"
+    "Feuilles de cerise": "Fruits et légumes",
+    // Galettes des rois
+    "Eau de fleur d'oranger": "Épicerie",
+    "Caramel au beurre salé": "Épicerie"
   };
 
   // Prix indicatifs (marques distributeur) pour l'unité utilisée dans les plats.
@@ -942,7 +945,10 @@
     "Eau-de-vie": 0.025,
     "Grenades": 1.50,
     "Noix vertes": 0.15,
-    "Feuilles de cerise": 0.005
+    "Feuilles de cerise": 0.005,
+    // Galettes des rois
+    "Eau de fleur d'oranger": 0.02,
+    "Caramel au beurre salé": 0.01
   };
 
   // Produits de base présents dans le placard au départ.
@@ -5646,6 +5652,83 @@
         "Mettre tous les ingrédients dans un grand bocal ou une topine, puis fermer.",
         "Remuer tous les 3 à 4 jours et laisser macérer au moins 60 jours, à l'abri de la lumière.",
         "Filtrer et mettre en bouteille. Servir frais."
+      ] },
+    { id: "d470", name: "Galette des rois à la frangipane", tags: ["galette-des-rois", "dessert", "gouter", "vegetarien"], minutes: 60,
+      tip: "Recette de Mum etc., quantités pour 8 parts ramenées à 5. La frangipane, c'est la crème d'amande mélangée à la crème pâtissière : plus moelleuse. Pour parfumer, ajouter 1 c. à soupe de rhum ambré ou quelques gouttes d'extrait d'amande amère dans la crème. Se garde 2 jours, 10 minutes au four à 150 °C pour retrouver le croustillant. Source : mumetc.com/galette-rois-recettes-frangipane-brioche",
+      ingredients: [
+        ing("Pâte feuilletée", 2, "rouleau"), ing("Beurre", 60, "g"), ing("Sucre", 75, "g"), ing("Poudre d'amandes", 60, "g"), ing("Lait", 100, "ml"), ing("Fécule de maïs", 6, "g"), ing("Œufs", 3, "piece")
+      ],
+      steps: [
+        "La crème pâtissière : faire chauffer le lait. Dans un bol, fouetter un jaune d'œuf avec 15 g de sucre et la fécule. Verser le lait chaud dessus en mélangeant, remettre le tout dans la casserole et fouetter 1 à 2 minutes sur feu doux, jusqu'à ce que la crème épaississe. Laisser refroidir filmée au contact.",
+        "La crème d'amande : fouetter le beurre mou avec le reste de sucre, ajouter la poudre d'amandes, puis un œuf.",
+        "Mélanger la crème d'amande avec la crème pâtissière refroidie.",
+        "Dérouler une pâte sur une plaque couverte de papier cuisson. Étaler la frangipane en laissant 3 cm libres sur le bord. Cacher la fève près du bord, pas au centre. Mouiller le bord au pinceau, poser la seconde pâte et souder en appuyant avec les doigts.",
+        "Badigeonner de dorure (le dernier jaune d'œuf mélangé à 1 c. à soupe de lait), dessiner des motifs au dos d'un couteau sans percer la pâte, et faire un petit trou au centre pour la vapeur.",
+        "Laisser reposer 30 minutes au réfrigérateur, puis redorer juste avant d'enfourner.",
+        "Préchauffer le four à 200 °C. Enfourner, baisser à 180 °C et cuire 30 à 35 minutes, jusqu'à ce que la galette soit bien dorée."
+      ] },
+    { id: "d471", name: "Galette des rois briochée aux cerises confites", tags: ["galette-des-rois", "gouter", "avance", "vegetarien"], minutes: 65,
+      tip: "Recette d'Amour de cuisine, quantités pour 12 parts ramenées à 5. Pâte préparée la veille et reposée toute la nuit, puis longue levée : c'est ce qui la rend aérée. Moule à cheminée (savarin) de 22 cm, beurré et fariné. Avec de la levure fraîche, compter le double. Se garde 2 jours. Source : amourdecuisine.fr/article-galette-des-rois-briochee.html",
+      ingredients: [
+        ing("Farine", 250, "g"), ing("Levure boulangère", 1, "sachet"), ing("Levure chimique", 1, "pincee"), ing("Sucre", 50, "g"), ing("Œufs", 3, "piece"), ing("Eau", 20, "ml"), ing("Eau de fleur d'oranger", 15, "ml"), ing("Beurre", 40, "g"), ing("Perles de sucre", 30, "g"), ing("Bigarreaux confits", 80, "g"), ing("Lait", 10, "ml")
+      ],
+      steps: [
+        "La veille : mélanger la farine, la levure boulangère, la levure chimique, le sucre et une pincée de sel.",
+        "Ajouter l'eau tiède et l'eau de fleur d'oranger, puis les œufs un par un, en ramassant la pâte après chaque œuf.",
+        "Pétrir en ajoutant le beurre par petits morceaux, en attendant que chaque morceau soit absorbé avant d'ajouter le suivant.",
+        "Couvrir d'un linge propre et laisser reposer toute la nuit dans une pièce entre 23 et 25 °C.",
+        "Le lendemain : dégazer la pâte, la plier, puis former une couronne avec un trou au milieu et la déposer dans un moule à cheminée de 22 cm beurré et fariné.",
+        "Laisser lever encore environ 6 heures en hiver, jusqu'à ce que la pâte ait bien gonflé.",
+        "Préchauffer le four à 180 °C. Badigeonner la couronne du mélange jaune d'œuf, lait et une pincée de vanille, puis parsemer de perles de sucre et de morceaux de cerises confites.",
+        "Cuire 20 à 25 minutes en surveillant la fin de cuisson. Glisser la fève dans la brioche si tu en as une."
+      ] },
+    { id: "d472", name: "Galette des rois chocolat-poires", tags: ["galette-des-rois", "dessert", "gouter", "vegetarien"], minutes: 55,
+      tip: "Recette de Mum etc., quantités pour 8 parts ramenées à 5. Pas de crème pâtissière : la plus simple, à faire avec les enfants. Bien égoutter les poires pour ne pas détremper la pâte. Source : mumetc.com/galette-rois-recettes-frangipane-brioche",
+      ingredients: [
+        ing("Pâte feuilletée", 2, "rouleau"), ing("Beurre", 50, "g"), ing("Sucre", 50, "g"), ing("Poudre d'amandes", 50, "g"), ing("Chocolat noir", 50, "g"), ing("Poires", 2, "piece"), ing("Œufs", 2, "piece"), ing("Lait", 15, "ml")
+      ],
+      steps: [
+        "Faire fondre le chocolat au bain-marie ou au micro-ondes, par tranches de 30 secondes. Laisser tiédir.",
+        "Fouetter le beurre mou avec le sucre, ajouter la poudre d'amandes, les œufs un par un, puis le chocolat fondu.",
+        "Éplucher les poires et les couper en fines lamelles. Si elles sont au sirop, bien les sécher sur du papier absorbant.",
+        "Étaler la crème sur la première pâte en laissant 3 cm libres sur le bord, puis disposer les lamelles de poire en rosace et cacher la fève près du bord. Mouiller le bord, poser la seconde pâte et bien souder.",
+        "Badigeonner de dorure (un jaune d'œuf mélangé à 1 c. à soupe de lait), dessiner des motifs et faire un petit trou au centre.",
+        "Laisser 30 minutes au frais, puis cuire 30 à 35 minutes au four : 200 °C au début, puis 180 °C."
+      ] },
+    { id: "d473", name: "Galette des rois pomme-caramel au beurre salé", tags: ["galette-des-rois", "dessert", "gouter", "vegetarien"], minutes: 60,
+      tip: "Recette de Mum etc., quantités pour 8 parts ramenées à 5. Une pincée de fleur de sel sur le caramel et c'est parfait. Source : mumetc.com/galette-rois-recettes-frangipane-brioche",
+      ingredients: [
+        ing("Pâte feuilletée", 2, "rouleau"), ing("Pommes", 2, "piece"), ing("Beurre", 55, "g"), ing("Sucre", 60, "g"), ing("Caramel au beurre salé", 40, "g"), ing("Poudre d'amandes", 40, "g"), ing("Œufs", 2, "piece"), ing("Lait", 15, "ml")
+      ],
+      steps: [
+        "Éplucher les pommes et les couper en petits dés. Les faire dorer 8 minutes à la poêle avec 15 g de beurre et 20 g de sucre, jusqu'à ce qu'elles soient tendres et caramélisées. Laisser refroidir complètement, puis égoutter : le jus ramollirait la pâte.",
+        "Crème d'amande : fouetter le reste de beurre mou avec le reste de sucre, ajouter la poudre d'amandes, puis un œuf.",
+        "Étaler la crème d'amande sur la première pâte en laissant 3 cm libres sur le bord. Répartir les pommes, puis le caramel en filet. Cacher la fève près du bord, mouiller le bord, poser la seconde pâte et bien souder.",
+        "Badigeonner de dorure (le dernier jaune d'œuf mélangé à 1 c. à soupe de lait), dessiner des motifs, faire un petit trou au centre, puis laisser 30 minutes au frais.",
+        "Cuire 30 à 35 minutes au four : 200 °C au début, puis 180 °C, jusqu'à ce que la galette soit bien dorée."
+      ] },
+    { id: "d474", name: "Galette des rois aux pommes compotées", tags: ["galette-des-rois", "dessert", "gouter", "vegetarien"], minutes: 55,
+      tip: "Recette du Télégramme, quantités pour 6 personnes ramenées à 5. Utiliser une garniture bien froide et ne pas dorer la tranche pour que la galette ne s'ouvre pas. 2 œufs entiers et 2 jaunes : le surplus de blancs peut servir en omelette. Source : letelegramme.fr/culture-loisirs/recettes/galette-des-rois-4-idees-de-recettes-frangipane-chocolat-pomme-fruits-confits-mousse-7186595.php",
+      ingredients: [
+        ing("Pâte feuilletée", 2, "rouleau"), ing("Pommes", 3, "piece"), ing("Beurre", 20, "g"), ing("Cassonade", 80, "g"), ing("Cannelle", 1, "g"), ing("Eau", 200, "ml"), ing("Œufs", 4, "piece"), ing("Sucre glace", 30, "g")
+      ],
+      steps: [
+        "La compotée : éplucher et couper les pommes en petits dés, puis les faire revenir dans une casserole avec le beurre. Ajouter 40 g de cassonade, la cannelle et l'eau. Couvrir et laisser compoter 20 minutes en remuant de temps en temps, puis bien égoutter.",
+        "Fouetter 2 œufs entiers avec le reste de cassonade jusqu'à ce que le mélange blanchisse. Incorporer la compotée et laisser refroidir complètement.",
+        "Préchauffer le four à 190 °C. Dérouler une pâte sur une plaque, étaler la garniture en laissant 1,5 cm de bordure libre et glisser la fève. Humidifier les bords avec un jaune d'œuf, poser la seconde pâte et souder tout le tour avec les doigts.",
+        "Dessiner des motifs de feuilles avec la pointe d'un couteau et badigeonner le dessus avec le reste de jaune d'œuf, sans faire couler sur la tranche.",
+        "Enfourner 30 minutes à 190 °C, saupoudrer de sucre glace et remettre 5 minutes au four pour faire briller."
+      ] },
+    { id: "d475", name: "Galette des rois framboises", tags: ["galette-des-rois", "dessert", "gouter", "vegetarien"], minutes: 35,
+      tip: "Recette d'Ôdélices, quantités pour 8 personnes ramenées à 5. Les framboises surgelées s'ajoutent sans décongélation. Attention : c'est une crème d'amande simple, sans crème pâtissière. Se réchauffe 10 minutes au four à 150 °C. Source : odelices.ouest-france.fr/recette/galette-des-rois-a-la-frangipane-et-aux-framboises-r929/",
+      ingredients: [
+        ing("Pâte feuilletée", 2, "rouleau"), ing("Beurre", 45, "g"), ing("Sucre", 60, "g"), ing("Poudre d'amandes", 80, "g"), ing("Farine", 10, "g"), ing("Framboises", 80, "g"), ing("Œufs", 2, "piece")
+      ],
+      steps: [
+        "Mélanger le beurre mou et le sucre jusqu'à consistance de pommade. Incorporer un œuf battu, la poudre d'amandes et la farine.",
+        "Étaler une pâte feuilletée sur une plaque. Répartir la crème d'amande en laissant un bord, ajouter la fève, puis les framboises surgelées sans les décongeler.",
+        "Couvrir avec la seconde pâte, replier les deux bords pour bien les souder, puis dessiner des quadrillages au couteau.",
+        "Badigeonner le dessus avec le jaune d'œuf battu avec 1 c. à soupe d'eau, puis enfourner 20 à 25 minutes à 180 °C. Servir tiède ou froid."
       ] }
   ];
 
@@ -5699,7 +5782,7 @@
     return week;
   }
 
-  const STATE_VERSION = 34;
+  const STATE_VERSION = 35;
 
   function cloneDish(d) {
     return {
