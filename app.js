@@ -53,7 +53,7 @@
   // Illustrations (même style) pour les plats fournis et pour les rayons.
   const DISH_IMAGE_IDS = {};
   for (let n = 1; n <= 342; n++) DISH_IMAGE_IDS["d" + String(n).padStart(2, "0")] = true;
-  ["d343","d344","d345","d346","d347","d348","d349","d350","d351","d352","d353","d354","d355","d356","d357","d358","d359","d360","d361","d362","d363","d364","d365","d366","d367","d368","d369","d370","d371","d372","d373","d374","d375","d376","d377","d378","d379","d380","d381","d382","d383","d384","d385","d386","d387","d388","d389","d390","d391","d392","d393","d394","d395","d396","d397","d398","d399","d400","d401","d402","d403","d404","d405","d406","d407","d408","d409","d410","d411","d412","d413","d414","d415","d416","d417","d418","d419","d420","d421","d422","d423","d424","d425","d426","d427","d428","d429","d430","d431","d432","d433","d434","d435","d436","d437","d438","d439","d440","d441","d442","d443","d444","d445","d446","d447","d448","d449","d450","d451","d452","d453","d454","d455","d456","d457","d458","d459","d460","d461","d462","d463","d464","d465","d466","d467","d468","d469","d470","d471","d472","d473","d474","d475","d476","d477","d478","d479","d480","d481"].forEach(function (id) { DISH_IMAGE_IDS[id] = true; });
+  ["d343","d344","d345","d346","d347","d348","d349","d350","d351","d352","d353","d354","d355","d356","d357","d358","d359","d360","d361","d362","d363","d364","d365","d366","d367","d368","d369","d370","d371","d372","d373","d374","d375","d376","d377","d378","d379","d380","d381","d382","d383","d384","d385","d386","d387","d388","d389","d390","d391","d392","d393","d394","d395","d396","d397","d398","d399","d400","d401","d402","d403","d404","d405","d406","d407","d408","d409","d410","d411","d412","d413","d414","d415","d416","d417","d418","d419","d420","d421","d422","d423","d424","d425","d426","d427","d428","d429","d430","d431","d432","d433","d434","d435","d436","d437","d438","d439","d440","d441","d442","d443","d444","d445","d446","d447","d448","d449","d450","d451","d452","d453","d454","d455","d456","d457","d458","d459","d460","d461","d462","d463","d464","d465","d466","d467","d468","d469","d470","d471","d472","d473","d474","d475","d476","d477","d478","d479","d480","d481","d482","d483","d484","d485","d486","d487"].forEach(function (id) { DISH_IMAGE_IDS[id] = true; });
   ["d02","d03","d05","d07","d10","d15","d16","d17","d24","d45","d50","d53","d68","d69","d70","d77","d103","d166","d174","d201","d203","d205","d210"].forEach(function (id) { delete DISH_IMAGE_IDS[id]; });
   const PLACEHOLDER_IMAGE = "images/dishes/placeholder.webp";
   // Image de chaque ingrédient fourni (même ordre que /tmp/julu-img/ingredients.txt).
@@ -632,7 +632,13 @@
     "Graines de moutarde": "Épicerie",
     "Aneth frais": "Fruits et légumes",
     "Curcuma": "Épicerie",
-    "Piment d'Espelette": "Épicerie"
+    "Piment d'Espelette": "Épicerie",
+    // Bocaux de grand-mère
+    "Cornichons frais": "Fruits et légumes",
+    "Estragon frais": "Fruits et légumes",
+    "Figues": "Fruits et légumes",
+    "Pêches": "Fruits et légumes",
+    "Filets de sardine": "Viande et poisson"
   };
 
   // Prix indicatifs (marques distributeur) pour l'unité utilisée dans les plats.
@@ -963,7 +969,13 @@
     "Graines de moutarde": 0.02,
     "Aneth frais": 1.00,
     "Curcuma": 0.03,
-    "Piment d'Espelette": 0.06
+    "Piment d'Espelette": 0.06,
+    // Bocaux de grand-mère
+    "Cornichons frais": 0.004,
+    "Estragon frais": 1.00,
+    "Figues": 0.006,
+    "Pêches": 0.80,
+    "Filets de sardine": 0.012
   };
 
   // Produits de base présents dans le placard au départ.
@@ -5820,6 +5832,78 @@
         "Mettre tous les ingrédients dans une grande casserole : tomates, oignons, pommes, raisins secs, cassonade, vinaigre de cidre, gingembre râpé, graines de moutarde, curcuma, sel et une pincée de piment d'Espelette.",
         "Porter à ébullition, puis laisser cuire 45 à 60 minutes à feu doux en remuant de temps en temps, jusqu'à ce que le chutney épaississe.",
         "Verser bouillant dans des bocaux propres et fermer. Se garde jusqu'à 12 mois, fermé, à l'abri de la lumière."
+      ] },
+    { id: "d482", name: "Cornichons au vinaigre de grand-mère", tags: ["bocal", "avance", "vegetarien", "pas-cher"], minutes: 60,
+      tip: "Pour 2 bocaux de 1 litre. Recette de Cave Larégnère, à la manière des cornichons de grand-mère. Astuce de grand-mère : frotter les cornichons avec un coin de torchon pour enlever le duvet, puis les laisser dégorger 24 heures dans le gros sel. Attendre 1 mois avant de goûter. Se garde plusieurs mois au frais. Source : cavelaregnere.com/blogs/recettes-de-cuisine/cornichons-maison-recette",
+      ingredients: [
+        ing("Cornichons frais", 1000, "g"), ing("Vinaigre blanc", 1000, "ml"), ing("Oignons", 3, "piece"), ing("Ail", 2, "gousse"), ing("Estragon frais", 1, "bouquet"), ing("Poivre noir", 4, "g"), ing("Graines de moutarde", 4, "g"), ing("Clou de girofle", 4, "g"), ing("Laurier", 2, "piece")
+      ],
+      steps: [
+        "Laver et frotter les cornichons dans un torchon pour retirer le duvet, puis couper le bout de la tige.",
+        "Les mélanger avec le gros sel dans un saladier et laisser dégorger 24 heures au frais.",
+        "Égoutter, rincer à l'eau froide et essuyer les cornichons.",
+        "Laver les bocaux. Répartir dans chaque bocal l'ail, les oignons, l'estragon, le poivre, les graines de moutarde, le clou de girofle et le laurier, puis serrer les cornichons debout.",
+        "Verser le vinaigre blanc bouillant jusqu'à 2 cm du bord, fermer les bocaux et laisser refroidir.",
+        "Attendre au moins 1 mois au frais avant de goûter."
+      ] },
+    { id: "d483", name: "Confiture de figues de ma grand-mère", tags: ["bocal", "dessert", "avance", "vegetarien"], minutes: 60,
+      tip: "Pour 4 petits pots environ. Recette de ma grand-mère (CuisineAZ), quantités pour 6 personnes ramenées à 5. Astuce de grand-mère : la figue manque d'acidité, le jus de citron est indispensable pour que la confiture prenne. Laisser macérer 2 heures, idéalement une nuit. Vérifier la prise sur une assiette froide. Source : cuisineaz.com/recettes/confiture-de-figues-la-recette-de-ma-grand-mere-120385.aspx",
+      ingredients: [
+        ing("Figues", 1250, "g"), ing("Sucre", 830, "g"), ing("Citron", 1, "piece"), ing("Gousse de vanille", 1, "piece")
+      ],
+      steps: [
+        "Laver soigneusement les figues, ôter la queue puis les couper en quatre ou en huit selon leur taille.",
+        "Mettre les figues dans une grande bassine à confiture avec le sucre, le jus de citron et la gousse de vanille fendue et grattée. Mélanger, couvrir et laisser reposer au frais 2 heures, idéalement une nuit.",
+        "Porter à ébullition sur feu doux en mélangeant doucement, écumer si nécessaire, puis laisser cuire à petits bouillons environ 40 minutes en remuant souvent.",
+        "Vérifier la consistance en déposant une goutte de confiture sur une assiette froide : elle doit figer rapidement.",
+        "Écumer et verser dans des pots propres. Fermer, retourner 1 minute, puis remettre à l'endroit et laisser refroidir."
+      ] },
+    { id: "d484", name: "Compotée de poivrons rouges au poivre", tags: ["bocal", "avance", "vegetarien", "pas-cher"], minutes: 60,
+      tip: "Pour 1 pot. Recette Elle à Table. Astuce de grand-mère : verser très chaud dans le pot et le retourner au moins 20 minutes, la chaleur fait le vide et le pot se garde au frais. Parfait avec du fromage ou une viande froide. Source : elle.fr/Elle-a-Table/Les-dossiers-de-la-redaction/News-de-la-redaction/Bocaux-conserve-3717520",
+      ingredients: [
+        ing("Poivrons", 350, "g"), ing("Sucre", 145, "g"), ing("Citron vert", 1, "piece"), ing("Eau", 60, "ml"), ing("Poivre noir", 2, "g")
+      ],
+      steps: [
+        "Laver, épépiner et émincer finement les poivrons rouges.",
+        "Porter à ébullition le sucre, le jus du citron vert et l'eau dans une casserole.",
+        "Ajouter les poivrons et le poivre. Faire cuire 45 minutes à feu très doux, jusqu'à ce que les poivrons soient très tendres et confits.",
+        "Verser la préparation très chaude dans un pot propre, fermer et retourner le pot au moins 20 minutes.",
+        "Laisser refroidir et garder au frais."
+      ] },
+    { id: "d485", name: "Rillettes de sardines maison", tags: ["bocal", "avance", "proteines"], minutes: 60,
+      tip: "Pour 3 petits pots environ. Recette Elle à Table. Astuce de grand-mère : bien fermer les pots et les stériliser 45 minutes dans une grande cocotte d'eau bouillante. Se garde plusieurs semaines au frais une fois ouvert. Source : elle.fr/Elle-a-Table/Les-dossiers-de-la-redaction/News-de-la-redaction/Bocaux-conserve-3717520",
+      ingredients: [
+        ing("Filets de sardine", 600, "g"), ing("Beurre", 100, "g"), ing("Citron vert", 2, "piece"), ing("Coriandre fraîche", 1, "bouquet"), ing("Piment d'Espelette", 1, "pincee")
+      ],
+      steps: [
+        "Faire cuire les filets de sardine à la vapeur.",
+        "Mixer la chair avec le beurre mou, le zeste et le jus des citrons verts, une pincée de piment et la coriandre ciselée.",
+        "Répartir dans des petits pots propres, fermer et stériliser 45 minutes dans une grande cocotte d'eau bouillante.",
+        "Laisser refroidir et garder au frais."
+      ] },
+    { id: "d486", name: "Betteraves marinées au vinaigre", tags: ["bocal", "avance", "vegetarien", "pas-cher"], minutes: 90,
+      tip: "Pour 1 bocal de 1 litre. Recette de Cuisine Saine. Astuce de grand-mère : cuire les betteraves entières avec 2 cm de fanes et la racine, la peau se retire ensuite du bout des doigts et la betterave garde sa couleur. Ne pas réduire le vinaigre : c'est lui qui protège le bocal. Attendre au moins 2 jours avant de goûter. Source : cuisine-saine.fr/recettes-bocaux/comment-faire-des-conserves-de-betteraves-ou-des-bocaux-de-betteraves",
+      ingredients: [
+        ing("Betterave", 3, "piece"), ing("Vinaigre de cidre", 250, "ml"), ing("Eau", 90, "ml"), ing("Sucre de canne", 100, "g"), ing("Cumin", 2, "g"), ing("Poivre noir", 1, "g"), ing("Laurier", 1, "piece")
+      ],
+      steps: [
+        "Laver et brosser les betteraves sans couper les fanes ni la racine. Les faire cuire 25 à 35 minutes à l'eau bouillante salée, jusqu'à ce qu'une pointe de couteau les traverse sans résistance.",
+        "Les plonger dans l'eau froide, puis les éplucher : la peau se retire du bout des doigts. Garder les petites entières, couper les grosses en rondelles régulières.",
+        "Préparer la saumure : porter à ébullition le vinaigre de cidre, l'eau, le sucre et le sel. Ajouter le cumin, le poivre et le laurier, puis laisser frémir 5 minutes.",
+        "Remplir le bocal chaud avec les betteraves, sans tasser.",
+        "Verser la saumure bouillante jusqu'à 2 cm du bord, fermer et laisser refroidir. Attendre au moins 2 jours avant de goûter."
+      ] },
+    { id: "d487", name: "Pêches au sirop de framboises", tags: ["bocal", "dessert", "avance", "vegetarien"], minutes: 45,
+      tip: "Pour 2 bocaux environ. Recette Elle à Table. Astuce de grand-mère : ébouillanter les pêches 30 secondes puis les plonger dans l'eau froide, la peau s'enlève toute seule. Stériliser les pots 20 minutes dans l'eau bouillante. Source : elle.fr/Elle-a-Table/Les-dossiers-de-la-redaction/News-de-la-redaction/Bocaux-conserve-3717520",
+      ingredients: [
+        ing("Pêches", 6, "piece"), ing("Framboises", 300, "g"), ing("Eau", 500, "ml"), ing("Sucre", 250, "g")
+      ],
+      steps: [
+        "Faire cuire les framboises 15 minutes dans l'eau à couvert, puis filtrer le jus.",
+        "Ébouillanter les pêches 30 secondes, les plonger dans l'eau froide, les peler, les couper en quatre et retirer les noyaux.",
+        "Disposer les quartiers de pêches dans des bocaux propres.",
+        "Ajouter le sucre au jus de framboises et porter à ébullition, puis verser le sirop bouillant sur les pêches jusqu'à 2 cm du bord.",
+        "Fermer les bocaux et les stériliser 20 minutes dans une cocotte d'eau bouillante. Laisser refroidir avant de ranger."
       ] }
   ];
 
@@ -5873,7 +5957,7 @@
     return week;
   }
 
-  const STATE_VERSION = 36;
+  const STATE_VERSION = 37;
 
   function cloneDish(d) {
     return {
@@ -8851,9 +8935,9 @@
     if (hadMeals && !window.confirm("Proposer une nouvelle semaine ? Les repas déjà choisis seront remplacés (l'ancienne semaine est enregistrée).")) return;
     if (hadMeals) storeWeekSnapshot();
 
-    let pool = state.dishes.filter(function (d) { return d.tags.indexOf("dessert") === -1 && d.tags.indexOf("gouter") === -1 && d.tags.indexOf("boisson") === -1; });
+    let pool = state.dishes.filter(function (d) { return d.tags.indexOf("dessert") === -1 && d.tags.indexOf("gouter") === -1 && d.tags.indexOf("boisson") === -1 && d.tags.indexOf("bocal") === -1; });
     if (pool.length === 0) {
-      showToast("Aucun plat principal à proposer : les boissons, desserts et goûters sont mis de côté.");
+      showToast("Aucun plat principal à proposer : les boissons, bocaux, desserts et goûters sont mis de côté.");
       return;
     }
     if (avoidRecent) {
