@@ -277,7 +277,7 @@
     { key: "signofaffection", label: "A Sign of Affection" },
     { key: "sugarsugarrune", label: "Sugar Sugar Rune" },
     { key: "seizemay", label: "SeizeMay" }
-  ];
+  ].sort(function (a, b) { return a.label.localeCompare(b.label, "fr", { sensitivity: "base" }); });
 
   const TAG_LABELS = {};
   TAGS.forEach(function (t) { TAG_LABELS[t.key] = t.label; });
